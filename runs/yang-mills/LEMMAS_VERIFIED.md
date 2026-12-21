@@ -11,13 +11,13 @@
 | `sqInt_nonneg` | `∀ z : Int, 0 ≤ z * z` | `lean/YangMillsTargets.lean` | **`GREEN`** (`CI #2`, `6074fda`) | `{propext, Classical.choice, Quot.sound}` فقط |
 | `weightedSumSq_nonneg` | `∀ xs : List (Int × Int), (∀ p ∈ xs, 0 ≤ p.1) → 0 ≤ weightedSumSq xs` | `lean/YangMillsTargets.lean` | **`GREEN`** (`CI #2`, `6074fda`) | `sqInt_nonneg` |
 | `kp_domination_step` | `∀ S A M : Int, S ≤ A → 0 ≤ M → M * S ≤ M * A` | `lean/YangMillsTargets.lean` | **`GREEN`** (`CI #2`, `6074fda`) | `{propext, Classical.choice, Quot.sound}` فقط |
-| `n5_forces_E_eq_10` | `∀ E : Nat, 2 * E ≤ 4 * 5 → 4 * 5 - 10 ≤ E → E = 10` | `lean/YangMillsRound11Bounds.lean` | `UNCOMPILED_PENDING_CI` | `omega` فقط |
-| `n6_cube_equilibrium` | `4 * 6 = 2 * 12 ∧ 4 * 6 - 15 ≤ 12` | `lean/YangMillsRound11Bounds.lean` | `UNCOMPILED_PENDING_CI` | `decide` فقط |
-| `fp_budget_beats_kp_order2` | `∀ p q : Int, 0 < p → 2 * p * q < 2 * p * q + p * p` | `lean/YangMillsRound11Bounds.lean` | `UNCOMPILED_PENDING_CI` | `Int.mul_pos`, `omega` |
-| `su3_to_su2_unified_d2_ratio_3_to_2` | `2 * 3 * 3 * 2 = 3 * (2 * 2 * 3)` | `lean/YangMillsRound11Bounds.lean` | `UNCOMPILED_PENDING_CI` | `decide` فقط *(مُصحَّح بعد الخطأ #10)* |
-| `sun_fund_and_adj_dims` | `∀ N : Nat, 2 ≤ N → N * N - 1 + 1 = N * N` | `lean/YangMillsRound11Bounds.lean` | `UNCOMPILED_PENDING_CI` | `Nat.mul_le_mul`, `Nat.sub_add_cancel` |
-| `sun_leading_coeff_exceeds_su2_d2` | `∀ N : Nat, 3 ≤ N → 2 < N` | `lean/YangMillsRound11Bounds.lean` | `UNCOMPILED_PENDING_CI` | `omega` فقط *(مُصحَّح بعد الخطأ #10)* |
-| `z4_plaquette_degree_and_nmin` | `(20 + 1 : Nat) = 21 ∧ 21 < 4 * 6` | `lean/YangMillsRound11Bounds.lean` | `UNCOMPILED_PENDING_CI` | `decide` فقط |
+| `n5_forces_E_eq_10` | `∀ E : Nat, 2 * E ≤ 4 * 5 → 4 * 5 - 10 ≤ E → E = 10` | `lean/YangMillsRound11Bounds.lean` | **`GREEN`** (`CI #4`, `7687059`) | `omega` فقط |
+| `n6_cube_equilibrium` | `4 * 6 = 2 * 12 ∧ 4 * 6 - 15 ≤ 12` | `lean/YangMillsRound11Bounds.lean` | **`GREEN`** (`CI #4`, `7687059`) | `decide` فقط |
+| `fp_budget_beats_kp_order2` | `∀ p q : Int, 0 < p → 2 * p * q < 2 * p * q + p * p` | `lean/YangMillsRound11Bounds.lean` | **`GREEN`** (`CI #4`, `7687059`) | `Int.mul_pos`, `omega` |
+| `su3_to_su2_unified_d2_ratio_3_to_2` | `2 * 3 * 3 * 2 = 3 * (2 * 2 * 3)` | `lean/YangMillsRound11Bounds.lean` | **`GREEN`** (`CI #4`, `7687059`) | `decide` فقط *(مُصحَّح بعد الخطأ #10)* |
+| `sun_fund_and_adj_dims` | `∀ N : Nat, 2 ≤ N → N * N - 1 + 1 = N * N` | `lean/YangMillsRound11Bounds.lean` | **`GREEN`** (`CI #4`, `7687059`) | `Nat.mul_le_mul`, `Nat.sub_add_cancel` |
+| `sun_leading_coeff_exceeds_su2_d2` | `∀ N : Nat, 3 ≤ N → 2 < N` | `lean/YangMillsRound11Bounds.lean` | **`GREEN`** (`CI #4`, `7687059`) | `omega` فقط *(مُصحَّح بعد الخطأ #10)* |
+| `z4_plaquette_degree_and_nmin` | `(20 + 1 : Nat) = 21 ∧ 21 < 4 * 6` | `lean/YangMillsRound11Bounds.lean` | **`GREEN`** (`CI #4`, `7687059`) | `decide` فقط |
 
 ## ثانيًا: ليّمات عددية/تحليلية مصدّقة ببايثون (جاهزة للتدوير إلى Lean/Mathlib)
 - **إيجابية الانعكاس غير الدائرية (`verify_ym_targets_r2.py`):** مصفوفة غرام $4\times 4$ كثيفة على أساس غير متعامد عند $\beta=2.3$: $\lambda_{\min} = 0.016176 > 0$.
@@ -36,3 +36,9 @@
 5. **❌ استخدام النسبة `3 : 1` بين $SU(3)$ و$SU(2)$ في R10–R11 (خطأ #10):** ناتج عن خلط تعريف $\sum d_r(c_r/c_0)$ ($SU(2) \to 1\beta$) مع $\sum d_r^2(c_r/c_0)$ ($SU(3) \to 3\beta$)؛ النسبتان الموحّدتان الصحيحتان هما **`1 : 1`** (لتعريف $d_r$) و**`3 : 2`** (لتعريف $d_r^2$).
 6. **❌ الاعتماد على التقدير المقارب `29.24` كحد سفلي صارم (خطأ R1 #3):** استُبدل بحدود FP المصدّقة مع $d(\gamma)=\mu|\gamma|$.
 7. **❌ مونت كارلو $SU(3)$ بلا متغير ضبط عند $\beta=0.06$ (خطأ R9 #9):** ضجيج `SE=0.0035` يطغى على الإشارة؛ يُستخدم دائمًا طرح `w - 1`.
+
+
+### إضافات R12–R13
+- **`YangMillsUnifiedNorm.lean` (5 ليّمات):** **`GREEN`** (`CI #4`, `7687059`, بعد إصلاح `Nat.mul_left_comm 2 N N` استباقيًا على الفرع؛ `self_caught_error #11`).
+- **`YangMillsStringTension.lean` (4 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `su2_rf_denominator`, `su3_rf_denominator`, `sun_denom_gt_su2_denom`, `wilson_area_pos`.
+- **نتائج Python R13 (`verify_ym_targets_r13.py`):** شدّ الوتر المصدّق عند $a=1$ موجب صارمًا لكل من $SU(2)$ و$SU(3)$ داخل نطاق FP، وتحديد فرق المعامل الزائف الحقيقي في `arXiv:2605.02156v1` ($r_F^{SU(2)} = \beta/4$ لا $\beta/8$، و$r_F^{SU(3)} = \beta/18$).

@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2026-12-21T18:04:12.098357+00:00",
-  "audit_round": "R12",
-  "run_id": "ym-su2-20261221-r12",
+  "generated_utc": "2026-12-21T19:20:50.652391+00:00",
+  "audit_round": "R13",
+  "run_id": "ym-su2-20261221-r13",
   "scope": "runs/yang-mills/",
   "github_repo": "Musab-Banat/yang-mills-su2-lean4",
   "git_branch": "exp/yang-mills",
-  "last_confirmed_commit_sha": "6a03f7a (YangMillsRound11Bounds.lean CI #3 GREEN)",
-  "lean4_ci_status": "YangMillsTargets.lean: GREEN (CI #2, 6074fda); YangMillsRound11Bounds.lean v1: GREEN (CI #3, 50859603920); v2 + YangMillsUnifiedNorm.lean: UNCOMPILED_PENDING_CI",
+  "last_confirmed_commit_sha": "7687059 (CI #4 GREEN, run 50865370112)",
+  "lean4_ci_status": "Targets + Round11Bounds v2 + UnifiedNorm: GREEN (CI #4, 7687059); StringTension.lean: UNCOMPILED_PENDING_CI",
   "lemmas_registry": "runs/yang-mills/LEMMAS_VERIFIED.md",
   "files": {
     "FINAL_PACKAGE_R2.json": {
@@ -14,8 +14,8 @@
       "bytes": 2432
     },
     "LEMMAS_VERIFIED.md": {
-      "sha256": "bc3f1aa79fc85f99d908b302743b53dfc0ec18d6eae908299829e6d4b57ae491",
-      "bytes": 5501
+      "sha256": "bfe3cfde56d135f6a8394c1f5dcb933f5fa594bd2d27ee1f03ff43d6467320be",
+      "bytes": 6308
     },
     "README.md": {
       "sha256": "43241e4c40449539b3f6cec768540cc55b234b0c5e8549fcd1524bbad2f398d5",
@@ -32,6 +32,10 @@
     "lean/YangMillsRound11Bounds.lean": {
       "sha256": "ac08db6a3a2a0c272218c171b3b19adbb3b15a7e2939d440f38aa8b08a78879a",
       "bytes": 3031
+    },
+    "lean/YangMillsStringTension.lean": {
+      "sha256": "1325d2f7144e48f19927d230b04da431b29f55e836bcc07eee8df134f8969b17",
+      "bytes": 1368
     },
     "lean/YangMillsTargets.lean": {
       "sha256": "23d7028b01f44c3ee363b43fbda85635a50f3560eee2807f0288e43e0751db26",
@@ -56,6 +60,10 @@
     "verification_results_r12.json": {
       "sha256": "2f195422c08751571c7c95c69142ba0d3786bfbe9101fca327ff8f0551026782",
       "bytes": 2535
+    },
+    "verification_results_r13.json": {
+      "sha256": "9d92663c5fe50ffa12ae2376b6ba53d519f7baa5b4ceb52061f8034a52ec1504",
+      "bytes": 2853
     },
     "verification_results_r2.json": {
       "sha256": "7b4a88ddb3555da3d9fd8e73a676a470932a3a576fa565497fe47792e5baa479",
@@ -104,6 +112,10 @@
     "verify_ym_targets_r12.py": {
       "sha256": "50834bd5460d304b2aaa874fbc18852088b37760ec3001a88fb09ae3cb1d1355",
       "bytes": 7571
+    },
+    "verify_ym_targets_r13.py": {
+      "sha256": "777216124ebef70b22a1c254564f3223c5f85484799ea64f2193cf31f78d67a2",
+      "bytes": 7386
     },
     "verify_ym_targets_r2.py": {
       "sha256": "333b415519ea14f47c841bfb58d8a29df8f3870eebe420c609b0438377fd8247",
