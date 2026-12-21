@@ -40,5 +40,10 @@
 
 ### إضافات R12–R13
 - **`YangMillsUnifiedNorm.lean` (5 ليّمات):** **`GREEN`** (`CI #4`, `7687059`, بعد إصلاح `Nat.mul_left_comm 2 N N` استباقيًا على الفرع؛ `self_caught_error #11`).
-- **`YangMillsStringTension.lean` (4 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `su2_rf_denominator`, `su3_rf_denominator`, `sun_denom_gt_su2_denom`, `wilson_area_pos`.
+- **`YangMillsStringTension.lean` (4 ليّمات — **`GREEN` (`CI #5`, `3bf8e9e`)**):** `su2_rf_denominator`, `su3_rf_denominator`, `sun_denom_gt_su2_denom`, `wilson_area_pos`.
 - **نتائج Python R13 (`verify_ym_targets_r13.py`):** شدّ الوتر المصدّق عند $a=1$ موجب صارمًا لكل من $SU(2)$ و$SU(3)$ داخل نطاق FP، وتحديد فرق المعامل الزائف الحقيقي في `arXiv:2605.02156v1` ($r_F^{SU(2)} = \beta/4$ لا $\beta/8$، و$r_F^{SU(3)} = \beta/18$).
+
+
+### إضافات R14
+- **`YangMillsCreutzRatio.lean` (3 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `creutz_perimeter_cancels`, `creutz_area_extracts_one`, `creutz_four_area_sum` (قوانين الإلغاء الدقيقة لقانون المحيط واستخلاص المساحة في نسبة كروتس).
+- **نتائج Python R14 (`verify_ym_targets_r14.py`):** تحقق إلغاء قانون المحيط إلى دقة الآلة (`< 1e-13`)، وحدود سفلية صارمة موجبة لنسبة كروتس $\chi(R,T) > 0$ لـ $SU(2)$ و$SU(3)$ حتى حلقات $6\times 6$ عند $\beta \in \{0.0010, 0.0025\}$ ($a=1$)، مع توثيق تحذير $U(1)$ رباعي الأبعاد (`Frohlich-Spencer 1982`).
