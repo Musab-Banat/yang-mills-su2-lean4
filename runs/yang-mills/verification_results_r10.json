@@ -1,0 +1,40 @@
+{
+  "audit_round": "R10",
+  "run_id": "ym-su2-20261221-r10",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "sympy": "1.13.3",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r10_su3_analytic_bound_sympy": {
+    "raw_closed_form": "(beta**3 + 9*beta**2 + 19*beta + 8)*exp(beta)/8 - 1",
+    "tight_k1_exact_closed_form": "-3*beta/8 + (beta**3 + 9*beta**2 + 19*beta + 8)*exp(beta)/8 - 1",
+    "taylor_k1_to_k6_verified": true,
+    "rho_su3_upper_at_beta_0p06": 0.1949773620283388,
+    "exact_k1_term_at_beta_0p06": 0.18,
+    "strictly_dominates_k1": true
+  },
+  "r10_su3_fp_2007_certified": {
+    "group": "SU(3)",
+    "alpha_opt_fp": 0.14244211353407,
+    "certified_beta_FP_SU3_a1": 0.003462820860004642,
+    "comparison_beta_FP_SU2_r7_a1": 0.010395960199825843,
+    "ratio_SU3_to_SU2": 0.33309293162382947,
+    "gaps_at_beta": {
+      "0.0025": {
+        "certified": true,
+        "mu": 0.32707644423449683,
+        "gap_4mu": 1.3083057769379873
+      },
+      "0.005": {
+        "certified": false,
+        "mu": 0.0,
+        "gap_4mu": 0.0
+      }
+    },
+    "note": "Lower beta_FP for SU(3) reflects the elementary dimension bound (k+2)^3/8 vs exact Bessel expansion in SU(2), AND higher fundamental dimension d=3 vs d=2."
+  },
+  "passed": false
+}
