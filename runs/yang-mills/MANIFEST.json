@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-21T11:20:02.205685+00:00",
-  "audit_round": "R6",
-  "run_id": "ym-su2-20261221-r6",
+  "generated_utc": "2026-12-21T12:23:24.750525+00:00",
+  "audit_round": "R7",
+  "run_id": "ym-su2-20261221-r7",
   "scope": "runs/yang-mills/",
   "git_branch_policy": "exp/yang-mills (not pushed; sandbox local run only; no bsd/hodge/ns-comoving-leray-lean4 files touched)",
   "lean4_status": "Lean 4.36.0 not installed in sandbox container; lean/YangMillsTargets.lean remains uncompiled Int helper lemmas",
@@ -42,6 +42,10 @@
       "sha256": "23a8a75b7a4c1335cc64bb2c7a129e84363891e124f5b7f4c514f02f45130d6a",
       "bytes": 1469
     },
+    "verification_results_r7.json": {
+      "sha256": "a44ba1d4fb59515df970d954a03926063fa98f09308b2589d32baff26a2013e5",
+      "bytes": 2019
+    },
     "verify_ym_targets.py": {
       "sha256": "86664cc43a40e8858fd61919dd1e5dfa8b88de6a1b1361659dd234fda4b12277",
       "bytes": 11735
@@ -65,6 +69,10 @@
     "verify_ym_targets_r6.py": {
       "sha256": "643692110a032fa64a26f0b9ed8cd4bd518bc1f92c9a04b6add0e5cde22d0043",
       "bytes": 5099
+    },
+    "verify_ym_targets_r7.py": {
+      "sha256": "d1cc629a2f8039c54a7e1cf433834fefb76615c8143b7e8105e6811088593cc1",
+      "bytes": 5763
     }
   }
 }
