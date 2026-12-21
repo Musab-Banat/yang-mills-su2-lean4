@@ -1,0 +1,92 @@
+{
+  "audit_round": "R9",
+  "run_id": "ym-su2-20261221-r9",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r9_lean_static_audit": {
+    "file": "runs/yang-mills/lean/YangMillsTargets.lean",
+    "compiled_in_sandbox": false,
+    "ci_workflow_prepared": "runs/yang-mills/ci/yang-mills-lean-ci.yml",
+    "forbidden_tokens_found": [],
+    "expected_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "passed": true
+  },
+  "r9_su3_irreps": [
+    {
+      "p": 0,
+      "q": 0,
+      "label": "1 (singlet)",
+      "dim": 1,
+      "C2": 0.0
+    },
+    {
+      "p": 1,
+      "q": 0,
+      "label": "3 (fund)",
+      "dim": 3,
+      "C2": 1.3333333333333333
+    },
+    {
+      "p": 0,
+      "q": 1,
+      "label": "3bar (anti-fund)",
+      "dim": 3,
+      "C2": 1.3333333333333333
+    },
+    {
+      "p": 2,
+      "q": 0,
+      "label": "6",
+      "dim": 6,
+      "C2": 3.333333333333333
+    },
+    {
+      "p": 0,
+      "q": 2,
+      "label": "6bar",
+      "dim": 6,
+      "C2": 3.333333333333333
+    },
+    {
+      "p": 1,
+      "q": 1,
+      "label": "8 (adjoint)",
+      "dim": 8,
+      "C2": 3.0
+    }
+  ],
+  "r9_su3_separated_strong_coupling": {
+    "group": "SU(3)",
+    "beta": 0.06,
+    "n_samples": 80000,
+    "schur_E_abs_tr_sq_target_1": 1.005113550377834,
+    "schur_abs_E_tr_sq_target_0": 0.0038559381139444573,
+    "c_00_mc": 1.0001718183370132,
+    "c_00_leading_theory": 1.0001,
+    "c_10_mc_real": 0.010132792179239292,
+    "c_10_mc_std_err": 5.150781691770789e-05,
+    "c_01_mc_real": 0.010132792179239292,
+    "c_10_leading_theory_beta_over_6": 0.01,
+    "a_10_mc": 0.010131051478822005,
+    "a_10_leading_theory": 0.009999000099990002,
+    "su2_vs_su3_beta0": {
+      "SU2": "22/3",
+      "SU3": "11"
+    },
+    "su2_vs_su3_fund_coeff": {
+      "SU2": "I_2(beta)/I_1(beta) = beta/4 + O(beta^3) (pseudoreal 2 == 2bar)",
+      "SU3": "c_(1,0)/c_(0,0) = beta/6 + O(beta^2) (complex 3 != 3bar)"
+    },
+    "passed": true
+  },
+  "passed": true
+}
