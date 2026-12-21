@@ -1,0 +1,54 @@
+{
+  "generated_utc": "2026-12-21T09:37:56.299305+00:00",
+  "audit_round": "R4",
+  "run_id": "ym-su2-20261221-r4",
+  "scope": "runs/yang-mills/",
+  "git_branch_policy": "exp/yang-mills (not pushed; sandbox local run only; no bsd/hodge/ns-comoving-leray-lean4 files touched)",
+  "lean4_status": "Lean 4.36.0 not installed in sandbox container; lean/YangMillsTargets.lean remains uncompiled Int helper lemmas",
+  "files": {
+    "FINAL_PACKAGE_R2.json": {
+      "sha256": "b9f75f73e90655c18e3f5b7f80b2c4d72fae78d3a846cc56bee46ab35fa80899",
+      "bytes": 2432
+    },
+    "README.md": {
+      "sha256": "43241e4c40449539b3f6cec768540cc55b234b0c5e8549fcd1524bbad2f398d5",
+      "bytes": 2951
+    },
+    "lean/YangMillsTargets.lean": {
+      "sha256": "23d7028b01f44c3ee363b43fbda85635a50f3560eee2807f0288e43e0751db26",
+      "bytes": 2983
+    },
+    "verification_results.json": {
+      "sha256": "1dda3c9a3271ad75c4e84b112ae303ce36f9a65f820d2691b4c4290b3022ffc1",
+      "bytes": 1941
+    },
+    "verification_results_r2.json": {
+      "sha256": "7b4a88ddb3555da3d9fd8e73a676a470932a3a576fa565497fe47792e5baa479",
+      "bytes": 912
+    },
+    "verification_results_r3.json": {
+      "sha256": "6f5ff5119c42af0f1b5e11cfabb489d572cfdd193802caca4bda15fb632761a1",
+      "bytes": 2086
+    },
+    "verification_results_r4.json": {
+      "sha256": "30dc360d35ca8f5506c137cbfdbc74e8facecf7db8a8e2897d2c53ff09e512e9",
+      "bytes": 1623
+    },
+    "verify_ym_targets.py": {
+      "sha256": "86664cc43a40e8858fd61919dd1e5dfa8b88de6a1b1361659dd234fda4b12277",
+      "bytes": 11735
+    },
+    "verify_ym_targets_r2.py": {
+      "sha256": "333b415519ea14f47c841bfb58d8a29df8f3870eebe420c609b0438377fd8247",
+      "bytes": 6406
+    },
+    "verify_ym_targets_r3.py": {
+      "sha256": "ea47b936ed939e06207e2776f1e210350cb87b37ead3967ed26fc8ae8083ac8c",
+      "bytes": 8928
+    },
+    "verify_ym_targets_r4.py": {
+      "sha256": "a51b66cab5e7375f79fc6dae00c85a4dbdf15accc30f7fe12f5f01e0ccf67027",
+      "bytes": 8826
+    }
+  }
+}

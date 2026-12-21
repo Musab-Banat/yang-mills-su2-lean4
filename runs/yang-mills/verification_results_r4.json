@@ -1,0 +1,47 @@
+{
+  "audit_round": "R4",
+  "run_id": "ym-su2-20261221-r4",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false
+  },
+  "r4_n_5_exhaustive_closure": {
+    "base_plaquette": "((0, 0, 0, 0), 0, 1)",
+    "num_p2_candidates": 5,
+    "num_p4_candidates": 5,
+    "pairs_checked": 25,
+    "max_shared_links_between_p2_and_p4": 0,
+    "n_5_ruled_out": true,
+    "n_min_6_strictly_proved_in_z4": true,
+    "passed": true
+  },
+  "r4_multilink_nonclass_os_rp": {
+    "beta": 2.3,
+    "n_samples": 20000,
+    "mc_eigenvalues": [
+      0.3688218840656113,
+      0.7767795778587167,
+      0.7956771705383947,
+      0.8286206172263666
+    ],
+    "mc_min_eigenvalue": 0.3688218840656113,
+    "exact_eigenvalues": [
+      0.7974270592379069,
+      0.7974270592379069,
+      0.3821901059666919,
+      0.7974270592379069
+    ],
+    "exact_min_eigenvalue": 0.3821901059666919,
+    "max_abs_entry_error_vs_exact": 0.015637360743313344,
+    "passed": true
+  },
+  "literature_scan_2026": [
+    "arXiv:2612.06189v1 (Dec 2026, Y. Meurice - Roadmap for proving YM gap with TRG; notes Nov 2026 assessment that submitted Lean code does not prove infinite-volume uniqueness or mass gap)",
+    "arXiv:2611.11534 (Nov 2026 - SU(2) Yang-Mills: Spectral Bounds, Vacuum)",
+    "arXiv:2503.15539v3 (Sep 2026 - Describing the Yang-Mills Mass Gap; explicitly confirms 4D continuum YM & uniform physical gap remain unproved)",
+    "arXiv:2510.22788v1 (Oct 2025, R. Nissim - U(N) lattice Yang-Mills in the 't Hooft regime)"
+  ]
+}
