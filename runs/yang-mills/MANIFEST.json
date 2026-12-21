@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2026-12-21T16:25:03.491923+00:00",
-  "audit_round": "R10",
-  "run_id": "ym-su2-20261221-r10",
+  "generated_utc": "2026-12-21T17:18:09.103768+00:00",
+  "audit_round": "R11",
+  "run_id": "ym-su2-20261221-r11",
   "scope": "runs/yang-mills/",
   "github_repo": "Musab-Banat/yang-mills-su2-lean4",
   "git_branch": "exp/yang-mills",
   "last_confirmed_commit_sha": "4a03c5796bbdaed918500236f8f34803903b3bb5",
-  "lean4_ci_status": "GREEN (CI #2, 6074fda, run 50833386910, completed / success)",
+  "lean4_ci_status": "YangMillsTargets.lean: GREEN (CI #2, 6074fda); YangMillsRound11Bounds.lean: UNCOMPILED_PENDING_CI",
   "files": {
     "FINAL_PACKAGE_R2.json": {
       "sha256": "b9f75f73e90655c18e3f5b7f80b2c4d72fae78d3a846cc56bee46ab35fa80899",
@@ -24,6 +24,10 @@
       "sha256": "c9fc9321e00e1c593949513ad9a9a6911ee6fc16575b1a100c79b00da5d7260b",
       "bytes": 3003
     },
+    "lean/YangMillsRound11Bounds.lean": {
+      "sha256": "2284b74e629a27048d6ded6452526c1301b9006e2e7ff02dbbc19d61874cadf6",
+      "bytes": 2855
+    },
     "lean/YangMillsTargets.lean": {
       "sha256": "23d7028b01f44c3ee363b43fbda85635a50f3560eee2807f0288e43e0751db26",
       "bytes": 2983
@@ -35,6 +39,10 @@
     "verification_results_r10.json": {
       "sha256": "46029be903592713b0dc8b20a96680c5f3bfc1c9c108164ff7f41f41ee0cb841",
       "bytes": 1345
+    },
+    "verification_results_r11.json": {
+      "sha256": "e109a41128fbe88b7ad41d7692c86d49edb257138c7126d2930f6def04df4cbb",
+      "bytes": 2873
     },
     "verification_results_r2.json": {
       "sha256": "7b4a88ddb3555da3d9fd8e73a676a470932a3a576fa565497fe47792e5baa479",
@@ -75,6 +83,10 @@
     "verify_ym_targets_r10.py": {
       "sha256": "2191339a80dfca0ec84240eff478675fde719bb7aff0d8962f39610e8b3e81ff",
       "bytes": 6019
+    },
+    "verify_ym_targets_r11.py": {
+      "sha256": "637a881bbea05267636a85036e2885d4b55297b21f41d69cd576a314f312b138",
+      "bytes": 5652
     },
     "verify_ym_targets_r2.py": {
       "sha256": "333b415519ea14f47c841bfb58d8a29df8f3870eebe420c609b0438377fd8247",
