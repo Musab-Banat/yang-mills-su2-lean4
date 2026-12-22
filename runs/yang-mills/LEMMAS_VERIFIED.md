@@ -115,3 +115,14 @@
   - `f40b0a6`: `r21..r28.json`.
   - `ee6437f`: `YangMillsCreutzBulk.lean`، `YangMillsUniformThreshold.lean`، `YangMillsGaussDegree.lean`.
 - **Lean 4.36.0 `CI #7`:** **`completed / success`** (`actions/runs/51044382208`) — الآن **`8/8` ملفات خضراء** عبر `CI #2–#7`!
+
+
+### إضافات R31 (`593e60b` مؤكد على GitHub + ملف Lean 4.36.0 تاسع)
+- **تثبيت الرفع المؤكد:** أحدث إيداع مؤكد على `exp/yang-mills` هو **`593e60b`** (`R29–R30`, `MANIFEST.json` `74/74 OK`)، و**`CI #7` (`ee6437f`, `8/8` ملفات خضراء)** مؤكد.
+- **ملف Lean 4.36.0 التاسع المستقل (`lean/YangMillsFreeEnergyBounds.lean`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms`):
+  1. `su2_f_coeff_4_exact` (`-1/384` — الخطأ #13)
+  2. `su2_u_coeff_3_from_f` (`4/384 = 1/96`)
+  3. `su2_var_coeff_2_from_u` (`3/96 = 1/32`)
+  4. `su2_var_leading_positive` (`n^2 < 800` لجميع `n ≤ 28`)
+  5. `su2_two_loop_exponent_exact` (`β_1 / (2 β_0^2) = 51/121`)
+  *(الحالة: `UNCOMPILED_PENDING_CI8`)*
