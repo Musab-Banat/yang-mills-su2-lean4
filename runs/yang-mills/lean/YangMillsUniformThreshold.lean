@@ -25,4 +25,9 @@ theorem unif_gap_strictly_improves (S E1 E2 : Int) (h : E1 < E2) :
     S - E2 < S - E1 := by
   omega
 
+#print axioms unif_gap_pos_of_error_lt_lead
+#print axioms unif_gap_monotone_in_error
+#print axioms unif_gap_strictly_improves
+
+
 end YangMillsUniformThreshold

@@ -30,4 +30,9 @@ theorem creutz_corner_distance_nonneg (R T x y : Int) (hx : x ≤ R) (hy : y ≤
     0 ≤ (R - x) + (T - y) := by
   omega
 
+#print axioms creutz_lframe_area
+#print axioms creutz_bulk_cancels_interior
+#print axioms creutz_corner_distance_nonneg
+
+
 end YangMillsCreutzBulk

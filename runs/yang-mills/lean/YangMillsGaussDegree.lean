@@ -32,4 +32,9 @@ theorem cube_exact_external_plaqs :
     4 * 12 = 48 ∧ 48 = 8 * 6 ∧ 48 < 20 * 6 := by
   decide
 
+#print axioms z4_link_external_plaqs
+#print axioms gauss_external_degree_le_8n
+#print axioms cube_exact_external_plaqs
+
+
 end YangMillsGaussDegree
