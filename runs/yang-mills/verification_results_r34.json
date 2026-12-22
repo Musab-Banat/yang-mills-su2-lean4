@@ -1,0 +1,36 @@
+{
+  "run_id": "ym-su2-20261222-r34",
+  "round": "R34",
+  "honesty_gate": "لم أثبت المسألة",
+  "last_confirmed_commit_sha": "4eb8335",
+  "last_confirmed_ci": "CI #8 GREEN (9/9 Lean 4.36.0 files)",
+  "new_lean_file": "lean/YangMillsRedTeamBridge.lean (UNCOMPILED_PENDING_CI9)",
+  "lean_toolchain_pinned": {"ok": true, "value": "leanprover/lean4:v4.36.0"},
+  "lean_static_audit": {"total_files": 10, "all_clean": true},
+  "governance_checks": {
+    "all_ok": true,
+    "details": {
+      "no_pending_ci8_in_lemmas": true,
+      "ci8_green_4eb8335_recorded": true,
+      "no_4_5_in_readme": true,
+      "no_4_5_in_lemmas": true,
+      "honesty_gate_in_lemmas": true,
+      "red_team_obstructions_4_recorded": true
+    }
+  },
+  "bridge_mirror_checks": {
+    "all_ok": true,
+    "details": {
+      "geom_tail_bound_ratio_quarter": true,
+      "lattice_gap_pos_of_fp_margin": true,
+      "fp_margin_gives_mass_gap_ge_4": true,
+      "kp_domination_step_rational": true,
+      "su2_fp_radii_ordering_scaled": true,
+      "radii_rounding_matches_exact": true
+    }
+  },
+  "self_caught_errors_count": 13,
+  "millennium_score": "1/5",
+  "partial_a1_score": "3/5",
+  "passed": true
+}
