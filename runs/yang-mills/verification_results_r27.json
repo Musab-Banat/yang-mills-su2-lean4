@@ -1,0 +1,35 @@
+{
+  "audit_round": "R27",
+  "run_id": "ym-su2-20261222-r27",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2"
+  },
+  "r27_strong_to_continuum_gap": {
+    "SU2": {
+      "beta_FP_I_gauss9": 0.011586792372588231,
+      "beta_unif_I_gauss9": 0.010080541889620664,
+      "beta_crossover_benchmark": 2.25,
+      "beta_scaling_window_benchmark": 2.5,
+      "multiplier_to_crossover": 194.18661590268923,
+      "multiplier_to_scaling_window": 215.7629065585436,
+      "a_Lambda_2loop_at_beta_FP_I": 0.3010035470735773,
+      "a_Lambda_2loop_at_beta_2p5": 0.003575785671990067,
+      "a_Lambda_2loop_at_beta_3p0": 0.0010051894696834279
+    },
+    "SU3": {
+      "beta_FP_I_gauss9": 0.011460756996274066,
+      "beta_unif_I_gauss9": 0.010115749609679224,
+      "beta_crossover_benchmark": 5.6,
+      "beta_scaling_window_benchmark": 6.0,
+      "multiplier_to_crossover": 488.6239191547801,
+      "multiplier_to_scaling_window": 523.5256276658358,
+      "a_Lambda_2loop_at_beta_FP_I": 0.21663042047961967,
+      "a_Lambda_2loop_at_beta_6p0": 0.0023461336668890785,
+      "a_Lambda_2loop_at_beta_6p5": 0.0013342213878679006
+    },
+    "exact_exponent_b1_over_2b0sq_universal": 0.42148760330578516,
+    "expected_51_over_121": 0.4214876033057851
+  },
+  "passed": true
+}

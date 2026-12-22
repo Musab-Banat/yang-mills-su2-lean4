@@ -1,0 +1,56 @@
+{
+  "audit_round": "R26",
+  "run_id": "ym-su2-20261222-r26",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "numpy": "2.1.3"
+  },
+  "r26_large_N_t_hooft_scaling_a1": [
+    {
+      "N": 2,
+      "beta": 0.04,
+      "t_hooft_lambda_at_0p04": 200.0,
+      "t_hooft_lambda_at_beta_FP_I": 690.4413009873394,
+      "rho_I_over_beta_mc": 0.9942338219005158,
+      "rel_err_from_1": 0.005766178099484209,
+      "r_fund_times_lambda_mc": 1.9884676438010316,
+      "r_fund_times_lambda_exact_lead": 2.0,
+      "haar_var_ReTr": 0.9942658165797881
+    },
+    {
+      "N": 3,
+      "beta": 0.04,
+      "t_hooft_lambda_at_0p04": 450.0,
+      "t_hooft_lambda_at_beta_FP_I": 1553.4929272215138,
+      "rho_I_over_beta_mc": 0.9985230779018474,
+      "rel_err_from_1": 0.0014769220981526443,
+      "r_fund_times_lambda_mc": 0.9985230779018475,
+      "r_fund_times_lambda_exact_lead": 1.0,
+      "haar_var_ReTr": 0.49760833652408754
+    },
+    {
+      "N": 4,
+      "beta": 0.04,
+      "t_hooft_lambda_at_0p04": 800.0,
+      "t_hooft_lambda_at_beta_FP_I": 2761.765203949358,
+      "rho_I_over_beta_mc": 1.0064993954109138,
+      "rel_err_from_1": 0.006499395410913822,
+      "r_fund_times_lambda_mc": 1.0064993954109138,
+      "r_fund_times_lambda_exact_lead": 1.0,
+      "haar_var_ReTr": 0.5031998376662878
+    },
+    {
+      "N": 6,
+      "beta": 0.04,
+      "t_hooft_lambda_at_0p04": 1800.0,
+      "t_hooft_lambda_at_beta_FP_I": 6213.971708886055,
+      "rho_I_over_beta_mc": 1.0019527582806722,
+      "rel_err_from_1": 0.0019527582806722066,
+      "r_fund_times_lambda_mc": 1.0019527582806724,
+      "r_fund_times_lambda_exact_lead": 1.0,
+      "haar_var_ReTr": 0.5009468569017045
+    }
+  ],
+  "passed": true
+}

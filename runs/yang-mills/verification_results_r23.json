@@ -1,0 +1,37 @@
+{
+  "audit_round": "R23",
+  "run_id": "ym-su2-20261222-r23",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r23_uniform_area_law_progression_a1": {
+    "SU2": {
+      "R16_NormII_attach21": 0.0045368062161894075,
+      "R19_NormII_attach9": 0.005078596391065945,
+      "R23_NormI_attach9": {
+        "beta_unif": 0.010080541889620664,
+        "fraction_of_beta_FP_I": 0.8700028071158831,
+        "alpha_star": 0.07150533046351522,
+        "sigma_lead_at_threshold": 5.983446854050096
+      },
+      "total_multiplier_R23_over_R16": 2.221946763705415
+    },
+    "SU3": {
+      "R16_NormII_attach21": 0.0030639538751208147,
+      "R19_NormII_attach9": 0.0034284546743060694,
+      "R23_NormI_attach9": {
+        "beta_unif": 0.010115749609679224,
+        "fraction_of_beta_FP_I": 0.882642360619625,
+        "alpha_star": 0.07631797650078175,
+        "sigma_lead_at_threshold": 7.454038018894979
+      },
+      "total_multiplier_R23_over_R16": 3.3015345602356203
+    },
+    "ratio_SU3_to_SU2_R23": 1.0034926416103496
+  },
+  "passed": true
+}
