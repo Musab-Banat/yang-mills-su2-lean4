@@ -1,0 +1,34 @@
+{
+  "audit_round": "R33",
+  "run_id": "ym-su2-20261222-r33",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "lean_files_on_disk": 9
+  },
+  "lean_static_audit_all_9": [
+    {"file": "YangMillsCreutzBulk.lean", "forbidden_tokens": [], "clean": true},
+    {"file": "YangMillsCreutzRatio.lean", "forbidden_tokens": [], "clean": true},
+    {"file": "YangMillsFreeEnergyBounds.lean", "forbidden_tokens": [], "clean": true},
+    {"file": "YangMillsGaussDegree.lean", "forbidden_tokens": [], "clean": true},
+    {"file": "YangMillsRound11Bounds.lean", "forbidden_tokens": [], "clean": true},
+    {"file": "YangMillsStringTension.lean", "forbidden_tokens": [], "clean": true},
+    {"file": "YangMillsTargets.lean", "forbidden_tokens": [], "clean": true},
+    {"file": "YangMillsUnifiedNorm.lean", "forbidden_tokens": [], "clean": true},
+    {"file": "YangMillsUniformThreshold.lean", "forbidden_tokens": [], "clean": true}
+  ],
+  "checks_r24_to_r32": {
+    "r24_master_baseline_passed": true,
+    "r25_sun_scaling_passed": true,
+    "r26_t_hooft_passed": true,
+    "r27_2loop_gap_passed": true,
+    "r28_free_energy_fixed_passed": true,
+    "r29_sympy_O_b6_passed": true,
+    "r30_ci7_green_8_of_8": true,
+    "r31_lean9_mirror_passed": true,
+    "r32_su3_cubic_singlet_passed": true
+  },
+  "honesty_gate_r8_to_r32_all_true": true,
+  "honesty_gate_count": 25,
+  "passed": true
+}
