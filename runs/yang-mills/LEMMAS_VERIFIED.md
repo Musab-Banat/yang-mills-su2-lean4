@@ -103,3 +103,15 @@
   - `arXiv:2606.28945v2` `[math-ph]` (9 Aug 2026): *The heat-kernel master field on $\mathbb{Z}^d$ at strong coupling*.
   - `arXiv:2503.15539v3` `[physics.gen-ph]` (Shoshauna Gauvin, 14 Sep 2026): *Describing the Yang-Mills Mass Gap*.
   - `arXiv:2608.02452v1` `[hep-th]` (3 Aug 2026): *Higher Form Codes and Lattice Yang-Mills Theory*.
+
+
+### إضافات R29
+- **نتائج Python/SymPy R29 (`verify_ym_targets_r29.py`):** التحقق الرمزي الدقيق لمتسلسلة الطاقة الحرة والتوقع والتباين لـ $SU(2)$ حتى $O(\beta^6)$ والتحقق من تناسب التمثيلات العليا $j \in \{1/2, 1, 3/2, 2\}$ عند $\beta = 0.04$.
+
+
+### ترقية R30 — نجاح Lean 4.36.0 CI #7 (`8/8` ملفات خضراء!)
+- **الرفع المؤكد على `exp/yang-mills` (`Musab-Banat/yang-mills-su2-lean4`):**
+  - `9682717`: `LEMMAS_VERIFIED.md`، `SUMMARY_R1_R24.md`، `MANIFEST.json` (`71/71 OK`)، `r15..r20.json`.
+  - `f40b0a6`: `r21..r28.json`.
+  - `ee6437f`: `YangMillsCreutzBulk.lean`، `YangMillsUniformThreshold.lean`، `YangMillsGaussDegree.lean`.
+- **Lean 4.36.0 `CI #7`:** **`completed / success`** (`actions/runs/51044382208`) — الآن **`8/8` ملفات خضراء** عبر `CI #2–#7`!

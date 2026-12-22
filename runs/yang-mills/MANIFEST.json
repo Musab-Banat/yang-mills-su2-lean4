@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2026-12-22T10:26:04.004763+00:00",
-  "audit_round": "R28",
-  "run_id": "ym-su2-20261222-r28",
+  "generated_utc": "2026-12-22T12:45:28.437346+00:00",
+  "audit_round": "R30",
+  "run_id": "ym-su2-20261222-r30",
   "scope": "runs/yang-mills/",
   "github_repo": "Musab-Banat/yang-mills-su2-lean4",
   "git_branch": "exp/yang-mills",
-  "last_confirmed_commit_sha": "6dac1ba (YangMillsCreutzRatio.lean CI #6 GREEN, run 50890901823)",
-  "lean4_ci_status": "5 files GREEN (CI #2-#6); CreutzBulk + UniformThreshold + GaussDegree: UNCOMPILED_PENDING_CI",
+  "last_confirmed_commit_sha": "ee6437f (CI #7 GREEN, run 51044382208 — 8/8 Lean files GREEN)",
+  "lean4_ci_status": "8/8 files GREEN (CI #2-#7, run 51044382208)",
   "lemmas_registry": "runs/yang-mills/LEMMAS_VERIFIED.md",
   "summary_doc": "runs/yang-mills/SUMMARY_R1_R24.md",
   "files": {
@@ -15,8 +15,8 @@
       "bytes": 2432
     },
     "LEMMAS_VERIFIED.md": {
-      "sha256": "4d13783b427ae58fc35a8772ce4aceef6192a790fbc8b3de9c940affd29d837e",
-      "bytes": 13898
+      "sha256": "c58847d17cb5432b57db672068014d76f02644d5da1bd68db548b8392c6b2ecd",
+      "bytes": 14814
     },
     "README.md": {
       "sha256": "43241e4c40449539b3f6cec768540cc55b234b0c5e8549fcd1524bbad2f398d5",
@@ -154,9 +154,17 @@
       "sha256": "758d20ad381d7d07e0e20c36de33c9016ef8fb88e8ef470c2805ba08f86cb83a",
       "bytes": 1300
     },
+    "verification_results_r29.json": {
+      "sha256": "4f69685ae4f24fb77ca0a218055f421f3a38899f2ff3a532f5ba851728c6e559",
+      "bytes": 1281
+    },
     "verification_results_r3.json": {
       "sha256": "6f5ff5119c42af0f1b5e11cfabb489d572cfdd193802caca4bda15fb632761a1",
       "bytes": 2086
+    },
+    "verification_results_r30.json": {
+      "sha256": "b8a3a53631cc2f257e3c23d4f5f1666b432c726a56a9e402893bf18e145727c6",
+      "bytes": 384
     },
     "verification_results_r4.json": {
       "sha256": "30dc360d35ca8f5506c137cbfdbc74e8facecf7db8a8e2897d2c53ff09e512e9",
@@ -265,6 +273,10 @@
     "verify_ym_targets_r28.py": {
       "sha256": "764c9bb6321e787825532921a2ef8aecb6b4ec6cca22bd6ed9e5a212c9f4475d",
       "bytes": 2709
+    },
+    "verify_ym_targets_r29.py": {
+      "sha256": "5ffce869380638789f7656f289d4cd9cd93f552a624f1675096aba14700a0a46",
+      "bytes": 2906
     },
     "verify_ym_targets_r3.py": {
       "sha256": "ea47b936ed939e06207e2776f1e210350cb87b37ead3967ed26fc8ae8083ac8c",
