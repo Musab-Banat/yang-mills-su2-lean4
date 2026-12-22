@@ -67,4 +67,13 @@ theorem z4_plaquette_degree_and_nmin :
     (20 + 1 : Nat) = 21 ∧ 21 < 4 * 6 := by
   decide
 
+#print axioms n5_forces_E_eq_10
+#print axioms n6_cube_equilibrium
+#print axioms fp_budget_beats_kp_order2
+#print axioms su3_to_su2_unified_d2_ratio_3_to_2
+#print axioms sun_fund_and_adj_dims
+#print axioms sun_leading_coeff_exceeds_su2_d2
+#print axioms z4_plaquette_degree_and_nmin
+
+
 end YangMillsRound11Bounds

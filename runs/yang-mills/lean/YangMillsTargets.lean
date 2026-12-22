@@ -35,13 +35,7 @@ def sqInt (z : Int) : Int := z * z
 
 theorem sqInt_nonneg (z : Int) : 0 ≤ sqInt z := by
   unfold sqInt
-  cases Int.le_total 0 z with
-  | inl hz => exact Int.mul_nonneg hz hz
-  | inr hz =>
-      have hneg : 0 ≤ -z := by omega
-      have hmul : 0 ≤ (-z) * (-z) := Int.mul_nonneg hneg hneg
-      rw [Int.neg_mul_neg] at hmul
-      exact hmul
+  exact Int.mul_self_nonneg z
 
 def weightedSumSq : List (Int × Int) → Int
   | [] => 0
@@ -54,12 +48,12 @@ theorem weightedSumSq_nonneg (xs : List (Int × Int))
       simp [weightedSumSq]
   | cons hd tl ih =>
       simp only [weightedSumSq]
-      have h1 : 0 ≤ hd.1 := hw hd (List.Mem.head tl)
+      have h1 : 0 ≤ hd.1 := hw hd (List.mem_cons_self ..)
       have h2 : 0 ≤ sqInt hd.2 := sqInt_nonneg hd.2
       have h3 : 0 ≤ hd.1 * sqInt hd.2 := Int.mul_nonneg h1 h2
       have h4 : 0 ≤ weightedSumSq tl :=
-        ih (fun p hp => hw p (List.Mem.tail hd hp))
-      omega
+        ih (fun p hp => hw p (List.mem_cons_of_mem hd hp))
+      exact Int.add_nonneg h3 h4
 
 /--
   Lemma 2 (Algebraic Core of Kotecky-Preiss Domination Step):
@@ -72,5 +66,10 @@ theorem weightedSumSq_nonneg (xs : List (Int × Int))
 theorem kp_domination_step (S A M : Int) (hSA : S ≤ A) (hM : 0 ≤ M) :
     M * S ≤ M * A :=
   Int.mul_le_mul_of_nonneg_left hSA hM
+
+#print axioms sqInt_nonneg
+#print axioms weightedSumSq_nonneg
+#print axioms kp_domination_step
+
 
 end YangMillsTargets
