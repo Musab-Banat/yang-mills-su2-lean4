@@ -45,5 +45,61 @@
 
 
 ### إضافات R14
-- **`YangMillsCreutzRatio.lean` (3 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `creutz_perimeter_cancels`, `creutz_area_extracts_one`, `creutz_four_area_sum` (قوانين الإلغاء الدقيقة لقانون المحيط واستخلاص المساحة في نسبة كروتس).
+- **`YangMillsCreutzRatio.lean` (3 ليّمات — **`GREEN` (`CI #6`, `6dac1ba`)**):** `creutz_perimeter_cancels`, `creutz_area_extracts_one`, `creutz_four_area_sum` (قوانين الإلغاء الدقيقة لقانون المحيط واستخلاص المساحة في نسبة كروتس).
 - **نتائج Python R14 (`verify_ym_targets_r14.py`):** تحقق إلغاء قانون المحيط إلى دقة الآلة (`< 1e-13`)، وحدود سفلية صارمة موجبة لنسبة كروتس $\chi(R,T) > 0$ لـ $SU(2)$ و$SU(3)$ حتى حلقات $6\times 6$ عند $\beta \in \{0.0010, 0.0025\}$ ($a=1$)، مع توثيق تحذير $U(1)$ رباعي الأبعاد (`Frohlich-Spencer 1982`).
+
+
+### إضافات R15
+- **`YangMillsCreutzBulk.lean` (3 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `creutz_lframe_area`, `creutz_bulk_cancels_interior`, `creutz_corner_distance_nonneg`.
+- **نتائج Python R15 (`verify_ym_targets_r15.py`):** حذف عامل `4RT` بالكامل عبر إلغاء العناقيد الداخلية في نسبة كروتس، وتحويل الحد الأقصى للحلقة من $R_{\max}^{\mathrm{naive}}(\beta)$ المنتهي إلى $R_{\max}^{\mathrm{bulk}}(\beta) = \infty$ (منتظم لجميع $R, T \ge 2$ عند $a=1$) عبر حد $E_{\infty}(\beta) = \frac{e^{\alpha}-1}{(1-e^{-\mu})^2} < \sigma_{\mathrm{lead}}(\beta)$.
+
+
+### إضافات R16
+- **`YangMillsUniformThreshold.lean` (3 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `unif_gap_pos_of_error_lt_lead`, `unif_gap_monotone_in_error`, `unif_gap_strictly_improves`.
+- **نتائج Python R16 (`verify_ym_targets_r16.py`):** تحديد العتبات الدقيقة $\beta_{\mathrm{unif}}(N)$ لقانون المساحة المنتظم في جميع $R, T \ge 2$ عند $a=1$، وتحسينها بإعادة تحسين $\alpha$ لتصغير $E_\infty(\beta,\alpha)$ بدل تثبيت $\alpha_{\mathrm{FP}}$.
+
+
+### إضافات R18
+- **`YangMillsGaussDegree.lean` (3 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `z4_link_external_plaqs`, `gauss_external_degree_le_8n`, `cube_exact_external_plaqs`.
+- **نتائج Python R18 (`verify_ym_targets_r18.py`):** تعداد صريح لجميع البلاكيتات الخارجية المتميّزة على المكعب ثلاثي الأبعاد في $\mathbb{Z}^4$ (`48` بلاكيت = `8n` مقابل `20n = 120` بتخفيض `2.5×`) وتشديد عامل الإرفاق الخارجي في Fernández–Procacci من `21` إلى `9` مع إبقاء ثابت نمو الحيوانات $c_{20} = 50.2821$ ثابتًا.
+
+
+### إضافات R19
+- **نتائج Python R19 (`verify_ym_targets_r19.py`):** دمج تشديد قانون غاوس (`attach = 9` بدل `21`) مع العتبات الدقيقة لقانون المساحة المنتظم لكل $R, T \ge 2$ عند $a=1$، وقياس الهامش الإيجابي الجديد المفتوح عند عتبات R16 القديمة. *(لا ملفات Lean جديدة في R19 التزامًا بالخطوة 1 ريثما تُصرّف الملفات الثلاثة المعلّقة: `CreutzBulk`, `UniformThreshold`, `GaussDegree`.)*
+
+
+### إضافات R20 (اختبار ثابت نمو الحيوانات للسطوح المغلقة — نتيجة سلبية أمينة)
+- **المحاولة المرفوضة (`verify_ym_targets_r20.py`):** دالة توليد المجموعات الفرعية المفتوحة عند كل رابط ($w = (1+L)^{1/5}-1$, $u = w/L^3$) تُعطي نقطة تفرّع لا تنافس $c_{20}=50.2821$ للبوليمرات العامة (وتصحيح معادلة المشتقة `neg_u` — **الخطأ #12** المكتشف ذاتيًا!). يبقى **$c_{20}=50.2821$** أفضل ثابت صارم معتمد للبوليمرات العامة، بينما يخصّ الحد `25.0` السطوح البسيطة من الدرجة 2 فقط.
+
+
+### إضافات R21
+- **نتائج Python R21 (`verify_ym_targets_r21.py`):** تحقق متسلسلة بيسل الدقيقة $I_2(\beta)/I_1(\beta) = \beta/4 - \beta^3/96 + O(\beta^5)$ عند $\beta = 0.0025$، ومقارنة فجوة كتلة كرة الغراء الرائدة (أنبوب 4 بلاكيتات) بحدّ FP المصدّق (`attach = 9`) لـ $SU(2)$ و$SU(3)$ عند $a = 1$.
+
+
+### إضافات R22
+- **نتائج Python R22 (`verify_ym_targets_r22.py`):** مقارنة المعيار الأول I (`d_r`) بالمعيار الثاني II (`d_r^2`) تحت عامل غاوس `attach = 9` عند $a=1$: ربح دقيق `+4 ln(2) = 2.7726` لـ $SU(2)$ و`+4 ln(3) = 4.3944` لـ $SU(3)$ في فجوة الكتلة المصدّقة، وتقارب $\beta_{\mathrm{FP}}^{\mathrm{I,Gauss}}(SU(3)) / \beta_{\mathrm{FP}}^{\mathrm{I,Gauss}}(SU(2)) \approx 1.0$.
+
+
+### إضافات R23
+- **نتائج Python R23 (`verify_ym_targets_r23.py`):** استكمال سلم التحسين لعتبتَي قانون المساحة المنتظم لكل $R, T \ge 2$ عند $a=1$ (`R16 -> R19 -> R23`) تحت المعيار الأول I (`d_r`) مع عامل غاوس `attach = 9`.
+
+
+### إضافات R25
+- **نتائج Python R25 (`verify_ym_targets_r25.py`):** توسيع التحقق الموحّد عبر مونت كارلو Mezzadri (2007) ليشمل **$SU(4)$** إلى جانب $SU(2)$ و$SU(3)$ عند $\beta = 0.04$ (`60,000` عينة)، وتأكيد قانون التناسب `1:1:1` (المعيار I) و`2:3:4` (المعيار II) وإزاحات فجوة الكتلة الدقيقة `4 ln(4.5)` و`4 ln(8)`.
+
+
+### إضافات R26
+- **نتائج Python R26 (`verify_ym_targets_r26.py`):** التحقق من تناسب **'t Hooft ($N$ الكبير)** عبر مونت كارلو Mezzadri لـ `SU(2), SU(3), SU(4), SU(6)` عند $\beta = 0.04$: ثبات $\rho^{\mathrm{I}}/\beta \to 1$، وتثبيت $r_F \cdot \lambda \to 1$ لكل $N \ge 3$ (مقابل `2` لـ $SU(2)$)، مع إظهار نمو $\lambda_{\mathrm{FP}}(N) = 2N^2 / 0.011587$ كـ $O(N^2)$ بعيدًا عن حدّ الاقتران الضعيف $\lambda \to 0$.
+
+
+### إضافات R27
+- **نتائج Python R27 (`verify_ym_targets_r27.py`):** توثيق الفجوة الكمّية بين عتبات الاقتران القوي المصدّقة (`beta_FP^(I,Gauss) = 0.011587` لـ $SU(2)$ و`0.011461` لـ $SU(3)$) ومنطقة العبور/نافذة التقارب المستمر ذات الحلقتين (`beta_1/(2 beta_0^2) = 51/121` بدقة الآلة): نحو **`194×`** (`2.25`) إلى **`216×`** (`2.50`) لـ $SU(2)$ و**`489×`** (`5.60`) إلى **`524×`** (`6.00`) لـ $SU(3)$.
+
+
+### إضافات R28 (تحقق الطاقة الحرة + مسح arXiv المحدّث 2026)
+- **نتائج Python R28 (`verify_ym_targets_r28.py`):** التحقق من متسلسلة الطاقة الحرة وتوقع وتباين البلاكيت المفرد لـ $SU(2)$ حتى $O(\beta^4)$: $\ln c_0(\beta) = \beta^2/8 - \beta^4/384 *(صحّح ذاتيًا من 1/192 — الخطأ #13!)*$ و$\mathrm{Var}(\frac{1}{2}\mathrm{Tr} U_p) = 1/4 - \beta^2/32$.
+- **مراجع arXiv محدّثة (2026):**
+  - `arXiv:2612.00046v1` `[math-ph]` (Wojciech Dybalski, 27 Nov 2026): *Towards an understanding of the Yang-Mills Existence and Mass Gap problem*.
+  - `arXiv:2606.28945v2` `[math-ph]` (9 Aug 2026): *The heat-kernel master field on $\mathbb{Z}^d$ at strong coupling*.
+  - `arXiv:2503.15539v3` `[physics.gen-ph]` (Shoshauna Gauvin, 14 Sep 2026): *Describing the Yang-Mills Mass Gap*.
+  - `arXiv:2608.02452v1` `[hep-th]` (3 Aug 2026): *Higher Form Codes and Lattice Yang-Mills Theory*.

@@ -1,0 +1,80 @@
+{
+  "audit_round": "R15",
+  "run_id": "ym-su2-20261222-r15",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r15_creutz_naive_vs_bulk_cancellation_a1": [
+    {
+      "group": "SU(2)",
+      "beta": 0.001,
+      "sigma_lead": 8.294049681768692,
+      "delta_FP": 3.3984755675789904e-06,
+      "mu_opt": 1.6516030206789096,
+      "R_max_naive_from_4RT": 781,
+      "E_infty_uniform_bound": 0.23433475649149427,
+      "sigma_uniform_lb_all_RT_ge_2": 8.059714925277198,
+      "R_max_bulk_cancelled_certified_infinity": true
+    },
+    {
+      "group": "SU(3)",
+      "beta": 0.001,
+      "sigma_lead": 9.795130530640469,
+      "delta_FP": 4.16284656962201e-05,
+      "mu_opt": 1.2453670668462549,
+      "R_max_naive_from_4RT": 243,
+      "E_infty_uniform_bound": 0.3018390654481702,
+      "sigma_uniform_lb_all_RT_ge_2": 9.493291465192298,
+      "R_max_bulk_cancelled_certified_infinity": true
+    },
+    {
+      "group": "SU(2)",
+      "beta": 0.0025,
+      "sigma_lead": 7.377759168644472,
+      "delta_FP": 0.001038703049801411,
+      "mu_opt": 0.7344687133198096,
+      "R_max_naive_from_4RT": 42,
+      "E_infty_uniform_bound": 0.5656260494605939,
+      "sigma_uniform_lb_all_RT_ge_2": 6.812133119183878,
+      "R_max_bulk_cancelled_certified_infinity": true
+    },
+    {
+      "group": "SU(3)",
+      "beta": 0.0025,
+      "sigma_lead": 8.874358082831415,
+      "delta_FP": 0.015068948471149066,
+      "mu_opt": 0.32707644423449683,
+      "R_max_naive_from_4RT": 12,
+      "E_infty_uniform_bound": 1.9670577951516752,
+      "sigma_uniform_lb_all_RT_ge_2": 6.907300287679741,
+      "R_max_bulk_cancelled_certified_infinity": true
+    },
+    {
+      "group": "SU(2)",
+      "beta": 0.0034,
+      "sigma_lead": 7.070274690146347,
+      "delta_FP": 0.007733405247029588,
+      "mu_opt": 0.4264779402019711,
+      "R_max_naive_from_4RT": 15,
+      "E_infty_uniform_bound": 1.2699530164484591,
+      "sigma_uniform_lb_all_RT_ge_2": 5.800321673697887,
+      "R_max_bulk_cancelled_certified_infinity": true
+    },
+    {
+      "group": "SU(3)",
+      "beta": 0.0034,
+      "sigma_lead": 8.56419182125809,
+      "delta_FP": 0.13336756263452146,
+      "mu_opt": 0.018391854929254364,
+      "R_max_naive_from_4RT": 4,
+      "E_infty_uniform_bound": 460.9571842695788,
+      "sigma_uniform_lb_all_RT_ge_2": -452.39299244832074,
+      "R_max_bulk_cancelled_certified_infinity": false
+    }
+  ],
+  "passed": false
+}

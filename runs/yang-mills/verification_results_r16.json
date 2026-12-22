@@ -1,0 +1,47 @@
+{
+  "audit_round": "R16",
+  "run_id": "ym-su2-20261222-r16",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r16_uniform_area_law_thresholds_a1": {
+    "SU2": {
+      "beta_FP_norm_II": 0.005203022403233749,
+      "fixed_alpha": {
+        "beta_unif": 0.004424677650136312,
+        "fraction_of_beta_FP": 0.8504052658674532,
+        "alpha_at_threshold": 0.14244211353407,
+        "sigma_lead_at_threshold": 6.8068530274623065
+      },
+      "optimized_alpha": {
+        "beta_unif": 0.0045368062161894075,
+        "fraction_of_beta_FP": 0.8719559257268853,
+        "alpha_at_threshold": 0.07903238989582748,
+        "sigma_lead_at_threshold": 6.781827209822852
+      }
+    },
+    "SU3": {
+      "beta_FP_norm_II": 0.003462820860004642,
+      "fixed_alpha": {
+        "beta_unif": 0.0030050154583779838,
+        "fraction_of_beta_FP": 0.8677940846105321,
+        "alpha_at_threshold": 0.14244211353407,
+        "sigma_lead_at_threshold": 8.688860715134052
+      },
+      "optimized_alpha": {
+        "beta_unif": 0.0030639538751208147,
+        "fraction_of_beta_FP": 0.8848144327964766,
+        "alpha_at_threshold": 0.0846650463562368,
+        "sigma_lead_at_threshold": 8.669261655962643
+      }
+    },
+    "ratio_SU3_to_SU2_fixed_alpha": 0.6791490128745102,
+    "ratio_SU3_to_SU2_opt_alpha": 0.6753548044849746,
+    "comparison_FP_ratio_2_over_3": 0.6655402555738471
+  },
+  "passed": true
+}

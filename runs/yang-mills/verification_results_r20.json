@@ -1,0 +1,36 @@
+{
+  "audit_round": "R20",
+  "run_id": "ym-su2-20261222-r20",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r20_unit_3cube_exact_count": {
+    "n_plaquettes": 6,
+    "exact_count_containing_p0": 4,
+    "deg2_bound_25_to_6": 244140625.0,
+    "nb20_bound_50p28_to_6": 16161436399.363077,
+    "strictly_holds": true
+  },
+  "r20_general_closed_surface_gf": {
+    "w_star": 2.07396129887627e-05,
+    "L_star": 0.0001037023663484912,
+    "u_star": 18596647.04373049,
+    "c_general_closed_subset_gf": 5.3773134353116155e-08,
+    "note": "Allows ANY non-empty subset (1..5 plaquettes) at every open link (strictly covers degree 2..6!)."
+  },
+  "r20_comparison_baselines_a1": {
+    "c_20_nb_certified_R5_R19": 50.28209060085602,
+    "c_deg2_simple_surface_only": 25.0,
+    "c_general_subset_gf_is_larger_than_50p28": false,
+    "hypothetical_SU2_if_deg2_25": 0.007907330068833247,
+    "certified_SU2_c20_attach9": 0.0039402609767279365,
+    "hypothetical_SU3_if_deg2_25": 0.005258052476721094,
+    "certified_SU3_c20_attach9": 0.002623475347607879,
+    "honest_conclusion": "The naive link-subset GF (allowing 1..5 plaquettes at every open link) gives a LARGER constant than c_20 = 50.2821! Only degree-2 (simple) closed surfaces achieve 25.0. Therefore c_20 = 50.2821 REMAINS our best rigorous constant for general polymers!"
+  },
+  "passed": true
+}

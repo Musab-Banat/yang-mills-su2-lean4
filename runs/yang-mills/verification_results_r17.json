@@ -1,0 +1,66 @@
+{
+  "audit_round": "R17",
+  "run_id": "ym-su2-20261222-r17",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "lean_files_scanned": 7
+  },
+  "lean_static_audit_all": [
+    {
+      "file": "YangMillsCreutzBulk.lean",
+      "forbidden_tokens": [],
+      "clean": true
+    },
+    {
+      "file": "YangMillsCreutzRatio.lean",
+      "forbidden_tokens": [],
+      "clean": true
+    },
+    {
+      "file": "YangMillsRound11Bounds.lean",
+      "forbidden_tokens": [],
+      "clean": true
+    },
+    {
+      "file": "YangMillsStringTension.lean",
+      "forbidden_tokens": [],
+      "clean": true
+    },
+    {
+      "file": "YangMillsTargets.lean",
+      "forbidden_tokens": [],
+      "clean": true
+    },
+    {
+      "file": "YangMillsUnifiedNorm.lean",
+      "forbidden_tokens": [],
+      "clean": true
+    },
+    {
+      "file": "YangMillsUniformThreshold.lean",
+      "forbidden_tokens": [],
+      "clean": true
+    }
+  ],
+  "cross_round_consistency_checks": {
+    "r12_ratio_2_over_3": true,
+    "r13_all_string_tensions_pos": true,
+    "r14_creutz_cancellation_exact": true,
+    "r16_su2_unif_inside_fp": true,
+    "r16_su3_unif_inside_fp": true,
+    "r16_opt_alpha_improves_or_matches": true
+  },
+  "honesty_gate_present_r8_to_r16": {
+    "r8": true,
+    "r9": true,
+    "r10": true,
+    "r11": true,
+    "r12": true,
+    "r13": true,
+    "r14": true,
+    "r15": true,
+    "r16": true
+  },
+  "passed": true
+}
