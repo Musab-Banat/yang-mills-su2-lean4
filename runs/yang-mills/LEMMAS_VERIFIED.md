@@ -50,17 +50,17 @@
 
 
 ### إضافات R15
-- **`YangMillsCreutzBulk.lean` (3 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `creutz_lframe_area`, `creutz_bulk_cancels_interior`, `creutz_corner_distance_nonneg`.
+- **`YangMillsCreutzBulk.lean` (3 ليّمات جديدة — **`GREEN`** (`CI #7`, `ee6437f`)):** `creutz_lframe_area`, `creutz_bulk_cancels_interior`, `creutz_corner_distance_nonneg`.
 - **نتائج Python R15 (`verify_ym_targets_r15.py`):** حذف عامل `4RT` بالكامل عبر إلغاء العناقيد الداخلية في نسبة كروتس، وتحويل الحد الأقصى للحلقة من $R_{\max}^{\mathrm{naive}}(\beta)$ المنتهي إلى $R_{\max}^{\mathrm{bulk}}(\beta) = \infty$ (منتظم لجميع $R, T \ge 2$ عند $a=1$) عبر حد $E_{\infty}(\beta) = \frac{e^{\alpha}-1}{(1-e^{-\mu})^2} < \sigma_{\mathrm{lead}}(\beta)$.
 
 
 ### إضافات R16
-- **`YangMillsUniformThreshold.lean` (3 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `unif_gap_pos_of_error_lt_lead`, `unif_gap_monotone_in_error`, `unif_gap_strictly_improves`.
+- **`YangMillsUniformThreshold.lean` (3 ليّمات جديدة — **`GREEN`** (`CI #7`, `ee6437f`)):** `unif_gap_pos_of_error_lt_lead`, `unif_gap_monotone_in_error`, `unif_gap_strictly_improves`.
 - **نتائج Python R16 (`verify_ym_targets_r16.py`):** تحديد العتبات الدقيقة $\beta_{\mathrm{unif}}(N)$ لقانون المساحة المنتظم في جميع $R, T \ge 2$ عند $a=1$، وتحسينها بإعادة تحسين $\alpha$ لتصغير $E_\infty(\beta,\alpha)$ بدل تثبيت $\alpha_{\mathrm{FP}}$.
 
 
 ### إضافات R18
-- **`YangMillsGaussDegree.lean` (3 ليّمات جديدة — `UNCOMPILED_PENDING_CI`):** `z4_link_external_plaqs`, `gauss_external_degree_le_8n`, `cube_exact_external_plaqs`.
+- **`YangMillsGaussDegree.lean` (3 ليّمات جديدة — **`GREEN`** (`CI #7`, `ee6437f`)):** `z4_link_external_plaqs`, `gauss_external_degree_le_8n`, `cube_exact_external_plaqs`.
 - **نتائج Python R18 (`verify_ym_targets_r18.py`):** تعداد صريح لجميع البلاكيتات الخارجية المتميّزة على المكعب ثلاثي الأبعاد في $\mathbb{Z}^4$ (`48` بلاكيت = `8n` مقابل `20n = 120` بتخفيض `2.5×`) وتشديد عامل الإرفاق الخارجي في Fernández–Procacci من `21` إلى `9` مع إبقاء ثابت نمو الحيوانات $c_{20} = 50.2821$ ثابتًا.
 
 
@@ -125,4 +125,40 @@
   3. `su2_var_coeff_2_from_u` (`3/96 = 1/32`)
   4. `su2_var_leading_positive` (`n^2 < 800` لجميع `n ≤ 28`)
   5. `su2_two_loop_exponent_exact` (`β_1 / (2 β_0^2) = 51/121`)
-  *(الحالة: `UNCOMPILED_PENDING_CI8`)*
+  *(الحالة: **`GREEN`** — `CI #8`، إيداع `4eb8335`)*
+
+
+### إضافات R32
+- **نتائج Python R32 (`verify_ym_targets_r32.py`):** مقارنة عزوم والطاقة الحرة وتباين البلاكيت المفرد لـ **`SU(3)`** مقابل **`SU(2)`** عبر `200,000` عينة Haar (Mezzadri 2007)، وتأكيد العزم التكعيبي غير الصفري $\mathbb{E}[X_3^3] = 1/108$ (مصدر حدّ $+\beta^3/648$ في $\ln c_0^{SU(3)}(\beta)$) مقابل انعدام جميع العزوم الفردية في $SU(2)$.
+
+
+### إضافات R34 (استجابة للتدقيق النقدي المستقل Red-Team بعد `CI #8` / `4eb8335`)
+- **تثبيت سلسلة الأدوات:** أُضيف `lean-toolchain` مثبّتًا على `leanprover/lean4:v4.36.0` في جذر فرع `exp/yang-mills` (إيداع **`fa7094f`**) وداخل `runs/yang-mills/lean-toolchain`.
+- **ترقية `YangMillsFreeEnergyBounds.lean`:** أُزيل وسم الانتظار القديم (`PENDING_CI8`) بعد تأكيد **`CI #8` الأخضر (`4eb8335`)** — الآن **`9/9` ملفات Lean 4.36.0 خضراء** عبر `CI #2–#8`.
+- **تنظيف سلم الدرجات:** أُزيل سطر `4/5 -> 3/5` من النسخة البعيدة لـ `runs/yang-mills/README.md` في إيداع **`c28532c`** (والنسخة المحلية نظيفة) التزامًا بالسلم الأحمر الصارم (السقف `2/5` للمسألة العامة؛ `3/5` فقط للجزئيات المؤكدة في CI عند `a = 1`).
+- **ملف Lean 4.36.0 العاشر المستقل (`lean/YangMillsRedTeamBridge.lean`، نطاق `YangMillsAlt`):** 5 مبرهنات جسرية نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms`):
+  1. `geom_tail_bound_ratio_quarter` (`4 * R ≤ T + R → 3 * R ≤ T`)
+  2. `lattice_gap_pos_of_fp_margin` (`1 ≤ mu_cert → 0 < 4 * mu_cert`)
+  3. `fp_margin_gives_mass_gap_ge_4` (`lhs < alpha ∧ 1 ≤ mu_cert → 4 ≤ 4 * mu_cert ∧ 0 < alpha - lhs`)
+  4. `kp_domination_step_rational` (`rho_partial + tail ≤ B → B ≤ budget → rho_partial + tail ≤ budget`)
+  5. `su2_fp_radii_ordering_scaled` (`5203 < 5800 < 10396 < 11587` عند ضرب الأقطار في $10^6$)
+  *(الحالة: **`GREEN`** — `CI #9`، إيداع `ee69efa`، `actions/runs/51125309334` — الآن **`10/10` ملفات Lean 4.36.0 خضراء**!)*
+
+#### العوائق الأربعة المرفوضة صراحةً (تثبيت Red-Team)
+1. **❌ بتر `rho_su2(β)` بلا حد ذيل تحليلي صريح:** أي بتر عددِي غير مصحوب بحد ذيل مغلق مرفوض رياضيًا.
+2. **❌ نسبة `3 : 1` بين $SU(3)$ و$SU(2)$:** خاطئة ناتجة عن خلط المعيارين؛ النسبتان الموحّدتان الصحيحتان هما **`3 : 2`** تحت المعيار II (`d_r^2`-موزون) و**`1 : 1`** تحت المعيار I (`d_r`-موزون).
+3. **❌ استخدام `HasLatticeMassGap` الدوري كمكافئ لفجوة الكتلة الفيزيائية المستمرة:** غير جائز؛ يجب معالجة الحدود العائدة وأخذ $L_t 	o \infty$ ثم حدّ المتصل $a 	o 0$.
+4. **❌ تمديد توسّع الاقتران القوي (`a = 1, β ≪ 1`) مباشرة إلى حدّ المتصل (`β → ∞, a → 0`):** فجوة التحجيم ذات الحلقتين تفصل النطاقين بعامل `194×–216×` لـ $SU(2)$ و`489×–524×` لـ $SU(3)$.
+
+
+### إضافات R35 (الرباعي المتصل لـ `SU(3)` مقابل `SU(2)` + بوابة الفحص قبل الرفع)
+- **نتائج Python R35 (`verify_ym_targets_r35.py`، `300,000` عينة Mezzadri Haar لكل زمرة):**
+  - **`SU(2)`:** $\mathbb{E}[X_2^2]=1/4$، $\mathbb{E}[X_2^3]=0$، $\mathbb{E}[X_2^4]=1/8$، الرباعي المتصل **`κ_4 = -1/16 = -0.0625`** (MC: `-0.06221 ± 0.00077`)، ومعامل $\beta^4$ في $\ln c_0^{SU(2)}$ هو **`-1/384`**.
+  - **`SU(3)`:** $\mathbb{E}[X_3^2]=1/18$، $\mathbb{E}[X_3^3]=1/108$، $\mathbb{E}[X_3^4]=1/108$، الرباعي المتصل **`κ_4 = 0` تمامًا** (MC: `-0.000012 ± 0.000077`)، وبالتالي يختفي حدّ $\beta^4$ في $\ln c_0^{SU(3)}(\beta)$ تمامًا مقابل $-\beta^4/384$ في $SU(2)$.
+  - نجح الفحص العدائي الذاتي برفض تطبيق قيمة `κ_4 = -1/16` الخاصة بـ $SU(2)$ على $SU(3)$.
+- **بوابة الفحص الساكن الإلزامية قبل الرفع (`pre_push_gate.py` + `MANIFEST.sha256`):** تجريد التعليقات، حظر جميع الصيغ المحظورة (`sorry|admit|sorryAx|native_decide|bv_decide|_native\.|ofReduceBool|trustCompiler|axiom|unsafe|partial|implemented_by`)، فحص `#print axioms`، التحقق من `lean-toolchain` (`leanprover/lean4:v4.36.0`)، ومطابقة `MANIFEST.sha256`.
+- **مراجع arXiv (2026):**
+  - `arXiv:2204.12737v1` (تحديث 24 Aug 2026): *A stochastic analysis approach to lattice Yang–Mills at strong coupling* (نهج التحليل العشوائي / Guionnet–Zegarlinski كبديل لنشر العناقيد).
+  - `arXiv:2611.21493v1` `[hep-lat]` (16 Nov 2026): تمييز انتقال إزالة الاحتجاز (درجة ثانية لـ $SU(2)$ مقابل درجة أولى لـ $SU(3)$).
+  - `arXiv:2602.10088v1` (10 Feb 2026): *Simplicity of confinement in SU(3) Yang-Mills theory*.
+  - `arXiv:2512.11796` (9 Mar 2026): *Loop-string-hadron approach to SU(3) lattice Yang-Mills theory, II*.
