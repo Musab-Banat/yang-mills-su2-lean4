@@ -1,0 +1,27 @@
+{
+  "run_id": "ym-su2-20261222-r36",
+  "round": "R36",
+  "honesty_gate": "لم أثبت المسألة",
+  "new_lean_file": "runs/yang-mills/lean/YangMillsCumulantSeparation.lean",
+  "exact_rationals": {
+    "su2_kappa4": "-1/16",
+    "su2_beta4_coeff": "-1/384",
+    "su3_m3": "1/108",
+    "su3_beta3_coeff": "1/648",
+    "su3_kappa4": "0",
+    "su3_beta4_coeff": "0",
+    "var_ratio_su2_over_su3": "9/2"
+  },
+  "checks": {
+    "su2_kappa4_exact_neg_1_16": true,
+    "su2_beta4_coeff_exact_neg_1_384": true,
+    "su3_m3_exact_1_108": true,
+    "su3_beta3_coeff_exact_1_648": true,
+    "su3_kappa4_exact_zero": true,
+    "su3_beta4_coeff_exact_zero": true,
+    "variance_ratio_su2_to_su3_9_to_2": true,
+    "adversarial_distinct_at_b3": true,
+    "adversarial_distinct_at_b4": true
+  },
+  "passed": true
+}
