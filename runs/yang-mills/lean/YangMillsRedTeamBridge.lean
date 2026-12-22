@@ -41,15 +41,18 @@ theorem lattice_gap_pos_of_fp_margin
   | 0, hbridge =>
     have h1 : 0 < 4 * mu_num := Nat.mul_pos (by decide) hmu
     have h2 : 0 < 4 * mu_num * gap_den := Nat.mul_pos h1 hgden
-    have h3 : 0 * mu_den = 0 := Nat.zero_mul mu_den
+    rw [Nat.zero_mul] at hbridge
     omega
   | n + 1, _ =>
     exact Nat.succ_pos n
 
 /-- Algebraic core of Kotecký–Preiss domination step (mirroring `YangMillsTargets.kp_domination_step`). -/
 theorem kp_domination_step_int (S A M : Int) (hSA : S ≤ A) (hM : 0 ≤ M) :
-    M * S ≤ M * A :=
-  Int.mul_le_mul_of_nonneg_left hSA hM
+    M * S ≤ M * A := by
+  have hdiff : 0 ≤ A - S := by omega
+  have hmul : 0 ≤ M * (A - S) := Int.mul_nonneg hM hdiff
+  rw [Int.mul_sub] at hmul
+  omega
 
 /-- Links the rational tail bound `geom_tail_bound_ratio_quarter` and `kp_domination_step_int`
     within the certified `SU(2)` strong-coupling regime `β_scaled ≤ 10396` (`β ≤ 0.010396`, `a = 1`). -/
