@@ -162,3 +162,19 @@
   - `arXiv:2611.21493v1` `[hep-lat]` (16 Nov 2026): تمييز انتقال إزالة الاحتجاز (درجة ثانية لـ $SU(2)$ مقابل درجة أولى لـ $SU(3)$).
   - `arXiv:2602.10088v1` (10 Feb 2026): *Simplicity of confinement in SU(3) Yang-Mills theory*.
   - `arXiv:2512.11796` (9 Mar 2026): *Loop-string-hadron approach to SU(3) lattice Yang-Mills theory, II*.
+
+
+### إضافات R36 (صياغة Lean الحادية عشرة لفصل `SU(3)` عن `SU(2)` + مسح arXiv ديسمبر 2026)
+- **نتائج Python الكسرية الدقيقة (`verify_ym_targets_r36.py` — `fractions.Fraction`):** تطابق `9/9` فحوص كسرية تامة (`κ_4^{SU(2)} = -1/16`, `b_4^{SU(2)} = -1/384`, `E[X_3^3] = 1/108`, `b_3^{SU(3)} = 1/648`, `κ_4^{SU(3)} = 0`, `b_4^{SU(3)} = 0`, نسبة التباين `9/2`) مع فصل عدائي عند `O(β^3)` و`O(β^4)`.
+- **ملف Lean 4.36.0 الحادي عشر المستقل (`lean/YangMillsCumulantSeparation.lean` — نطاق `YangMillsCumulant`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لكل مبرهنة): `su2_kappa4_cleared`, `su2_beta4_coeff_cleared`, `su3_kappa4_zero_cleared`, `su3_cubic_singlet_to_b3`, `su2_to_su3_variance_ratio_9_to_2` *(الحالة: **`GREEN`** — `CI #10`، إيداع `91e02e2`، `actions/runs/51150961270`)*.
+- **مراجع arXiv جديدة (ديسمبر 2026):**
+  - `arXiv:2612.34173v1` (21 Dec 2026): *Flow-assisted controlled transport (FACT)* — نشر المتراكمات (cumulant expansion) لحلقات ويلسون في `SU(2)` و`SU(3)`.
+  - `arXiv:2612.30552` (18 Dec 2026): *Spectral Convergence and Continuum Gap Persistence in Yang–Mills*.
+  - `arXiv:2612.06189v1` (4 Dec 2026, Yannick Meurice): *Roadmap for proving the Yang–Mills gap with the Tensor Renormalization Group*.
+
+
+### إضافات R37 (إغلاق فجوة `#print axioms` على `11/11` ملفًا + ترقية الجسر الناطق)
+- **إغلاق فجوة `#print axioms` بالكامل (`11/11` ملفًا — `100%`):** أُضيفت أوامر `#print axioms` صريحة لجميع المبرهنات العامة في الملفات الـ 8 الأقدم (`YangMillsTargets.lean`, `YangMillsRound11Bounds.lean`, `YangMillsUnifiedNorm.lean`, `YangMillsStringTension.lean`, `YangMillsCreutzRatio.lean`, `YangMillsCreutzBulk.lean`, `YangMillsUniformThreshold.lean`, `YangMillsGaussDegree.lean`)، وأُزيل الاستثناء القديم من `pre_push_gate.py`.
+- **ترقية `lean/YangMillsRedTeamBridge.lean`:** ترقية `YangMillsAlt.lattice_gap_pos_of_fp_margin` إلى الصيغة الناطقة المصفّاة المقام `(hbridge : 4 * mu_num * gap_den ≤ gap_num * mu_den) : 0 < gap_num` وإضافة `YangMillsAlt.kp_tail_domination_su2_beta_010396` لربط `geom_tail_bound_ratio_quarter` بـ `kp_domination_step` عند `β ≤ 0.010396`.
+- **عائق مرفوض خامس مُثبَّت (Red-Team R37):**
+  5. **❌ تشغيل `grep` لفحص البديهيات على ملف يخلو من `#print axioms`:** يمرّ فراغيًا دون إثبات غياب البديهيات غير القياسية؛ يجب تغطية `100%` من المبرهنات العامة بـ `#print axioms`.
