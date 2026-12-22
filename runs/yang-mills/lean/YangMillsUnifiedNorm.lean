@@ -37,4 +37,11 @@ theorem normII_sun_eq_N (N : Nat) : 2 * (N * N) = N * (2 * N) := by
 theorem normII_radius_ratio_su3_su2 : 2 * 3 = 3 * 2 := by
   decide
 
+#print axioms normI_su2_eq_one
+#print axioms normI_sun_eq_one
+#print axioms normII_su2_eq_two
+#print axioms normII_sun_eq_N
+#print axioms normII_radius_ratio_su3_su2
+
+
 end YangMillsUnifiedNorm

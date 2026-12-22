@@ -45,4 +45,9 @@ theorem creutz_four_area_sum (R T : Int) :
     rw [Int.sub_mul, Int.one_mul]
   omega
 
+#print axioms creutz_perimeter_cancels
+#print axioms creutz_area_extracts_one
+#print axioms creutz_four_area_sum
+
+
 end YangMillsCreutzRatio

@@ -34,4 +34,10 @@ theorem wilson_area_pos (R T : Nat) (hR : 1 ≤ R) (hT : 1 ≤ T) :
     1 ≤ R * T := by
   exact Nat.mul_le_mul hR hT
 
+#print axioms su2_rf_denominator
+#print axioms su3_rf_denominator
+#print axioms sun_denom_gt_su2_denom
+#print axioms wilson_area_pos
+
+
 end YangMillsStringTension
