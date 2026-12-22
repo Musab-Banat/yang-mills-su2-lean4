@@ -1,0 +1,23 @@
+{
+  "run_id": "ym-su2-20261223-r39",
+  "round": "R39",
+  "honesty_gate": "لم أثبت المسألة",
+  "new_lean_file": "runs/yang-mills/lean/YangMillsBesselNLO.lean",
+  "exact_rationals": {
+    "I2_I1": "1/4*β + (-1/96)*β^3",
+    "I3_I1": "1/24*β^2 + (-1/384)*β^4",
+    "I4_I1": "1/192*β^3 + (-1/2560)*β^5",
+    "adj_over_fund_lead": "1/6"
+  },
+  "checks": {
+    "i2_i1_lead_1_4": true,
+    "i2_i1_nlo_neg_1_96": true,
+    "i3_i1_lead_1_24": true,
+    "i3_i1_nlo_neg_1_384": true,
+    "i4_i1_lead_1_192": true,
+    "i4_i1_nlo_neg_1_2560": true,
+    "adj_over_fund_lead_1_6": true,
+    "regression_guard_error_15": true
+  },
+  "passed": true
+}
