@@ -77,11 +77,11 @@ abbrev Statement_QuadDecayFailsContinuum : Prop :=
 -- ============================================================================
 
 private theorem powInt_nonneg (b : Int) (hb : 0 ≤ b) : ∀ n : Nat, 0 ≤ powInt b n
-  | 0 => by decide
+  | 0 => by simp [powInt]
   | n + 1 => Int.mul_nonneg (powInt_nonneg b hb n) hb
 
 private theorem powInt_pos (b : Int) (hb : 0 < b) : ∀ n : Nat, 0 < powInt b n
-  | 0 => by decide
+  | 0 => by simp [powInt]
   | n + 1 => Int.mul_pos (powInt_pos b hb n) hb
 
 theorem transfer_gap_from_decay_ratio : Statement_TransferGapFromDecayRatio := by
@@ -134,8 +134,7 @@ theorem strict_power_separation : Statement_StrictPowerSeparation := by
         Int.mul_lt_mul_of_pos_left hlt hpos1
       have hstep2 : powInt lam1 (m + 1) * lam0 < powInt lam0 (m + 1) * lam0 :=
         Int.mul_lt_mul_of_pos_right hih hlam0
-      simp only [powInt]
-      omega
+      exact Int.lt_trans hstep1 hstep2
 
 theorem quad_decay_fails_continuum : Statement_QuadDecayFailsContinuum := by
   intro a_inv Delta0 ha hgt
