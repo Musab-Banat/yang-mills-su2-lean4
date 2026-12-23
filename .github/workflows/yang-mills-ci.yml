@@ -17,24 +17,39 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Compile & Audit all Lean 4.36.0 files
         run: |
-          set -euo pipefail
+          set -uo pipefail
           COUNT=0
+          PASS=0
+          FAIL=0
           for f in runs/yang-mills/lean/*.lean; do
+            COUNT=$((COUNT + 1))
             echo "=== Checking $f ==="
             if grep -nE '^\s*(axiom|sorry|admit|native_decide|bv_decide|unsafe|partial|implemented_by)\b' "$f"; then
-              echo "BANNED TOKEN in $f" >&2
-              exit 1
+              echo "FAIL: BANNED TOKEN in $f"
+              FAIL=$((FAIL + 1))
+              continue
             fi
-            OUT=$(lean "$f" 2>&1)
+            if ! OUT=$(lean "$f" 2>&1); then
+              echo "$OUT"
+              echo "FAIL: COMPILE ERROR in $f"
+              FAIL=$((FAIL + 1))
+              continue
+            fi
             echo "$OUT"
             if echo "$OUT" | grep -qE "depends on axioms:.*(sorryAx|ofReduceBool|trustCompiler|_native\.)"; then
-              echo "FORBIDDEN AXIOM in $f" >&2
-              exit 1
+              echo "FAIL: FORBIDDEN AXIOM in $f"
+              FAIL=$((FAIL + 1))
+              continue
             fi
             if ! echo "$OUT" | grep -qE "(depends on axioms:|does not depend on any axioms)"; then
-              echo "MISSING #print axioms OUTPUT in $f" >&2
-              exit 1
+              echo "FAIL: MISSING #print axioms OUTPUT in $f"
+              FAIL=$((FAIL + 1))
+              continue
             fi
-            COUNT=$((COUNT + 1))
+            echo "PASS: $f"
+            PASS=$((PASS + 1))
           done
-          echo "ALL $COUNT/$COUNT LEAN 4.36.0 FILES COMPILED & AUDITED"
+          echo "SUMMARY: PASS=$PASS FAIL=$FAIL TOTAL=$COUNT"
+          if [ "$FAIL" -ne 0 ]; then
+            exit 1
+          fi
