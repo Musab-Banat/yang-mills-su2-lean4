@@ -178,3 +178,16 @@
 - **ترقية `lean/YangMillsRedTeamBridge.lean`:** ترقية `YangMillsAlt.lattice_gap_pos_of_fp_margin` إلى الصيغة الناطقة المصفّاة المقام `(hbridge : 4 * mu_num * gap_den ≤ gap_num * mu_den) : 0 < gap_num` وإضافة `YangMillsAlt.kp_tail_domination_su2_beta_010396` لربط `geom_tail_bound_ratio_quarter` بـ `kp_domination_step` عند `β ≤ 0.010396`.
 - **عائق مرفوض خامس مُثبَّت (Red-Team R37):**
   5. **❌ تشغيل `grep` لفحص البديهيات على ملف يخلو من `#print axioms`:** يمرّ فراغيًا دون إثبات غياب البديهيات غير القياسية؛ يجب تغطية `100%` من المبرهنات العامة بـ `#print axioms`.
+## تحديث التدقيق النقدي العاجل (Red-Team R56 — إغلاق العيوب الأربعة وتحقيق CI `19/19`)
+- **التصريح الصادق:** **«لم أثبت المسألة»**
+- **حالة CI الحية (`CI #29`، `72ccd42`):** **`SUMMARY: PASS=19 FAIL=0 TOTAL=19`** (`100%` تغطية كافة ملفات `runs/yang-mills/lean/*.lean` عبر `.github/workflows/yang-mills-ci.yml` بعد التحديثات `e8ef98d` → `762900d` → `addbba1`).
+- **الملفات المُصلحة في R56 (دون إضافة أي ملف `.lean` جديد):**
+  - `YangMillsCenterSymmetry.lean` (`392a828`): استبدال التوتولوجيا الحرفية `(0:Nat)=0 ∧ (1:Nat)=1 ∧ (2:Nat)=2 ∧ (5:Nat)=5` بمبرهنات رمزية مكمَّمة تحت `YangMillsAlt` (`center_selection_mod`, `z2_odd_power_parity`, `z2_even_power_parity`, `z3_triality_sum_closed`, `z3_cubic_singlet_allowed`, `su3_cubic_allowed_su2_forbidden`).
+  - `YangMillsFreeEnergyO8.lean` (`49964d1`): إعادة صياغة المبرهنات الخمس رمزيًا فوق `x : Int` (`x = β^2`) و`beta : Int` (`su2_b4_symbolic_cleared`, `su2_b6_symbolic_cleared`, `su2_b8_symbolic_cleared`, `su2_b4_differs_from_192_symbolic`, `su3_cubic_term_strictly_pos`).
+  - `YangMillsRedTeamBridge.lean` (`c899404`): استبدال الاقتران المفكوك `kp_tail_domination_su2_beta_010396` بالمبرهنة المقترنة دلاليًا `YangMillsAlt.kp_coupled_tail_domination` (`S ≤ S_trunc + R → 3*R ≤ T → 3*S_trunc + T ≤ 3*A → 0 ≤ M → 3*(M*S) ≤ 3*(M*A)`).
+  - `YangMillsCreutzCancellation.lean` (`72ccd42`): إصلاح `Int.neg_mul` قبل `omega` لإغلاق الخطأ الوحيد الذي كشفه `CI #28` (`PASS=18 FAIL=1` → **`PASS=19 FAIL=0`**).
+- **توثيق `YangMillsGaussEuler.lean` (`6d6d79a`):** نظيف بنيويًا ومكمَّم رمزيًا (4 نظريات بـ `omega` + مثال مضاد بـ `decide`) والآن **`CI-VERIFIED` ضمن `CI #29` (`19/19`)**.
+- **العوائق المرفوضة (ممنوع تكرارها):**
+  - إدراج توتولوجيا حرفية (`0=0 ∧ 1=1 ∧ 2=2 ∧ 5=5`) أو هويات `decide` ثابتة كشهادات فيزيائية.
+  - جسور اقتران `∧` مفكوكة لا تربط حدّ الذيل `R` داخل `M*S ≤ M*A`.
+  - إضافة ملفات Lean جديدة أثناء بقاء تغطية CI دون `100%`.
