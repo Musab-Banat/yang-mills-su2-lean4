@@ -49,6 +49,7 @@ theorem creutz_ratio_exact_cancellation (sigma mu c I J : Int) :
       sigma * (I * J) + sigma * ((I - 1) * (J - 1))
         - sigma * (I * (J - 1)) - sigma * ((I - 1) * J) = sigma := by
     rw [← Int.mul_add, ← Int.mul_sub, ← Int.mul_sub, ha, Int.mul_one]
+  rw [Int.neg_mul, Int.neg_mul, Int.neg_mul, Int.neg_mul]
   omega
 
 /-- Creutz ratio is strictly independent of the perimeter coefficient `mu`. -/
