@@ -36,13 +36,27 @@ jobs:
               continue
             fi
             echo "$OUT"
-            if echo "$OUT" | grep -qE "depends on axioms:.*(sorryAx|ofReduceBool|trustCompiler|_native\.)"; then
-              echo "FAIL: FORBIDDEN AXIOM in $f"
-              FAIL=$((FAIL + 1))
-              continue
-            fi
-            if ! echo "$OUT" | grep -qE "(depends on axioms:|does not depend on any axioms)"; then
-              echo "FAIL: MISSING #print axioms OUTPUT in $f"
+            if ! python3 - "$OUT" << 'PY'
+          import re, sys
+          out = sys.argv[1]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = 0
+          for line in out.splitlines():
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              if m:
+                  found += 1
+                  axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
+                  bad = axs - allowed
+                  if bad:
+                      print(f"FAIL: NON-WHITELIST AXIOMS {sorted(bad)}")
+                      sys.exit(1)
+              elif "does not depend on any axioms" in line:
+                  found += 1
+          if found == 0:
+              print("FAIL: MISSING #print axioms OUTPUT")
+              sys.exit(1)
+          PY
+            then
               FAIL=$((FAIL + 1))
               continue
             fi
