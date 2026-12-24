@@ -119,7 +119,7 @@ theorem correlator_lower_by_lmin : Statement_CorrelatorLowerByLMin := by
     have hterm_nn : 0 ≤ c * powInt l t := Int.mul_nonneg hc (powInt_nonneg l hl t)
     have hhead : l_min * (c * powInt l t) ≤ c * powInt l (t + 1) := by
       change l_min * (c * powInt l t) ≤ c * (powInt l t * l)
-      rw [← Int.mul_assoc, Int.mul_comm l_min (c * powInt l t)]
+      rw [Int.mul_comm l_min (c * powInt l t), ← Int.mul_assoc]
       exact Int.mul_le_mul_of_nonneg_left hge hterm_nn
     change l_min * (c * powInt l t + G t rest) ≤ c * powInt l (t + 1) + G (t + 1) rest
     rw [Int.mul_add]
