@@ -1,0 +1,124 @@
+{
+  "repo": "Musab-Banat/yang-mills-su2-lean4",
+  "branch": "exp/yang-mills",
+  "scope": "runs/yang-mills/",
+  "updated_at": "2026-12-24",
+  "honesty_gate": "لم أثبت المسألة",
+  "lean_version": "4.36.0",
+  "latest_ci": {
+    "run_number": 59,
+    "commit_sha": "29d7e2f",
+    "summary": "PASS=32 FAIL=0 TOTAL=32"
+  },
+  "classification_key": {
+    "A": "Formally proved in Lean 4.36.0 and matches exact intended algebraic/discrete statement",
+    "B": "Formally proved conditional bridge (depends on lattice/continuum hypotheses not yet constructed)",
+    "C": "Finite computational certificate",
+    "D": "Numerical or empirical evidence (Python / Decimal / random sampling)",
+    "E": "Open conjecture / Clay Millennium target",
+    "F": "Refuted / insufficient / invalid scaling guard"
+  },
+  "claims": [
+    {
+      "id": "YM-A01",
+      "class": "A",
+      "statement": "Finite N-state Hankel log-convexity G1(xs)^2 <= G0(xs)*G2(xs) on non-negative discrete spectra",
+      "artifact": "runs/yang-mills/lean/YangMillsSpectralFilterNState.lean",
+      "commit_sha": "2044187",
+      "axioms": ["propext", "Quot.sound"],
+      "matches_continuum_4d": false
+    },
+    {
+      "id": "YM-A02",
+      "class": "A",
+      "statement": "All-time Euclidean OS log-convexity and general non-negative spectral reweighting (reweight_preserves_nonneg)",
+      "artifact": "runs/yang-mills/lean/YangMillsHankelTimeShift.lean",
+      "commit_sha": "d1af983",
+      "axioms": ["propext", "Quot.sound"],
+      "matches_continuum_4d": false
+    },
+    {
+      "id": "YM-A03",
+      "class": "A",
+      "statement": "Exact algebraic Creutz-ratio cancellation of arbitrary volume-dependent constant c0(L) and perimeter p(L) terms",
+      "artifact": "runs/yang-mills/lean/YangMillsAreaLawBound.lean",
+      "commit_sha": "b6916ae",
+      "axioms": ["propext", "Quot.sound"],
+      "matches_continuum_4d": false
+    },
+    {
+      "id": "YM-A04",
+      "class": "A",
+      "statement": "Full inductive Dobrushin contraction (dobrushin_iter_full) over Int/Nat sequences",
+      "artifact": "runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean",
+      "commit_sha": "bfc6083",
+      "axioms": ["propext", "Quot.sound"],
+      "matches_continuum_4d": false
+    },
+    {
+      "id": "YM-B01",
+      "class": "B",
+      "statement": "Volume-uniform Dobrushin contraction across box sizes L assuming uniform step bound c_sum <= c_max < den",
+      "artifact": "runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean",
+      "commit_sha": "255f45f",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unverified_hypothesis": "Uniform strong-coupling/continuum Dobrushin coefficient for interacting 4D SU(2) YM as a -> 0"
+    },
+    {
+      "id": "YM-B02",
+      "class": "B",
+      "statement": "Volume-uniform transfer-matrix gap deficit assuming uniform ratio bound lam1(L)*r_den <= lam0(L)*r_num",
+      "artifact": "runs/yang-mills/lean/YangMillsOSGapBridge.lean",
+      "commit_sha": "2a0ddbc",
+      "axioms": ["propext", "Quot.sound"],
+      "unverified_hypothesis": "Uniform ratio r_num/r_den < 1 for 4D SU(2) transfer matrix as L -> inf and a -> 0"
+    },
+    {
+      "id": "YM-B03",
+      "class": "B",
+      "statement": "Volume-uniform gap-tension inequality assuming c_num*sigma(L) <= c_den*delta(L)^2 and sigma(L) >= sigma_min > 0",
+      "artifact": "runs/yang-mills/lean/YangMillsStringGapInequality.lean",
+      "commit_sha": "29d7e2f",
+      "axioms": ["propext", "Quot.sound"],
+      "unverified_hypothesis": "Strict positivity of physical string tension sigma_phys > 0 in the 4D continuum limit"
+    },
+    {
+      "id": "YM-B04",
+      "class": "B",
+      "statement": "Finite-volume Kotecky-Preiss polymer budget stability and distance-pinned correlation clustering bound",
+      "artifact": "runs/yang-mills/lean/YangMillsPolymerDecayBound.lean",
+      "commit_sha": "508c7b3",
+      "axioms": ["propext", "Quot.sound"],
+      "unverified_hypothesis": "Actual 4D SU(2) polymer activity bounds satisfying the KP sum uniformly in volume and lattice spacing"
+    },
+    {
+      "id": "YM-D01",
+      "class": "D",
+      "statement": "5,000 random trials per theorem and 60-digit Decimal proxy checks (R61-R79), including SU(2) vs SU(3) Casimir separation",
+      "artifact": "runs/yang-mills/verify_ym_targets_r61..r79.py",
+      "python_precision": "60-digit Decimal",
+      "is_proof": false
+    },
+    {
+      "id": "YM-E01",
+      "class": "E",
+      "statement": "Existence of a nontrivial 4D quantum SU(2) Yang-Mills theory on R^4 with positive physical mass gap Delta > 0",
+      "status": "OPEN",
+      "clay_millennium_score": "1/5"
+    },
+    {
+      "id": "YM-F01",
+      "class": "F",
+      "statement": "Naive Dobrushin bound 20w = 1.500 >= 1 at beta = 0.30 (diverges to 1.861e+11 at L = 64)",
+      "artifact": "runs/yang-mills/verify_ym_targets_r76.py",
+      "status": "REFUTED_AS_CONTRACTION"
+    },
+    {
+      "id": "YM-F02",
+      "class": "F",
+      "statement": "Quadratic lattice-gap decay m_lat ~ a^2 fails continuum gap Delta0 > 0; perimeter-only Wilson loop yields zero Creutz ratio",
+      "artifact": "runs/yang-mills/lean/YangMillsOSGapBridge.lean",
+      "status": "FALSIFICATION_GUARD"
+    }
+  ]
+}
