@@ -37,7 +37,11 @@ def G (t : Nat) : List (Int × Int) → Int
 def quadForm (l : Int) : List (Int × Int) → Int
   | [] => 0
   | (c, li) :: rest => c * ((li - l) * (li - l)) + quadForm l rest
-
+/-- General spectral reweighting `(c, l) ↦ (c * f l, l)` (e.g. `f l = powInt l t`). -/
+def reweightSpec (f : Int → Int) : List (Int × Int) → List (Int × Int)
+  | [] => []
+  | (c, l) :: rest => (c * f l, l) :: reweightSpec f rest
+  
 def shiftSpec (t : Nat) : List (Int × Int) → List (Int × Int)
   | [] => []
   | (c, l) :: rest => (c * powInt l t, l) :: shiftSpec t rest
@@ -61,7 +65,14 @@ abbrev Statement_ShiftMomentEquiv : Prop :=
 abbrev Statement_ShiftWeightsNonneg : Prop :=
   ∀ (t : Nat) (xs : List (Int × Int)),
     allSpecNonneg xs → allWeightsNonneg (shiftSpec t xs)
-
+/-- Statement 2b (General non-negative spectral reweighting preserves `allSpecNonneg`):
+    Reusing `allSpecNonneg` directly without duplicating `G` or `powInt`. -/
+abbrev Statement_ReweightPreservesNonneg : Prop :=
+  ∀ (f : Int → Int) (xs : List (Int × Int)),
+    (∀ l : Int, 0 ≤ l → 0 ≤ f l) →
+    allSpecNonneg xs →
+    allSpecNonneg (reweightSpec f xs)
+    
 /-- Statement 3 (All-time OS log-convexity for arbitrary finite non-negative spectra):
     For every Euclidean time `t : Nat` and every `xs : List (Int × Int)` with `c_i ≥ 0`
     and `l_i ≥ 0`, `G (t + 1) xs * G (t + 1) xs ≤ G t xs * G (t + 2) xs`. -/
@@ -245,7 +256,27 @@ theorem shift_weights_nonneg : Statement_ShiftWeightsNonneg := by
     cases hq with
     | head => exact Int.mul_nonneg hc (powInt_nonneg l hl t)
     | tail _ hmem => exact ih hrest q hmem
-
+theorem reweight_preserves_nonneg : Statement_ReweightPreservesNonneg := by
+  intro f xs hf hspec
+  induction xs with
+  | nil =>
+    intro p hp
+    unfold reweightSpec at hp
+    cases hp
+  | cons p rest ih =>
+    rcases p with ⟨c, l⟩
+    have ⟨hc, hl⟩ := hspec (c, l) (List.mem_cons_self ..)
+    dsimp only at hc hl
+    have hrest := allSpecNonneg_tail (c, l) rest hspec
+    intro q hq
+    unfold reweightSpec at hq
+    cases hq with
+    | head =>
+      dsimp only
+      exact ⟨Int.mul_nonneg hc (hf l hl), hl⟩
+    | tail _ hmem =>
+      exact ih hrest q hmem
+      
 theorem all_time_os_log_convexity : Statement_AllTimeOSLogConvexity := by
   intro t xs hspec
   have ⟨h0, h1, h2⟩ := shift_moment_equiv t xs
@@ -269,6 +300,7 @@ end YangMillsHankelTimeShift
 -- ============================================================================
 #print axioms YangMillsHankelTimeShift.shift_moment_equiv
 #print axioms YangMillsHankelTimeShift.shift_weights_nonneg
+#print axioms YangMillsHankelTimeShift.reweight_preserves_nonneg
 #print axioms YangMillsHankelTimeShift.all_time_os_log_convexity
 #print axioms YangMillsHankelTimeShift.effective_mass_deficit_nonneg
 #print axioms YangMillsHankelTimeShift.negative_eigenvalue_breaks_shift
