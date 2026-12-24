@@ -71,6 +71,19 @@ abbrev Statement_QuadDecayFailsContinuum : Prop :=
   ∀ (a_inv Delta0 : Int),
     0 < a_inv → 1 < Delta0 * a_inv →
     a_inv * 1 < Delta0 * (a_inv * a_inv)
+/-- Statement 6 (Volume-uniform transfer-matrix gap lower bound across all box sizes `L : Nat`):
+    Reusing `transfer_gap_from_decay_ratio` directly without duplicating `powInt` or `G`.
+    If for every box volume `L : Nat`, `0 < lam0_min ≤ lam0 L` and
+    `lam1 L * r_den ≤ lam0 L * r_num` with `0 < r_num < r_den`, then the spectral gap
+    deficit is uniformly bounded below by `(r_den - r_num) * lam0_min > 0` for all `L`. -/
+abbrev Statement_OSGapVolumeUniform : Prop :=
+  ∀ (lam0 lam1 : Nat → Int) (lam0_min r_num r_den : Int),
+    0 < lam0_min → 0 < r_num → r_num < r_den →
+    (∀ L : Nat, lam0_min ≤ lam0 L) →
+    (∀ L : Nat, lam1 L * r_den ≤ lam0 L * r_num) →
+    ∀ L : Nat,
+      (r_den - r_num) * lam0_min ≤ (lam0 L - lam1 L) * r_den ∧
+      0 < (r_den - r_num) * lam0_min
 
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
@@ -144,6 +157,14 @@ theorem quad_decay_fails_continuum : Statement_QuadDecayFailsContinuum := by
     rw [← Int.mul_assoc, Int.mul_comm a_inv Delta0, Int.mul_assoc]
   rw [hcomm] at h1
   exact h1
+theorem os_gap_volume_uniform : Statement_OSGapVolumeUniform := by
+  intro lam0 lam1 lam0_min r_num r_den hmin hnum hr hlow hratio L
+  have hlam0_pos : 0 < lam0 L := Int.lt_of_lt_of_le hmin (hlow L)
+  have ⟨hgap, _⟩ := transfer_gap_from_decay_ratio (lam0 L) (lam1 L) r_num r_den hlam0_pos hnum hr (hratio L)
+  have hdiff_pos : 0 < r_den - r_num := by omega
+  have hmono : (r_den - r_num) * lam0_min ≤ (r_den - r_num) * lam0 L :=
+    Int.mul_le_mul_of_nonneg_left (hlow L) (by omega)
+  exact ⟨Int.le_trans hmono hgap, Int.mul_pos hdiff_pos hmin⟩
 
 end YangMillsOSGapBridge
 
@@ -155,3 +176,4 @@ end YangMillsOSGapBridge
 #print axioms YangMillsOSGapBridge.continuum_gap_uniform_in_a
 #print axioms YangMillsOSGapBridge.strict_power_separation
 #print axioms YangMillsOSGapBridge.quad_decay_fails_continuum
+#print axioms YangMillsOSGapBridge.os_gap_volume_uniform
