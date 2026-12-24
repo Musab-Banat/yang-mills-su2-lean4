@@ -2,13 +2,14 @@
   "repo": "Musab-Banat/yang-mills-su2-lean4",
   "branch": "exp/yang-mills",
   "scope": "runs/yang-mills/",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "honesty_gate": "لم أثبت المسألة",
   "lean_version": "4.36.0",
   "latest_ci": {
-    "run_number": 59,
-    "commit_sha": "29d7e2f",
-    "summary": "PASS=32 FAIL=0 TOTAL=32"
+    "run_number": 62,
+    "commit_sha": "f31d72a",
+    "summary": "PASS=33 FAIL=0 TOTAL=33",
+    "axiom_check": "1:1 AXIOM CHECK OK: 4 declared / 4 printed"
   },
   "classification_key": {
     "A": "Formally proved in Lean 4.36.0 and matches exact intended algebraic/discrete statement",
@@ -56,6 +57,15 @@
       "matches_continuum_4d": false
     },
     {
+      "id": "YM-A05",
+      "class": "A",
+      "statement": "Exact pure-gauge 1-loop asymptotic-freedom beta0 separation SU(2) 11/(24*pi^2) vs SU(3) 11/(16*pi^2), ratio 2:3",
+      "artifact": "runs/yang-mills/lean/YangMillsContinuumGapLimit.lean",
+      "commit_sha": "f31d72a",
+      "axioms": ["propext", "Quot.sound"],
+      "matches_continuum_4d": false
+    },
+    {
       "id": "YM-B01",
       "class": "B",
       "statement": "Volume-uniform Dobrushin contraction across box sizes L assuming uniform step bound c_sum <= c_max < den",
@@ -92,10 +102,27 @@
       "unverified_hypothesis": "Actual 4D SU(2) polymer activity bounds satisfying the KP sum uniformly in volume and lattice spacing"
     },
     {
+      "id": "YM-B05",
+      "class": "B",
+      "statement": "Sequence-level uniform continuum gap persistence under renormalization Z_num/Z_den >= 1 across all scales n",
+      "artifact": "runs/yang-mills/lean/YangMillsContinuumGapLimit.lean",
+      "commit_sha": "f31d72a",
+      "axioms": ["propext", "Quot.sound"],
+      "unverified_hypothesis": "Actual 4D SU(2) lattice sequence satisfying Delta0 <= a_inv(n) * m_lat(n) uniformly as a_n -> 0"
+    },
+    {
       "id": "YM-D01",
       "class": "D",
-      "statement": "5,000 random trials per theorem and 60-digit Decimal proxy checks (R61-R79), including SU(2) vs SU(3) Casimir separation",
-      "artifact": "runs/yang-mills/verify_ym_targets_r61..r79.py",
+      "statement": "5,000 random trials per theorem and 60-digit Decimal proxy checks (R61-R81), including SU(2) vs SU(3) Casimir & b0 separation",
+      "artifact": "runs/yang-mills/verify_ym_targets_r61..r81.py",
+      "python_precision": "60-digit Decimal",
+      "is_proof": false
+    },
+    {
+      "id": "YM-D02",
+      "class": "D",
+      "statement": "60-digit Decimal verification of 2-loop pure-gauge SU(2) vs SU(3) coefficients (b0 ratio 2/3, b1 ratio 4/9, universal b1/b0^2 = 102/121)",
+      "artifact": "runs/yang-mills/verify_ym_targets_r82.py",
       "python_precision": "60-digit Decimal",
       "is_proof": false
     },
@@ -118,6 +145,15 @@
       "class": "F",
       "statement": "Quadratic lattice-gap decay m_lat ~ a^2 fails continuum gap Delta0 > 0; perimeter-only Wilson loop yields zero Creutz ratio",
       "artifact": "runs/yang-mills/lean/YangMillsOSGapBridge.lean",
+      "status": "FALSIFICATION_GUARD"
+    },
+    {
+      "id": "YM-F03",
+      "class": "F",
+      "statement": "Quadratic decay m_lat ~ C / a_inv^2 strictly collapses below any Delta0 > 0 once Delta0 * a_inv(n) > C; single non-positive scale refutes uniformity",
+      "artifact": "runs/yang-mills/lean/YangMillsContinuumGapLimit.lean",
+      "commit_sha": "f31d72a",
+      "axioms": ["propext", "Quot.sound"],
       "status": "FALSIFICATION_GUARD"
     }
   ]
