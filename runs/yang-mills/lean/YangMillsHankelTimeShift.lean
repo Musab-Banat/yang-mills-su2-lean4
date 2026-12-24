@@ -159,7 +159,7 @@ private theorem hankel0_cons (c l : Int) (rest : List (Int × Int)) :
     G 0 ((c, l) :: rest) * G 2 ((c, l) :: rest) -
       G 1 ((c, l) :: rest) * G 1 ((c, l) :: rest) =
     (G 0 rest * G 2 rest - G 1 rest * G 1 rest) + c * quadForm l rest := by
-    change (c * powInt l 0 + G 0 rest) * (c * powInt l 2 + G 2 rest) -
+  change (c * powInt l 0 + G 0 rest) * (c * powInt l 2 + G 2 rest) -
       (c * powInt l 1 + G 1 rest) * (c * powInt l 1 + G 1 rest) =
       (G 0 rest * G 2 rest - G 1 rest * G 1 rest) + c * quadForm l rest
   have hp0 : powInt l 0 = 1 := rfl
