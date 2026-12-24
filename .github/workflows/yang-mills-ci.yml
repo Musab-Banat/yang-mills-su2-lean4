@@ -15,7 +15,7 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Compile & Audit all Lean 4.36.0 files
+      - name: Compile & Audit all Lean 4.36.0 files (1:1 #print axioms)
         run: |
           set -uo pipefail
           COUNT=0
@@ -36,25 +36,42 @@ jobs:
               continue
             fi
             echo "$OUT"
-            if ! python3 - "$OUT" << 'PY'
-          import re, sys
-          out = sys.argv[1]
+            if ! python3 - "$f" "$OUT" << 'PY'
+          import pathlib, re, sys
+          fname, out = sys.argv[1], sys.argv[2]
+          src = pathlib.Path(fname).read_text(encoding="utf-8")
+          clean = re.sub(r"/-.*?-/", "", src, flags=re.S)
+          clean = re.sub(r"--.*", "", clean)
+
+          # Declared public theorems vs #print axioms outputs (1:1 check)
+          declared = re.findall(r"^(?:@\[[^\]]+\]\s*)?theorem\s+([A-Za-z_][A-Za-z0-9_']*)", clean, re.M)
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          found = 0
+          printed = []
           for line in out.splitlines():
-              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
+              m = re.search(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", line)
               if m:
-                  found += 1
-                  axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
+                  thm_short = m.group(1).split(".")[-1]
+                  printed.append(thm_short)
+                  axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
                   bad = axs - allowed
                   if bad:
-                      print(f"FAIL: NON-WHITELIST AXIOMS {sorted(bad)}")
+                      print(f"FAIL: NON-WHITELIST AXIOMS in {m.group(1)}: {sorted(bad)}")
                       sys.exit(1)
-              elif "does not depend on any axioms" in line:
-                  found += 1
-          if found == 0:
+              else:
+                  m0 = re.search(r"'([^']+)'\s+does not depend on any axioms", line)
+                  if m0:
+                      printed.append(m0.group(1).split(".")[-1])
+
+          if not printed:
               print("FAIL: MISSING #print axioms OUTPUT")
               sys.exit(1)
+
+          missing = [t for t in declared if t not in printed]
+          if missing:
+              print(f"FAIL: 1:1 #print axioms mismatch in {fname}; missing: {missing}")
+              sys.exit(1)
+
+          print(f"1:1 AXIOM CHECK OK: {len(declared)} declared / {len(printed)} printed")
           PY
             then
               FAIL=$((FAIL + 1))
