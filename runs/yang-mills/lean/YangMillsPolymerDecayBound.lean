@@ -95,6 +95,8 @@ theorem decay_kp_sum_nonneg : Statement_DecayKPSumNonneg := by
   | cons p rest ih =>
     rcases p with ⟨w, d, e⟩
     have ⟨hw, hd, he⟩ := hv (w, d, e) (List.mem_cons_self ..)
+    dsimp only at hw hd he
+
     have hrest := validDecayPolymers_tail D (w, d, e) rest hv
     have hwd : 0 ≤ w * d := Int.mul_nonneg hw (by omega)
     have hhead : 0 ≤ w * d * e := Int.mul_nonneg hwd (by omega)
@@ -114,6 +116,7 @@ theorem pinned_sum_le_kp_sum : Statement_PinnedSumLeKPSum := by
   | cons p rest ih =>
     rcases p with ⟨w, d, e⟩
     have ⟨hw, hd, he⟩ := hv (w, d, e) (List.mem_cons_self ..)
+    dsimp only at hw hd he
     have hrest := validDecayPolymers_tail D (w, d, e) rest hv
     have ⟨ih1, ih2⟩ := ih hrest
     have hdw : D * w ≤ w * d := by
