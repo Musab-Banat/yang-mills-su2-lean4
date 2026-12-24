@@ -194,9 +194,6 @@ theorem hankel_cons_decomp : Statement_HankelConsDecomp := by
       rw [Int.mul_assoc, Int.mul_assoc, ← Int.mul_assoc l c l, Int.mul_comm l c, Int.mul_assoc]
     have t2 : c * l * G1 rest + G1 rest * (c * l) = c * (2 * l * G1 rest) := by
       rw [Int.mul_comm (G1 rest) (c * l)]
-      have hd : 2 * l * G1 rest = l * G1 rest + l * G1 rest := by
-        have : 2 * l = l + l := by omega
-        rw [this, Int.add_mul]
       rw [Int.mul_assoc c l (G1 rest)]
       rw [← Int.mul_add]
       have h2 : l * G1 rest + l * G1 rest = 2 * l * G1 rest := by
