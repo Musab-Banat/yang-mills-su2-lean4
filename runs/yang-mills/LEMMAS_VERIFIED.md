@@ -224,3 +224,6 @@
 ### إضافات R79–R80 (`string_gap_volume_uniform` — `CI #59` GREEN + `SUMMARY_R69_R80.md`)
 - **`R79` (`YangMillsStringGapInequality.lean` — `CI #59`، `29d7e2f`، `35s`):** `string_gap_volume_uniform` (`[propext, Quot.sound]`)، يكتمل به الرباعي المنتظم `∀ L : Nat` دون تكرار (`R76–R79`).
 - **`R80` (`SUMMARY_R69_R80.md`):** توثيق الانتقال الكامل من `27/27` (`CI #45`) إلى `32/32` (`CI #59`) مع جدول فصل `SU(2)`/`SU(3)`.
+### إضافات R81–R82 (`YangMillsContinuumGapLimit.lean` — `33/33`، `CI #62` GREEN، `2-loop` `SU(2)`/`SU(3)`)
+- **`R81` (`YangMillsContinuumGapLimit.lean` — `CI #62`، `f31d72a`، `33s`، `1:1 AXIOM CHECK OK: 4 declared / 4 printed`):** `uniform_gap_persists_all_scales` (`B`)، `quadratic_decay_collapses` (`F`)، `su2_su3_beta0_separation` (`A`)، `single_scale_zero_refutes_uniform` (`F`).
+- **`R82` (`verify_ym_targets_r82.py` — `Class D` فقط):** تحقق `Decimal` بدقة `60` خانة لمعاملات `2-loop`: `b0(SU(2))/b0(SU(3)) = 2/3`، `b1(SU(2))/b1(SU(3)) = 4/9`، والنسبة العامة `b1/b0^2 = 102/121` مستقلة عن `N`.
