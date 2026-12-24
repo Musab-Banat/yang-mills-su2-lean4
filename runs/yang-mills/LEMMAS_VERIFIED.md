@@ -211,3 +211,6 @@
 ### إضافات R75 (`reweight_preserves_nonneg` داخل `YangMillsHankelTimeShift.lean` — `CI #55` GREEN، صفر تكرار)
 - **نتائج Python (`verify_ym_targets_r75.py`):** اجتياز `5,000/5,000` تجربة ومطابقة `Decimal` بدقة `60` خانة لفرق تقريب فجوة البلاكت `SU(3) - SU(2) = 4 ln(18/4)` بخطأ مطلق `≤ 4.000e-59`.
 - **الترقية الشكلية (`YangMillsHankelTimeShift.lean` — `CI #55`، `d1af983`، `37s`):** `reweight_preserves_nonneg` (`[propext]` فقط).
+### إضافات R76 (`dobrushin_volume_uniform` داخل `YangMillsDobrushinUniqueness.lean` — `CI #56` GREEN، صفر تكرار)
+- **نتائج Python (`verify_ym_targets_r76.py`):** اجتياز `5,000/5,000` تجربة ومقارنة `Decimal` بدقة `60` خانة عند `β = 0.30` وحجم `L = 64` (`20w` ينفجر إلى `1.861e+11` مقابل `8w` ينكمش إلى `6.334e-15`).
+- **الترقية الشكلية (`YangMillsDobrushinUniqueness.lean` — `CI #56`، `255f45f`، `35s`):** `dobrushin_volume_uniform` (`{propext, Classical.choice, Quot.sound}`).
