@@ -221,3 +221,6 @@
 ### إضافات R78 (`creutz_volume_uniform_tension` داخل `YangMillsAreaLawBound.lean` — `CI #58` GREEN، صفر تكرار)
 - **نتائج Python (`verify_ym_targets_r78.py`):** اجتياز `5,000/5,000` تجربة واختبار إجهاد `Decimal` حتى `L = 256` بخطأ مطلق `≤ 2.651e-45`.
 - **الترقية الشكلية (`YangMillsAreaLawBound.lean` — `CI #58`، `b6916ae`، `34s`):** `creutz_volume_uniform_tension` (`[propext, Quot.sound]`).
+### إضافات R79–R80 (`string_gap_volume_uniform` — `CI #59` GREEN + `SUMMARY_R69_R80.md`)
+- **`R79` (`YangMillsStringGapInequality.lean` — `CI #59`، `29d7e2f`، `35s`):** `string_gap_volume_uniform` (`[propext, Quot.sound]`)، يكتمل به الرباعي المنتظم `∀ L : Nat` دون تكرار (`R76–R79`).
+- **`R80` (`SUMMARY_R69_R80.md`):** توثيق الانتقال الكامل من `27/27` (`CI #45`) إلى `32/32` (`CI #59`) مع جدول فصل `SU(2)`/`SU(3)`.
