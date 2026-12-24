@@ -218,3 +218,6 @@
 - **نتائج Python (`verify_ym_targets_r77.py`):** اجتياز `5,000/5,000` تجربة ومطابقة `Decimal` بدقة `60` خانة بخطأ مطلق `≤ 8.000e-64`.
 - **الترقية الشكلية (`YangMillsOSGapBridge.lean` — `CI #57`، `2a0ddbc`، `36s`):** `os_gap_volume_uniform` (`[propext, Quot.sound]`).
   
+### إضافات R78 (`creutz_volume_uniform_tension` داخل `YangMillsAreaLawBound.lean` — `CI #58` GREEN، صفر تكرار)
+- **نتائج Python (`verify_ym_targets_r78.py`):** اجتياز `5,000/5,000` تجربة واختبار إجهاد `Decimal` حتى `L = 256` بخطأ مطلق `≤ 2.651e-45`.
+- **الترقية الشكلية (`YangMillsAreaLawBound.lean` — `CI #58`، `b6916ae`، `34s`):** `creutz_volume_uniform_tension` (`[propext, Quot.sound]`).
