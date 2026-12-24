@@ -141,7 +141,9 @@ theorem creutz_extracts_neg_sigma : Statement_CreutzExtractsNegSigma := by
   rw [hm1, hm2, hm3]
   have hp1 : p * (2 * (R + T)) = 2 * (p * R) + 2 * (p * T) := by
     rw [Int.mul_add, Int.mul_add]
-    omega
+    have h2r : p * (2 * R) = 2 * (p * R) := by rw [← Int.mul_assoc, Int.mul_comm p 2, Int.mul_assoc]
+    have h2t : p * (2 * T) = 2 * (p * T) := by rw [← Int.mul_assoc, Int.mul_comm p 2, Int.mul_assoc]
+    rw [h2r, h2t]
   have hp2 : p * (2 * (R - 1 + (T - 1))) = 2 * (p * R) + 2 * (p * T) - 4 * p := by
     have hinner : 2 * (R - 1 + (T - 1)) = 2 * R + 2 * T - 4 := by omega
     rw [hinner, Int.mul_sub, Int.mul_add]
