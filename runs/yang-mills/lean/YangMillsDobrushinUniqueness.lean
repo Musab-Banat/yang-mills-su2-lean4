@@ -96,15 +96,17 @@ theorem dobrushin_iter_step : Statement_DobrushinIterStep := by
     Int.mul_le_mul_of_nonneg_right hnext (by omega)
   have h2 : c_sum * (d_k * powInt den k) ≤ c_sum * (powInt c_sum k * d0) :=
     Int.mul_le_mul_of_nonneg_left hdk hc
-  have hlhs : (d_next * den) * powInt den k = d_next * powInt den (k + 1) := by
-    simp [powInt, Int.mul_assoc, Int.mul_comm den (powInt den k)]
+  have hlhs : d_next * powInt den (k + 1) = (d_next * den) * powInt den k := by
+    change d_next * (powInt den k * den) = (d_next * den) * powInt den k
+    rw [Int.mul_comm (powInt den k) den, ← Int.mul_assoc]
   have hmid : (c_sum * d_k) * powInt den k = c_sum * (d_k * powInt den k) := by
     rw [Int.mul_assoc]
   have hrhs : c_sum * (powInt c_sum k * d0) = powInt c_sum (k + 1) * d0 := by
-  simp only [powInt, Int.mul_assoc]
-  rw [← Int.mul_assoc c_sum (powInt c_sum k) d0, Int.mul_comm c_sum (powInt c_sum k), Int.mul_assoc]
-  rw [hlhs, hmid] at h1
+    change c_sum * (powInt c_sum k * d0) = (powInt c_sum k * c_sum) * d0
+    rw [← Int.mul_assoc, Int.mul_comm c_sum (powInt c_sum k)]
+  rw [hlhs]
   rw [hrhs] at h2
+  rw [hmid] at h1
   exact Int.le_trans h1 h2
 
 theorem dobrushin_fixed_point_unique : Statement_DobrushinFixedPointUnique := by
