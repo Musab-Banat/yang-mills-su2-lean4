@@ -208,3 +208,6 @@
 - **`R73` (`YangMillsPolymerDecayBound.lean` — `CI #51`، `508c7b3`، `26s`، `31/31`):** تثبيت البوليمرات واضمحلال الارتباط الأسّي (`[propext, Quot.sound]`).
 - **`R74` (`YangMillsStringGapInequality.lean` — `CI #52`، `d9d53b6`، `26s`، `32/32`):** متباينة توتر الوتر وفجوة الكتلة وفصل كازيمير `SU(2)`/`SU(3)` (`[propext]` / `[propext, Quot.sound]`).
 - **الحالة العلمية الثابتة:** **«لم أثبت المسألة»** | مسألة الألفية الكاملة: **`1/5`** (حد أقصى `2/5`) | الأهداف الجزئية عند `a = 1`: **`3/5`** (`32/32` أخضر).
+### إضافات R75 (`reweight_preserves_nonneg` داخل `YangMillsHankelTimeShift.lean` — `CI #55` GREEN، صفر تكرار)
+- **نتائج Python (`verify_ym_targets_r75.py`):** اجتياز `5,000/5,000` تجربة ومطابقة `Decimal` بدقة `60` خانة لفرق تقريب فجوة البلاكت `SU(3) - SU(2) = 4 ln(18/4)` بخطأ مطلق `≤ 4.000e-59`.
+- **الترقية الشكلية (`YangMillsHankelTimeShift.lean` — `CI #55`، `d1af983`، `37s`):** `reweight_preserves_nonneg` (`[propext]` فقط).
