@@ -46,8 +46,42 @@ jobs:
           # Declared public theorems vs #print axioms outputs (1:1 check)
           declared = re.findall(r"^(?:@\[[^\]]+\]\s*)?theorem\s+([A-Za-z_][A-Za-z0-9_']*)", clean, re.M)
           allowed = {"propext", "Classical.choice", "Quot.sound"}
+          # Normalize Lean 4.36.0 wrapped `#print axioms` lines
+          norm = []
+          buf = ""
+          in_br = False
+          for raw in out.splitlines():
+              s = raw.strip()
+              if not in_br:
+                  if "depends on axioms:" in s and "[" in s and "]" not in s:
+                      buf = s
+                      in_br = True
+                  elif s.startswith("'") and s.endswith("'") and "depends on axioms" not in s:
+                      buf = s
+                  elif buf and ("depends on axioms:" in s or "does not depend on any axioms" in s):
+                      combined = buf + " " + s
+                      buf = ""
+                      if "depends on axioms:" in combined and "[" in combined and "]" not in combined:
+                          buf = combined
+                          in_br = True
+                      else:
+                          norm.append(combined)
+                  else:
+                      if buf:
+                          norm.append(buf)
+                          buf = ""
+                      norm.append(s)
+              else:
+                  buf += " " + s
+                  if "]" in s:
+                      norm.append(buf)
+                      buf = ""
+                      in_br = False
+          if buf:
+              norm.append(buf)
+
           printed = []
-          for line in out.splitlines():
+          for line in norm:
               m = re.search(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", line)
               if m:
                   thm_short = m.group(1).split(".")[-1]
