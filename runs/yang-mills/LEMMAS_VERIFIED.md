@@ -214,3 +214,7 @@
 ### إضافات R76 (`dobrushin_volume_uniform` داخل `YangMillsDobrushinUniqueness.lean` — `CI #56` GREEN، صفر تكرار)
 - **نتائج Python (`verify_ym_targets_r76.py`):** اجتياز `5,000/5,000` تجربة ومقارنة `Decimal` بدقة `60` خانة عند `β = 0.30` وحجم `L = 64` (`20w` ينفجر إلى `1.861e+11` مقابل `8w` ينكمش إلى `6.334e-15`).
 - **الترقية الشكلية (`YangMillsDobrushinUniqueness.lean` — `CI #56`، `255f45f`، `35s`):** `dobrushin_volume_uniform` (`{propext, Classical.choice, Quot.sound}`).
+### إضافات R77 (`os_gap_volume_uniform` داخل `YangMillsOSGapBridge.lean` — `CI #57` GREEN، صفر تكرار)
+- **نتائج Python (`verify_ym_targets_r77.py`):** اجتياز `5,000/5,000` تجربة ومطابقة `Decimal` بدقة `60` خانة بخطأ مطلق `≤ 8.000e-64`.
+- **الترقية الشكلية (`YangMillsOSGapBridge.lean` — `CI #57`، `2a0ddbc`، `36s`):** `os_gap_volume_uniform` (`[propext, Quot.sound]`).
+  
