@@ -76,6 +76,21 @@ abbrev Statement_SU2SU3CasimirSeparation : Prop :=
 abbrev Statement_ZeroTensionNoSuppressionGuard : Prop :=
   ∀ (R T T' : Int),
     areaExp 0 0 R T = areaExp 0 0 R T'
+/-- Statement 6 (Volume-uniform gap-tension lower bound across all box sizes `L : Nat`):
+    Reusing `gapDominatesTension` and `tension_lower_bound_transitive` directly.
+    If for every box volume `L : Nat`, `0 < c_num`, `0 < sigma_min ≤ sigma L`, and
+    `gapDominatesTension c_num c_den (sigma L) (delta L)`, then
+    `gapDominatesTension c_num c_den sigma_min (delta L) ∧ 0 < c_den * (delta L * delta L)`
+    holds uniformly for every box volume `L : Nat`. -/
+abbrev Statement_StringGapVolumeUniform : Prop :=
+  ∀ (c_num c_den sigma_min : Int) (sigma delta : Nat → Int),
+    0 < c_num → 0 < sigma_min →
+    (∀ L : Nat, sigma_min ≤ sigma L) →
+    (∀ L : Nat, gapDominatesTension c_num c_den (sigma L) (delta L)) →
+    ∀ L : Nat,
+      gapDominatesTension c_num c_den sigma_min (delta L) ∧
+      0 < c_den * (delta L * delta L)
+
 
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
@@ -137,6 +152,14 @@ theorem zero_tension_no_suppression_guard : Statement_ZeroTensionNoSuppressionGu
   intro R T T'
   unfold areaExp
   simp only [Int.zero_mul, Int.add_zero]
+theorem string_gap_volume_uniform : Statement_StringGapVolumeUniform := by
+  intro c_num c_den sigma_min sigma delta hc hsig hlow hdom L
+  have htr := tension_lower_bound_transitive c_num c_den sigma_min (sigma L) (delta L)
+    (by omega) (hlow L) (hdom L)
+  have hpos_lhs : 0 < c_num * sigma_min := Int.mul_pos hc hsig
+  unfold gapDominatesTension at htr
+  exact ⟨htr, Int.lt_of_lt_of_le hpos_lhs htr⟩
+
 
 end YangMillsStringGapInequality
 
@@ -148,3 +171,4 @@ end YangMillsStringGapInequality
 #print axioms YangMillsStringGapInequality.tension_lower_bound_transitive
 #print axioms YangMillsStringGapInequality.su2_su3_casimir_separation
 #print axioms YangMillsStringGapInequality.zero_tension_no_suppression_guard
+#print axioms YangMillsStringGapInequality.string_gap_volume_uniform
