@@ -59,6 +59,19 @@ abbrev Statement_DobrushinIterFull : Prop :=
     (∀ n : Nat, d (n + 1) * den ≤ c_sum * d n) →
     ∀ k : Nat, d k * powInt den k ≤ powInt c_sum k * d 0
 
+/-- Statement 2c (Volume-uniform Dobrushin contraction across all box sizes `L : Nat`):
+    Reusing `powInt` and `dobrushin_iter_full` directly without duplicating definitions.
+    If every box-size discrepancy sequence `d L` obeys `d L (n + 1) * den ≤ c_sum * d L n`
+    with `0 ≤ c_sum ≤ c_max` and uniform initial bound `d L 0 ≤ d0_bound` (`0 ≤ d0_bound`),
+    then `d L k * powInt den k ≤ powInt c_max k * d0_bound` for every `L, k : Nat`. -/
+abbrev Statement_DobrushinVolumeUniform : Prop :=
+  ∀ (c_sum c_max den d0_bound : Int) (d : Nat → Nat → Int),
+    0 ≤ c_sum → c_sum ≤ c_max → 0 < den → 0 ≤ d0_bound →
+    (∀ L : Nat, d L 0 ≤ d0_bound) →
+    (∀ L n : Nat, d L (n + 1) * den ≤ c_sum * d L n) →
+    ∀ L k : Nat, d L k * powInt den k ≤ powInt c_max k * d0_bound
+
+
 /-- Statement 3 (Uniqueness from zero-discrepancy fixed point):
     If two infinite-volume expectation functionals differ by `d ≥ 0` and satisfy
     the Dobrushin self-bound `d * den ≤ c_sum * d` with `c_sum < den` and `0 < den`,
@@ -129,6 +142,34 @@ theorem dobrushin_iter_full : Statement_DobrushinIterFull := by
   | succ n ih =>
     exact dobrushin_iter_step c_sum den (d 0) (d n) (d (n + 1)) n hc hden ih (hstep n)
 
+private theorem powInt_nonneg (b : Int) (hb : 0 ≤ b) : ∀ n : Nat, 0 ≤ powInt b n
+  | 0 => by simp [powInt]
+  | n + 1 => Int.mul_nonneg (powInt_nonneg b hb n) hb
+
+private theorem powInt_mono (a b : Int) (ha : 0 ≤ a) (hab : a ≤ b) :
+    ∀ n : Nat, powInt a n ≤ powInt b n
+  | 0 => by simp [powInt]
+  | n + 1 => by
+    have ih := powInt_mono a b ha hab n
+    have ha_n := powInt_nonneg a ha n
+    have hb_nn : 0 ≤ b := by omega
+    have h1 : powInt a n * a ≤ powInt b n * a := Int.mul_le_mul_of_nonneg_right ih ha
+    have h2 : powInt b n * a ≤ powInt b n * b :=
+      Int.mul_le_mul_of_nonneg_left hab (Int.le_trans ha_n ih)
+    exact Int.le_trans h1 h2
+
+theorem dobrushin_volume_uniform : Statement_DobrushinVolumeUniform := by
+  intro c_sum c_max den d0_bound d hc hle hden hd0_nn hd0 hstep L k
+  have hiter := dobrushin_iter_full c_sum den (d L) hc hden (hstep L) k
+  have hcs_nn := powInt_nonneg c_sum hc k
+  have h1 : powInt c_sum k * d L 0 ≤ powInt c_sum k * d0_bound :=
+    Int.mul_le_mul_of_nonneg_left (hd0 L) hcs_nn
+  have hmono := powInt_mono c_sum c_max hc hle k
+  have h2 : powInt c_sum k * d0_bound ≤ powInt c_max k * d0_bound :=
+    Int.mul_le_mul_of_nonneg_right hmono hd0_nn
+  exact Int.le_trans hiter (Int.le_trans h1 h2)
+
+
 theorem dobrushin_fixed_point_unique : Statement_DobrushinFixedPointUnique := by
   intro c_sum den d _hc hlt _hden hd hle
   by_cases hzero : d = 0
@@ -157,6 +198,7 @@ end YangMillsDobrushinUniqueness
 #print axioms YangMillsDobrushinUniqueness.dobrushin_strict_step
 #print axioms YangMillsDobrushinUniqueness.dobrushin_iter_step
 #print axioms YangMillsDobrushinUniqueness.dobrushin_iter_full
+#print axioms YangMillsDobrushinUniqueness.dobrushin_volume_uniform
 #print axioms YangMillsDobrushinUniqueness.dobrushin_fixed_point_unique
 #print axioms YangMillsDobrushinUniqueness.dobrushin_margin_stability
 #print axioms YangMillsDobrushinUniqueness.critical_boundary_no_uniqueness
