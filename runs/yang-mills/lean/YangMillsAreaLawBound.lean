@@ -71,6 +71,22 @@ abbrev Statement_PerimeterOnlyZeroCreutz : Prop :=
   ∀ (c0 p R T : Int),
     logWilson c0 p 0 R T + logWilson c0 p 0 (R - 1) (T - 1)
       - logWilson c0 p 0 R (T - 1) - logWilson c0 p 0 (R - 1) T = 0
+/-- Statement 6 (Volume-uniform string-tension lower bound via Creutz ratios across all `L : Nat`):
+    Reusing `logWilson` and `creutz_extracts_neg_sigma` directly without duplicating definitions.
+    If for every box volume `L : Nat`, `c0 L, p L` vary arbitrarily with `L` while
+    `0 < sigma_min ≤ sigma L`, then the negated Creutz ratio is uniformly bounded below by
+    `sigma_min > 0` for every box volume `L` and loop `(R, T)`. -/
+abbrev Statement_CreutzVolumeUniformTension : Prop :=
+  ∀ (c0 p sigma : Nat → Int) (sigma_min R T : Int),
+    0 < sigma_min →
+    (∀ L : Nat, sigma_min ≤ sigma L) →
+    ∀ L : Nat,
+      sigma_min ≤ -(logWilson (c0 L) (p L) (sigma L) R T
+        + logWilson (c0 L) (p L) (sigma L) (R - 1) (T - 1)
+        - logWilson (c0 L) (p L) (sigma L) R (T - 1)
+        - logWilson (c0 L) (p L) (sigma L) (R - 1) T) ∧
+      0 < sigma_min
+
 
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
@@ -178,6 +194,13 @@ theorem perimeter_only_zero_creutz : Statement_PerimeterOnlyZeroCreutz := by
   rw [creutz_extracts_neg_sigma c0 p 0 R T]
   omega
 
+theorem creutz_volume_uniform_tension : Statement_CreutzVolumeUniformTension := by
+  intro c0 p sigma sigma_min R T hpos hlow L
+  rw [creutz_extracts_neg_sigma (c0 L) (p L) (sigma L) R T]
+  have hL := hlow L
+  exact ⟨by omega, hpos⟩
+
+
 end YangMillsAreaLawBound
 
 -- ============================================================================
@@ -188,3 +211,4 @@ end YangMillsAreaLawBound
 #print axioms YangMillsAreaLawBound.creutz_extracts_neg_sigma
 #print axioms YangMillsAreaLawBound.positive_sigma_survives_renorm
 #print axioms YangMillsAreaLawBound.perimeter_only_zero_creutz
+#print axioms YangMillsAreaLawBound.creutz_volume_uniform_tension
