@@ -49,6 +49,16 @@ abbrev Statement_DobrushinIterStep : Prop :=
     d_next * den ≤ c_sum * d_k →
     d_next * powInt den (k + 1) ≤ powInt c_sum (k + 1) * d0
 
+/-- Statement 2b (Full inductive Dobrushin contraction for all `k : Nat`):
+    For any discrepancy sequence `d : Nat → Int` obeying `d (n + 1) * den ≤ c_sum * d n`
+    for all `n : Nat`, structural induction on `k` yields
+    `d k * powInt den k ≤ powInt c_sum k * d 0` for every `k : Nat`. -/
+abbrev Statement_DobrushinIterFull : Prop :=
+  ∀ (c_sum den : Int) (d : Nat → Int),
+    0 ≤ c_sum → 0 < den →
+    (∀ n : Nat, d (n + 1) * den ≤ c_sum * d n) →
+    ∀ k : Nat, d k * powInt den k ≤ powInt c_sum k * d 0
+
 /-- Statement 3 (Uniqueness from zero-discrepancy fixed point):
     If two infinite-volume expectation functionals differ by `d ≥ 0` and satisfy
     the Dobrushin self-bound `d * den ≤ c_sum * d` with `c_sum < den` and `0 < den`,
@@ -109,6 +119,16 @@ theorem dobrushin_iter_step : Statement_DobrushinIterStep := by
   rw [hmid] at h1
   exact Int.le_trans h1 h2
 
+theorem dobrushin_iter_full : Statement_DobrushinIterFull := by
+  intro c_sum den d hc hden hstep k
+  induction k with
+  | zero =>
+    change d 0 * 1 ≤ 1 * d 0
+    rw [Int.mul_one, Int.one_mul]
+    exact Int.le_refl (d 0)
+  | succ n ih =>
+    exact dobrushin_iter_step c_sum den (d 0) (d n) (d (n + 1)) n hc hden ih (hstep n)
+
 theorem dobrushin_fixed_point_unique : Statement_DobrushinFixedPointUnique := by
   intro c_sum den d _hc hlt _hden hd hle
   by_cases hzero : d = 0
@@ -136,6 +156,7 @@ end YangMillsDobrushinUniqueness
 -- ============================================================================
 #print axioms YangMillsDobrushinUniqueness.dobrushin_strict_step
 #print axioms YangMillsDobrushinUniqueness.dobrushin_iter_step
+#print axioms YangMillsDobrushinUniqueness.dobrushin_iter_full
 #print axioms YangMillsDobrushinUniqueness.dobrushin_fixed_point_unique
 #print axioms YangMillsDobrushinUniqueness.dobrushin_margin_stability
 #print axioms YangMillsDobrushinUniqueness.critical_boundary_no_uniqueness
