@@ -101,7 +101,8 @@ theorem dobrushin_iter_step : Statement_DobrushinIterStep := by
   have hmid : (c_sum * d_k) * powInt den k = c_sum * (d_k * powInt den k) := by
     rw [Int.mul_assoc]
   have hrhs : c_sum * (powInt c_sum k * d0) = powInt c_sum (k + 1) * d0 := by
-    simp [powInt, Int.mul_assoc, Int.mul_comm c_sum (powInt c_sum k)]
+  simp only [powInt, Int.mul_assoc]
+  rw [← Int.mul_assoc c_sum (powInt c_sum k) d0, Int.mul_comm c_sum (powInt c_sum k), Int.mul_assoc]
   rw [hlhs, hmid] at h1
   rw [hrhs] at h2
   exact Int.le_trans h1 h2
