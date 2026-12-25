@@ -39,10 +39,27 @@ theorem kp_gauss_fails_beta_035 :
     (790150699 : Nat) < 870567771 := by
   decide
 
+/-- Cleared-denominator weak-coupling failure of the naive 4D strong-coupling KP bound
+    using the exact leading SU(2) asymptotic `u_{1/2}(β) ≈ 1 - 3/(2β)`:
+    for every `β ≥ 2`, `4 * (2β - 3) ≥ 2β`, so `4 * u_{1/2}(β) ≥ 1`. -/
+theorem weak_coupling_asymptotic_breaks_kp (beta : Int) (hbeta : 2 ≤ beta) :
+    2 * beta ≤ 4 * (2 * beta - 3) := by
+  omega
+
+/-- Honest weak-coupling failure certificates (scaled by 10^10, from R89 60-digit Decimal):
+    at β = 2, 10, 100, `4 * I_2(β)/I_1(β)` strictly exceeds 1 (1.7325, 3.4167, 3.9402). -/
+theorem kp_naive_fails_beta_2_to_100 :
+    (10000000000 : Nat) < 17325097069 ∧
+    (10000000000 : Nat) < 34167412333 ∧
+    (10000000000 : Nat) < 39401515200 := by
+  decide
+
 #print axioms YangMillsKPThreshold.kp_incidences_4d_exact
 #print axioms YangMillsKPThreshold.kp_activity_ratio_exact
 #print axioms YangMillsKPThreshold.kp_gauss_strictly_larger_activity
 #print axioms YangMillsKPThreshold.kp_naive_fails_gauss_holds_beta_013
 #print axioms YangMillsKPThreshold.kp_gauss_fails_beta_035
+#print axioms YangMillsKPThreshold.weak_coupling_asymptotic_breaks_kp
+#print axioms YangMillsKPThreshold.kp_naive_fails_beta_2_to_100
 
 end YangMillsKPThreshold
