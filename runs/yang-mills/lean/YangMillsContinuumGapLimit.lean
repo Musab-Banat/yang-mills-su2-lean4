@@ -106,6 +106,23 @@ abbrev Statement_CrossoverMultiplicativeGap : Prop :=
 abbrev Statement_R97CrossoverCertificates : Prop :=
   56 * (106669508 : Nat) < 6040244283 ∧ 16 * (3371557 : Nat) < 56576829
 
+/-- Statement 10 (R102, Class A — Finite-step 1-loop RG drift before Landau pole):
+    Starting from `t0` with positive step `dt`, the discrete trajectory `t0 - k * dt`
+    remains strictly positive iff `k * dt < t0`, and hits/crosses zero once `t0 ≤ k * dt`. -/
+abbrev Statement_OneLoopRGFiniteDrift : Prop :=
+  ∀ (t0 dt k : Nat),
+    (k * dt < t0 → 0 < t0 - k * dt) ∧
+    (t0 ≤ k * dt → t0 - k * dt = 0)
+
+/-- Statement 11 (R102, Class F — Exact 10^10-scaled R101 SU(2) Landau-pole certificate):
+    From UV `t0 = 2.0` (`20000000000`) with `L = 2` step `dt = 0.0643779517` (`643779517`),
+    the 1-loop RG flow stays strictly positive at step `31`, leaves remainder ≤ `dt`,
+    and strictly crosses zero on step `32`. -/
+abbrev Statement_R101LandauPole31Steps : Prop :=
+  31 * (643779517 : Nat) < 20000000000 ∧
+  20000000000 - 31 * (643779517 : Nat) ≤ 643779517 ∧
+  20000000000 < 32 * (643779517 : Nat)
+
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
 -- ============================================================================
@@ -180,6 +197,13 @@ theorem crossover_multiplicative_gap : Statement_CrossoverMultiplicativeGap := b
 theorem su2_r97_crossover_certificates : Statement_R97CrossoverCertificates := by
   decide
 
+theorem one_loop_rg_finite_drift_before_landau : Statement_OneLoopRGFiniteDrift := by
+  intro t0 dt k
+  constructor <;> omega
+
+theorem su2_r101_landau_pole_31_steps : Statement_R101LandauPole31Steps := by
+  decide
+
 end YangMillsContinuumGapLimit
 
 -- ============================================================================
@@ -194,3 +218,5 @@ end YangMillsContinuumGapLimit
 #print axioms YangMillsContinuumGapLimit.two_loop_half_exponent_51_121
 #print axioms YangMillsContinuumGapLimit.crossover_multiplicative_gap
 #print axioms YangMillsContinuumGapLimit.su2_r97_crossover_certificates
+#print axioms YangMillsContinuumGapLimit.one_loop_rg_finite_drift_before_landau
+#print axioms YangMillsContinuumGapLimit.su2_r101_landau_pole_31_steps
