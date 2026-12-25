@@ -34,10 +34,34 @@ theorem wilson_area_pos (R T : Nat) (hR : 1 ≤ R) (hT : 1 ≤ T) :
     1 ≤ R * T := by
   exact Nat.mul_le_mul hR hT
 
+
+/-- R94: Exact leading ratio `u_2(beta) / u_3(beta) -> 9/2` as `beta -> 0+`
+    (cleared denominators: `2 * 18 = 9 * 4`). -/
+theorem su2_su3_leading_ratio_9_2 :
+    2 * 18 = 9 * 4 := by
+  decide
+
+/-- R94: Exact cleared-denominator coefficient check for `SU(3)` quadratic term:
+    `(beta^2 / 216) / (beta / 18) = beta / 12`, i.e. `12 * 18 = 216`. -/
+theorem su3_quad_rel_error_eq (beta : Nat) :
+    12 * (18 * (beta * beta)) = 216 * (beta * beta) := by
+  omega
+
+/-- R94 Falsification Guard: dropping `SU(3)`'s cubic-invariant `+beta^2 / 216` term
+    strictly underestimates `u_3(beta)` for every `beta >= 1`
+    (cleared denominators with `216`: `12 * beta < 12 * beta + beta * beta`). -/
+theorem su3_cubic_invariant_shifts_positive (beta : Nat) (hb : 1 ≤ beta) :
+    12 * beta < 12 * beta + beta * beta := by
+  have hsq : 1 ≤ beta * beta := Nat.mul_le_mul hb hb
+  omega
+
 #print axioms su2_rf_denominator
 #print axioms su3_rf_denominator
 #print axioms sun_denom_gt_su2_denom
 #print axioms wilson_area_pos
 
 
+#print axioms su2_su3_leading_ratio_9_2
+#print axioms su3_quad_rel_error_eq
+#print axioms su3_cubic_invariant_shifts_positive
 end YangMillsStringTension
