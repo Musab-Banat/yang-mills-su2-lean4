@@ -265,7 +265,7 @@ theorem spectral_mass_above_threshold_breaks_bound : Statement_SpectralMassBreak
     exact Int.le_trans hbern hw_step
   have hcomb : (C * powInt tau (C * tau).toNat) * tau <
       (w * powInt mu (C * tau).toNat) * tau := by
-    rw [Int.mul_assoc]
+    rw [Int.mul_assoc w]
     exact Int.lt_of_lt_of_le h1_comm h2
   have htau_nonneg : (0 : Int) ≤ tau := by omega
   have hcancel : C * powInt tau (C * tau).toNat < w * powInt mu (C * tau).toNat :=
