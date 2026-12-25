@@ -6,8 +6,8 @@
   "honesty_gate": "لم أثبت المسألة",
   "lean_version": "4.36.0",
   "latest_ci": {
-    "run_number": 66,
-    "commit_sha": "54834d6",
+    "run_number": 67,
+    "commit_sha": "eaa1914",
     "summary": "PASS=33 FAIL=0 TOTAL=33",
     "axiom_check": "1:1 AXIOM CHECK OK: 7 declared / 7 printed"
   },
@@ -218,6 +218,24 @@
 "commit_sha": "54834d6",
 "axioms": ["propext"],
 "matches_continuum_4d": false
-}
+},
+    {
+      "id": "YM-A12",
+      "class": "A",
+      "statement": "Cleared-denominator weak-coupling asymptotic failure: for all beta >= 2, 2*beta <= 4*(2*beta - 3) (leading SU(2) u_{1/2}(beta) ~ 1 - 3/(2*beta))",
+      "artifact": "runs/yang-mills/lean/YangMillsKPThreshold.lean",
+      "commit_sha": "eaa1914",
+      "axioms": ["propext", "Quot.sound"],
+      "matches_continuum_4d": false
+    },
+    {
+      "id": "YM-F05",
+      "class": "F",
+      "statement": "10^10-scaled R89 failure certificates: 4*I_2(beta)/I_1(beta) > 1 at beta = 2, 10, 100 (zero axioms)",
+      "artifact": "runs/yang-mills/lean/YangMillsKPThreshold.lean",
+      "commit_sha": "eaa1914",
+      "axioms": [],
+      "status": "FALSIFICATION_GUARD"
+    }
   ]
 }
