@@ -294,3 +294,10 @@
   - **Self-adversarial conclusion**: strong-coupling character expansion alone cannot bridge the crossover past $\beta_c \approx 2.2$ without a controlled weak-coupling RG step.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #75` `c6dee42`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R98 — Formal Crossover Divergence Bound & `R97` `10^8`-Scaled Certificates
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsContinuumGapLimit.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
+  - `two_loop_half_exponent_51_121` (**Class A**): `2 * 51 = 102` and reuses `universal_two_loop_ratio_sun`.
+  - `crossover_multiplicative_gap` (**Class A**): `0 < asym_k → 2 ≤ m → m * asym_k ≤ sc_k → (m - 1) * asym_k ≤ sc_k - asym_k ∧ 0 < sc_k - asym_k`.
+  -`su2_r97_crossover_certificates` (**Class F**, zero axioms): `56 * 106669508 < 6040244283 ∧ 16 * 3371557 < 56576829`.
+ - **Status**: `CI-VERIFIED` (`CI #76`, `aace4cd`, `37s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r97_crossover_certificates`).
+ - **Honesty gate**: **«لم أثبت المسألة»**.
