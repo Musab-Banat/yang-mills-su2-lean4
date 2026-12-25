@@ -233,3 +233,6 @@
 ### إضافات R85–R87 (`hankel_k_decimation_preserves_pos` — `CI #65` GREEN، `10` جولات متتالية صفر أخطاء CI!)
 - **`R85` (`YangMillsHankelTimeShift.lean` — `CI #64`، `d993c1e`، `31s`، `8 declared / 8 printed`):** `hankel_decimation_preserves_pos` (`[propext, Quot.sound]`، `Class A`) و`subtractive_rg_breaks_rp` (صفر بديهيات، `Class F`).
 - **`R86` (`YangMillsHankelTimeShift.lean` — `CI #65`، `4dd0bbe`، `45s`، `9 declared / 9 printed`):** `hankel_k_decimation_preserves_pos` (`[propext, Quot.sound]`، `Class A`) لجميع عوامل الحجب `k : Nat`.
+### إضافات R88–R89 (`kp_sum_scale_eq` + `kp_rescaling_preserves_budget` — `CI #66` GREEN، `11` جولة متتالية صفر أخطاء CI!)
+- **`R88` (`YangMillsClusterPolymerBound.lean` — `CI #66`، `54834d6`، `40s`، `7 declared / 7 printed`):** `kp_sum_scale_eq` و`kp_rescaling_preserves_budget` (`[propext]`، `Class A`).
+- **`R89` (`verify_ym_targets_r89.py` — `Class D` فقط):** حساب نسب رموز `SU(2)` الدقيقة `u_{1/2}(β) = I_2(β)/I_1(β)` بدقة `60` خانة `Decimal` وقياس انهيار حد `KP` الساذج `4 * u_{1/2}(β) < 1` عند الاقتران الضعيف `β -> ∞`.
