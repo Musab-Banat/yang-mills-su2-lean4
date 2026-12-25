@@ -6,10 +6,10 @@
   "honesty_gate": "لم أثبت المسألة",
   "lean_version": "4.36.0",
   "latest_ci": {
-    "run_number": 62,
-    "commit_sha": "f31d72a",
+    "run_number": 63,
+    "commit_sha": "068e846",
     "summary": "PASS=33 FAIL=0 TOTAL=33",
-    "axiom_check": "1:1 AXIOM CHECK OK: 4 declared / 4 printed"
+    "axiom_check": "1:1 AXIOM CHECK OK: 6 declared / 6 printed"
   },
   "classification_key": {
     "A": "Formally proved in Lean 4.36.0 and matches exact intended algebraic/discrete statement",
@@ -155,6 +155,24 @@
       "commit_sha": "f31d72a",
       "axioms": ["propext", "Quot.sound"],
       "status": "FALSIFICATION_GUARD"
+    },
+    {
+      "id": "YM-A06",
+      "class": "A",
+      "statement": "Universal pure-gauge SU(N) 2-loop scheme-independent ratio b1(N)/b0(N)^2 = 102/121 for all N : Int",
+      "artifact": "runs/yang-mills/lean/YangMillsContinuumGapLimit.lean",
+      "commit_sha": "068e846",
+      "axioms": ["propext"],
+      "matches_continuum_4d": false
+    },
+    {
+      "id": "YM-A07",
+      "class": "A",
+      "statement": "Exact pure-gauge SU(2) vs SU(3) 2-loop b1 ratio 4:9 and strict ordering for all s_inv > 0",
+      "artifact": "runs/yang-mills/lean/YangMillsContinuumGapLimit.lean",
+      "commit_sha": "068e846",
+      "axioms": ["propext", "Quot.sound"],
+      "matches_continuum_4d": false
     }
   ]
 }
