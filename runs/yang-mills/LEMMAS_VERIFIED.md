@@ -317,3 +317,11 @@
 - **Latest CI**: `CI #77` GREEN (`dd32935`, `26s`, `SUMMARY: PASS=33 FAIL=0 TOTAL=33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`).
 - **Primary open mathematical barrier (post-R100)**: bridging the crossover chasm (`beta_c ≈ 2.2`, quantified in `R97`–`R98`) from convergent strong-coupling character expansion to uniform weak-coupling RG / asymptotic-freedom estimates in 4D continuum `SU(2)`.
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R101 — 4D Pure `SU(2)` Single-Step RG Running Coupling & IR Landau-Pole Breakdown (`L = 2`)
+
+- **60-digit `Decimal` check (`verify_ym_targets_r101.py`)**:
+  - `b0_su2 = 0.046438875836`, `b1_su2 = 0.001817934358`, exact 1-loop step $\Delta t_{\text{1-loop}} = 2\beta_0 \ln 2 = 0.064377951708$ (with $t = 1/g^2 = \beta/4$).
+  - Two-loop relative correction grows monotonically toward the IR: `0.78%` (`beta=20.0`), `1.30%` (`12.0`), `1.96%` (`8.0`), `3.91%` (`4.0`), `6.52%` (`2.4`, crossover).
+  - **Self-adversarial IR breakdown**: starting from UV $t_0 = 2.0$ ($\beta = 8.0$), the discrete 1-loop RG flow hits the **Landau pole in exactly `31` blocking steps** ($t_{31} = 0.0042834970 \le \Delta t_{\text{1-loop}}$), confirming perturbative RG cannot close the IR mass gap alone.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #77` `dd32935`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
