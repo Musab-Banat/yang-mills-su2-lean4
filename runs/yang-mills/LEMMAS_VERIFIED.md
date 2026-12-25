@@ -239,3 +239,24 @@
 ### إضافات R90–R91 (`weak_coupling_asymptotic_breaks_kp` — `CI #67` GREEN + مسح `arXiv` ديسمبر 2026)
 - **`R90` (`YangMillsKPThreshold.lean` — `CI #67`، `eaa1914`، `27s`، `7 declared / 7 printed`):** `weak_coupling_asymptotic_breaks_kp` (`[propext, Quot.sound]`، `Class A`) و`kp_naive_fails_beta_2_to_100` (صفر بديهيات، `Class F`).
 - **`R91` (مسح `arXiv`):** `arXiv:2612.00046` (تحليل نهج Bałaban على شبكات `η`/`ε`)، `arXiv:2612.20720` (`4D N=1 SYM`، منفصل عن `SU(2)` النقي)، `arXiv:2611.16074` (`Holographic Wilsonian RG` في `AdS4`)، `arXiv:2503.15539v3` (محدّث سبتمبر 2026: بناء `4D` والفجوة المنتظمة غير مثبتَين).
+## R92 — Spectral-Measure Moment Exclusion (`arXiv:2612.30552v1`, Sec. 2.3)
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsOSGapBridge.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
+  - `spectral_bernoulli_moment_lb` (**Class A**): `∀ tau mu t, 0 < tau → tau < mu → powInt tau t * (tau + t) ≤ powInt mu t * tau`.
+  - `spectral_mass_above_threshold_breaks_bound` (**Class A**): `∀ lo w C tau mu, 0 ≤ lo → 0 < w → 0 ≤ C → 0 < tau → tau < mu → ∃ t : Nat, C * powInt tau t < lo + w * powInt mu t` (explicit witness `t = (C * tau).toNat`).
+  - `non_rp_negative_weight_masks_mode` (**Class F** falsification guard): `∀ tau t, 0 < tau → powInt (tau + 1) t - powInt (tau + 2) t ≤ 0`.
+- **60-digit `Decimal` check (`verify_ym_targets_r92.py`)**: `5,000/5,000` trials PASS; `max_ratio_t_star_to_lean_bound = 0.2224880383`; adversarial `mu == tau` boundary holds `500/500`; non-RP negative weight masks positive mode `500/500`.
+- **arXiv note**: `arXiv:2612.30552v1` (Shabir, Gunara, Faizal, 2026-12-18) is explicitly a *conditional* theorem under 6 hypotheses (`S2.22–S2.24, S2.26–S2.28`), NOT an unconditional proof of the 4D Clay problem.
+- **Status**: `CI-VERIFIED` (`CI #70`, `68eea8e`, `30s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Classical.choice, Quot.sound]`).
+- **Self-caught CI fixes (R92)**: `CI #68` (`e11a741`, missing `← Int.add_assoc` in `hcore`), `CI #69` (`9c23b13`, `rw [Int.mul_assoc]` rewrote LHS instead of RHS in `hcomb` -> fixed with `rw [Int.mul_assoc w]`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
+## R93 — Gauss-Law Surface-Closure Boundary Defect (`Z^4`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsGaussEuler.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
+  - `gauss_boundary_defect_eq` (**Class A**): `4*n = 2*E_int + E_bdry → 2*(E_int + E_bdry) - 4*n = E_bdry`.
+  - `gauss_open_ext_attachments_eq` (**Class A**): `4*n = 2*E_int + E_bdry → 4*E_int + 5*E_bdry = 8*n + 3*E_bdry`.
+  - `gauss_open_strictly_exceeds_closed` (**Class F**): `4*n = 2*E_int + E_bdry → 0 < E_bdry → 8*n < 4*E_int + 5*E_bdry`.
+  - `single_plaquette_hits_naive_kp` (**Class F**): `8*1 + 3*4 = 20*1`.
+- **Self-caught sign fix (error #31)**: `E_bdry = 2*E - 4*n` (NOT `4*n - 2*E`), and `ext_open = 8*n + 3*E_bdry` (NOT `8*n + E_bdry`).
+- **Verification (`verify_ym_targets_r93.py`)**: `1,728/1,728` closed boxes (`E_bdry = 0`, exact `2.5x` reduction `8n` vs `20n`) and `900/900` open rectangular sheets (`max_ratio_open_to_closed = 2.5000000000` at single plaquette `n = 1`).
+- **Status**: `CI-VERIFIED` (`CI #71`, `8afe525`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `single_plaquette_hits_naive_kp`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
