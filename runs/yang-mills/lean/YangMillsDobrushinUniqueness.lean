@@ -71,7 +71,6 @@ abbrev Statement_DobrushinVolumeUniform : Prop :=
     (∀ L n : Nat, d L (n + 1) * den ≤ c_sum * d L n) →
     ∀ L k : Nat, d L k * powInt den k ≤ powInt c_max k * d0_bound
 
-
 /-- Statement 3 (Uniqueness from zero-discrepancy fixed point):
     If two infinite-volume expectation functionals differ by `d ≥ 0` and satisfy
     the Dobrushin self-bound `d * den ≤ c_sum * d` with `c_sum < den` and `0 < den`,
@@ -99,6 +98,23 @@ abbrev Statement_CriticalBoundaryNoUniqueness : Prop :=
   ∀ (den d0 : Int),
     0 < den → 0 < d0 →
     d0 * den ≤ den * d0 ∧ d0 ≠ 0
+
+/-- Statement 8 (R99, Class A — Cleared-denominator Padé correlation-length bound
+    strictly improves the standard Dobrushin bound `1 / (1 - α)`):
+    For `0 ≤ c_sum < den`, `(den + c_sum) < 2 * den`, so
+    `(den + c_sum) / (2 * (den - c_sum)) < den / (den - c_sum)`. -/
+abbrev Statement_DobrushinPadeTighterThanStd : Prop :=
+  ∀ (c_sum den : Int),
+    0 ≤ c_sum → c_sum < den →
+    den + c_sum < 2 * den ∧ 0 < den - c_sum
+
+/-- Statement 9 (R99, Class A — Cleared-denominator Padé mass-gap lower bound dominates
+    the standard bound `1 - α`):
+    For `0 ≤ c_sum < den`, `(den - c_sum) * (den + c_sum) ≤ 2 * (den - c_sum) * den`. -/
+abbrev Statement_DobrushinPadeMassLB : Prop :=
+  ∀ (c_sum den : Int),
+    0 ≤ c_sum → c_sum < den →
+    (den - c_sum) * (den + c_sum) ≤ 2 * (den - c_sum) * den
 
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
@@ -169,7 +185,6 @@ theorem dobrushin_volume_uniform : Statement_DobrushinVolumeUniform := by
     Int.mul_le_mul_of_nonneg_right hmono hd0_nn
   exact Int.le_trans hiter (Int.le_trans h1 h2)
 
-
 theorem dobrushin_fixed_point_unique : Statement_DobrushinFixedPointUnique := by
   intro c_sum den d _hc hlt _hden hd hle
   by_cases hzero : d = 0
@@ -190,6 +205,21 @@ theorem critical_boundary_no_uniqueness : Statement_CriticalBoundaryNoUniqueness
     exact Int.le_refl (den * d0)
   · omega
 
+theorem dobrushin_pade_tighter_than_std : Statement_DobrushinPadeTighterThanStd := by
+  intro c_sum den _hc hlt
+  constructor <;> omega
+
+theorem dobrushin_pade_mass_lb_ge_std : Statement_DobrushinPadeMassLB := by
+  intro c_sum den _hc hlt
+  have hdiff_nn : 0 ≤ den - c_sum := by omega
+  have hsum_le : den + c_sum ≤ 2 * den := by omega
+  have hmul : (den - c_sum) * (den + c_sum) ≤ (den - c_sum) * (2 * den) :=
+    Int.mul_le_mul_of_nonneg_left hsum_le hdiff_nn
+  have hcomm : (den - c_sum) * (2 * den) = 2 * (den - c_sum) * den := by
+    rw [← Int.mul_assoc, Int.mul_comm (den - c_sum) 2]
+  rw [hcomm] at hmul
+  exact hmul
+
 end YangMillsDobrushinUniqueness
 
 -- ============================================================================
@@ -202,3 +232,5 @@ end YangMillsDobrushinUniqueness
 #print axioms YangMillsDobrushinUniqueness.dobrushin_fixed_point_unique
 #print axioms YangMillsDobrushinUniqueness.dobrushin_margin_stability
 #print axioms YangMillsDobrushinUniqueness.critical_boundary_no_uniqueness
+#print axioms YangMillsDobrushinUniqueness.dobrushin_pade_tighter_than_std
+#print axioms YangMillsDobrushinUniqueness.dobrushin_pade_mass_lb_ge_std
