@@ -217,7 +217,8 @@ theorem spectral_bernoulli_moment_lb : Statement_SpectralBernoulliMomentLB := by
       Int.mul_le_mul_of_nonneg_right ih hpos_tau
     have hcast : ((n + 1 : Nat) : Int) = (n : Int) + 1 := by omega
     have hcore : tau * (tau + ((n : Int) + 1)) = (tau + (n : Int)) * tau + tau := by
-      rw [Int.mul_add, Int.mul_add, Int.mul_one, Int.add_mul, Int.mul_comm (n : Int) tau]
+      rw [Int.mul_add, Int.mul_add, Int.mul_one, Int.add_mul, Int.mul_comm (n : Int) tau,
+          ← Int.add_assoc]
     have hlhs : powInt tau (n + 1) * (tau + ((n + 1 : Nat) : Int)) =
         powInt tau n * (tau + (n : Int)) * tau + powInt tau n * tau := by
       simp only [powInt]
@@ -256,17 +257,19 @@ theorem spectral_mass_above_threshold_breaks_bound : Statement_SpectralMassBreak
       w * (powInt mu (C * tau).toNat * tau) := by
     have hmu_nonneg : 0 ≤ powInt mu (C * tau).toNat * tau :=
       Int.mul_nonneg (powInt_nonneg mu (by omega) (C * tau).toNat) (by omega)
+    have h1w : (1 : Int) ≤ w := by omega
     have hw_step : 1 * (powInt mu (C * tau).toNat * tau) ≤
         w * (powInt mu (C * tau).toNat * tau) :=
-      Int.mul_le_mul_of_nonneg_right (by omega) hmu_nonneg
+      Int.mul_le_mul_of_nonneg_right h1w hmu_nonneg
     rw [Int.one_mul] at hw_step
     exact Int.le_trans hbern hw_step
   have hcomb : (C * powInt tau (C * tau).toNat) * tau <
       (w * powInt mu (C * tau).toNat) * tau := by
     rw [Int.mul_assoc]
     exact Int.lt_of_lt_of_le h1_comm h2
+  have htau_nonneg : (0 : Int) ≤ tau := by omega
   have hcancel : C * powInt tau (C * tau).toNat < w * powInt mu (C * tau).toNat :=
-    Int.lt_of_mul_lt_mul_right hcomb (by omega)
+    Int.lt_of_mul_lt_mul_right hcomb htau_nonneg
   omega
 
 theorem non_rp_negative_weight_masks_mode : Statement_NonRPMasksMode := by
