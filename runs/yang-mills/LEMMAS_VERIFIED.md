@@ -269,3 +269,20 @@
 - **60-digit `Decimal` check (`verify_ym_targets_r94.py`)**: `SU(2)` odd parity confirmed (`I_2/I_1 = beta/4 - beta^3/96 + ...`, zero `beta^2` term); `SU(3)` cubic invariant `+beta^2/216` shifts `u_3` upward by exact relative error `beta/12` (`8.333%` at `beta = 1.0`, string-tension shift `0.08004271`).
 - **Status**: `CI-VERIFIED` (`CI #73`, `b640675`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 7 declared / 7 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_su3_leading_ratio_9_2`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R95 — General `Z_N` `N`-ality Conservation & Screening vs Confinement Guard
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsCenterSymmetry.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
+  - `zn_center_charge_product_mod` (**Class A**): `∀ N a1 b1 a2 b2, a1 % N = b1 % N → a2 % N = b2 % N → (a1 + a2) % N = (b1 + b2) % N`.
+  - `coprime_nality_separation` (**Class A**): `∀ r k, ((2*r+1)*(2*k+1)) % (2*r+1) = 0 ∧ ((2*r+1)*(2*k+1)) % 2 = 1`.
+  - `adjoint_neutral_vs_fund_charged` (**Class F**, zero axioms): `SU(2)` adjoint `2j=2` neutral vs fundamental `2j=1` charged; `SU(3)` adjoint `(1,1)` neutral vs `3`, `3bar` charged.
+- **Verification (`verify_ym_targets_r95.py`)**: `252/252` odd-$N$ vs `SU(2)` checks, `1,296/1,296` `N`-ality additivity checks, and 2-quark singlet test (`SU(2): 0 mod 2` vs `SU(3): 2 mod 3`).
+- **Status**: `CI-VERIFIED` (`CI #75`, `c6dee42`, `37s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext]` / `[propext, Quot.sound]` / zero axioms for `adjoint_neutral_vs_fund_charged`).
+- **Self-caught CI fix (R95)**: `CI #74` (`8c1f92c`, redundant `decide` after `rw [h1, h2]` auto-closed the goal -> removed in `c6dee42`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
+
+## R96 — Creutz Ratio Exact Cancellation & Anomalous `log(R+T)` Residual Bias
+
+- **60-digit `Decimal` check (`verify_ym_targets_r96.py`)**: `121/121` pairs ($2 \le R, T \le 12$) cancel perimeter $\mu(R+T)$ and corner $C$ terms to exact precision (`max_err_exact = 1.000e-59`).
+- **Self-adversarial check**: anomalous corner term $-\gamma \ln(R+T)$ ($\gamma = 0.25$) produces persistent nonzero bias in $\chi(R, R)$ (`-0.02945` at $R=2$, `-0.00515` at $R=4$, `-0.00111` at $R=8$, `-0.00047` at $R=12$), quantifying the finite-size non-local obstruction.
+- **No new `.lean` file added** (anti-bloat rule; existing `YangMillsCreutzRatio.lean` and `YangMillsCreutzCancellation.lean` remain `CI-VERIFIED` in `33/33` green suite at `CI #75` `c6dee42`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
