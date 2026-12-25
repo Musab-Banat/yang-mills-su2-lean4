@@ -227,3 +227,6 @@
 ### إضافات R81–R82 (`YangMillsContinuumGapLimit.lean` — `33/33`، `CI #62` GREEN، `2-loop` `SU(2)`/`SU(3)`)
 - **`R81` (`YangMillsContinuumGapLimit.lean` — `CI #62`، `f31d72a`، `33s`، `1:1 AXIOM CHECK OK: 4 declared / 4 printed`):** `uniform_gap_persists_all_scales` (`B`)، `quadratic_decay_collapses` (`F`)، `su2_su3_beta0_separation` (`A`)، `single_scale_zero_refutes_uniform` (`F`).
 - **`R82` (`verify_ym_targets_r82.py` — `Class D` فقط):** تحقق `Decimal` بدقة `60` خانة لمعاملات `2-loop`: `b0(SU(2))/b0(SU(3)) = 2/3`، `b1(SU(2))/b1(SU(3)) = 4/9`، والنسبة العامة `b1/b0^2 = 102/121` مستقلة عن `N`.
+### إضافات R83–R84 (`universal_two_loop_ratio_sun` — `CI #63` GREEN + فحص RP تحت RG)
+- **`R83` (`YangMillsContinuumGapLimit.lean` — `CI #63`، `068e846`، `31s`، `1:1 AXIOM CHECK OK: 6 declared / 6 printed`):** `universal_two_loop_ratio_sun` (`[propext]`، `Class A`) و`su2_su3_b1_ratio` (`[propext, Quot.sound]`، `Class A`).
+- **`R84` (`verify_ym_targets_r84.py` — `Class D` فقط):** فحص `5,000` طيف هانكل بدقة `60` خانة `Decimal`؛ التنقيص الزمني الدقيق `t -> 2t` يحفظ إيجابية الانعكاس `RP` بالكامل (`5,000/5,000`)، بينما الطرح الساذج لأوزان سالبة يُفسد `RP` (عائق مسجّل بوضوح).
