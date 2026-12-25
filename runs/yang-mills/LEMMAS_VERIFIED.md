@@ -301,3 +301,11 @@
   -`su2_r97_crossover_certificates` (**Class F**, zero axioms): `56 * 106669508 < 6040244283 ∧ 16 * 3371557 < 56576829`.
  - **Status**: `CI-VERIFIED` (`CI #76`, `aace4cd`, `37s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r97_crossover_certificates`).
  - **Honesty gate**: **«لم أثبت المسألة»**.
+## R99 — Dobrushin Padé Correlation-Length Bound & `α → 1⁻` Criticality Check
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
+  - `dobrushin_pade_tighter_than_std` (**Class A**): `0 ≤ c_sum < den → den + c_sum < 2 * den ∧ 0 < den - c_sum`.
+  - `dobrushin_pade_mass_lb_ge_std` (**Class A**): `0 ≤ c_sum < den → (den - c_sum) * (den + c_sum) ≤ 2 * (den - c_sum) * den`.
+- **60-digit `Decimal` check (`verify_ym_targets_r99.py`)**: $\xi(\alpha) = 1/\ln(1/\alpha) \le (1+\alpha)/(2(1-\alpha)) \le 1/(1-\alpha)$ verified across $\alpha \in [0.1, 0.9999]$; Padé bound reaches `0.99999992` tightness at `0.999` and `1.00000000` at `0.9999`, while $m(1) = 0$.
+- **Status**: `CI-VERIFIED` (`CI #77`, `dd32935`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
