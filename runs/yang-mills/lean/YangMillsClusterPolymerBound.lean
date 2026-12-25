@@ -63,6 +63,25 @@ abbrev Statement_KPBudgetStability : Prop :=
     For any `a0 : Int`, the single polymer `[(a0 + 1, 1)]` strictly violates `kpSum ≤ a0`. -/
 abbrev Statement_KPViolationGuard : Prop :=
   ∀ (a0 : Int), a0 < kpSum [(a0 + 1, 1)]
+/-- Rescale every polymer activity by a uniform coupling factor `s : Int`. -/
+def scalePolymers (s : Int) : List (Int × Int) → List (Int × Int)
+  | [] => []
+  | (w, e) :: rest => (s * w, e) :: scalePolymers s rest
+
+/-- Statement 6 (Class A — Exact linearity of KP sum under activity rescaling). -/
+abbrev Statement_KPSumScaleEq : Prop :=
+  ∀ (s : Int) (ps : List (Int × Int)),
+    kpSum (scalePolymers s ps) = s * kpSum ps
+
+/-- Statement 7 (Class A — KP budget stability under strong-coupling contraction):
+    For any `0 ≤ c_num ≤ c_den`, valid polymers `ps`, and `kpSum ps ≤ a0` (with `0 ≤ a0`),
+    `kpSum (scalePolymers c_num ps) ≤ c_den * a0`. -/
+abbrev Statement_KPRescalingPreservesBudget : Prop :=
+  ∀ (c_num c_den a0 : Int) (ps : List (Int × Int)),
+    0 ≤ c_num → c_num ≤ c_den → 0 ≤ a0 →
+    validPolymers ps → kpSum ps ≤ a0 →
+    kpSum (scalePolymers c_num ps) ≤ c_den * a0
+
 
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
@@ -131,6 +150,24 @@ theorem kp_violation_guard : Statement_KPViolationGuard := by
   change a0 < (a0 + 1) * 1 + 0
   rw [Int.mul_one]
   omega
+theorem kp_sum_scale_eq : Statement_KPSumScaleEq := by
+  intro s ps
+  induction ps with
+  | nil =>
+    change 0 = s * 0
+    rw [Int.mul_zero]
+  | cons p rest ih =>
+    rcases p with ⟨w, e⟩
+    change (s * w) * e + kpSum (scalePolymers s rest) = s * (w * e + kpSum rest)
+    rw [ih, Int.mul_add, Int.mul_assoc]
+
+theorem kp_rescaling_preserves_budget : Statement_KPRescalingPreservesBudget := by
+  intro c_num c_den a0 ps hcn hle ha0 _ hkp
+  rw [kp_sum_scale_eq]
+  have h1 : c_num * kpSum ps ≤ c_num * a0 := Int.mul_le_mul_of_nonneg_left hkp hcn
+  have h2 : c_num * a0 ≤ c_den * a0 := Int.mul_le_mul_of_nonneg_right hle ha0
+  exact Int.le_trans h1 h2
+
 
 end YangMillsClusterPolymerBound
 
@@ -142,3 +179,5 @@ end YangMillsClusterPolymerBound
 #print axioms YangMillsClusterPolymerBound.kp_sum_append
 #print axioms YangMillsClusterPolymerBound.kp_budget_stability
 #print axioms YangMillsClusterPolymerBound.kp_violation_guard
+#print axioms YangMillsClusterPolymerBound.kp_sum_scale_eq
+#print axioms YangMillsClusterPolymerBound.kp_rescaling_preserves_budget
