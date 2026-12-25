@@ -325,3 +325,9 @@
   - **Self-adversarial IR breakdown**: starting from UV $t_0 = 2.0$ ($\beta = 8.0$), the discrete 1-loop RG flow hits the **Landau pole in exactly `31` blocking steps** ($t_{31} = 0.0042834970 \le \Delta t_{\text{1-loop}}$), confirming perturbative RG cannot close the IR mass gap alone.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #77` `dd32935`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R102 — Formal 1-Loop RG Finite-Drift Bound & `R101` `31`-Step Landau-Pole Certificate
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsContinuumGapLimit.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
+- `one_loop_rg_finite_drift_before_landau` (**Class A**): `(k * dt < t0 → 0 < t0 - k * dt) ∧ (t0 ≤ k * dt → t0 - k * dt = 0)`.
+- `su2_r101_landau_pole_31_steps` (**Class F**, zero axioms): `31 * 643779517 < 20000000000 ∧ 20000000000 - 31 * 643779517 ≤ 643779517 ∧ 20000000000 < 32 * 643779517`.
+- **Status**: `CI-VERIFIED` (`CI #78`, `3d1efba`, `23s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r101_landau_pole_31_steps`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
