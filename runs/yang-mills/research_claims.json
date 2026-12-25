@@ -6,10 +6,10 @@
   "honesty_gate": "لم أثبت المسألة",
   "lean_version": "4.36.0",
   "latest_ci": {
-    "run_number": 65,
-    "commit_sha": "4dd0bbe",
+    "run_number": 66,
+    "commit_sha": "54834d6",
     "summary": "PASS=33 FAIL=0 TOTAL=33",
-    "axiom_check": "1:1 AXIOM CHECK OK: 9 declared / 9 printed"
+    "axiom_check": "1:1 AXIOM CHECK OK: 7 declared / 7 printed"
   },
   "classification_key": {
     "A": "Formally proved in Lean 4.36.0 and matches exact intended algebraic/discrete statement",
@@ -200,6 +200,24 @@
       "commit_sha": "4dd0bbe",
       "axioms": ["propext", "Quot.sound"],
       "matches_continuum_4d": false
-    }
+    },
+{
+"id": "YM-A10",
+"class": "A",
+"statement": "Exact linearity of finite Kotecky-Preiss polymer sum under uniform activity rescaling: kpSum (scalePolymers s ps) = s * kpSum ps",
+"artifact": "runs/yang-mills/lean/YangMillsClusterPolymerBound.lean",
+"commit_sha": "54834d6",
+"axioms": ["propext"],
+"matches_continuum_4d": false
+},
+{
+"id": "YM-A11",
+"class": "A",
+"statement": "Finite Kotecky-Preiss budget stability under strong-coupling contraction 0 <= c_num <= c_den",
+"artifact": "runs/yang-mills/lean/YangMillsClusterPolymerBound.lean",
+"commit_sha": "54834d6",
+"axioms": ["propext"],
+"matches_continuum_4d": false
+}
   ]
 }
