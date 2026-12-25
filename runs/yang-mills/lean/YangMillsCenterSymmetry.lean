@@ -67,7 +67,6 @@ theorem coprime_nality_separation (r k : Nat) :
     have h1 : (2 * r + 1) % 2 = 1 := by omega
     have h2 : (2 * k + 1) % 2 = 1 := by omega
     rw [h1, h2]
-    decide
 
 /-- R95 Screening vs Confinement Guard: in SU(2) the adjoint (`2j = 2`) is Z_2-neutral
     while the fundamental (`2j = 1`) is Z_2-charged; in SU(3) the adjoint (`1,1`) is
