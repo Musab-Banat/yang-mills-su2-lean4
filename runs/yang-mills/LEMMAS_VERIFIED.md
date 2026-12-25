@@ -230,3 +230,6 @@
 ### إضافات R83–R84 (`universal_two_loop_ratio_sun` — `CI #63` GREEN + فحص RP تحت RG)
 - **`R83` (`YangMillsContinuumGapLimit.lean` — `CI #63`، `068e846`، `31s`، `1:1 AXIOM CHECK OK: 6 declared / 6 printed`):** `universal_two_loop_ratio_sun` (`[propext]`، `Class A`) و`su2_su3_b1_ratio` (`[propext, Quot.sound]`، `Class A`).
 - **`R84` (`verify_ym_targets_r84.py` — `Class D` فقط):** فحص `5,000` طيف هانكل بدقة `60` خانة `Decimal`؛ التنقيص الزمني الدقيق `t -> 2t` يحفظ إيجابية الانعكاس `RP` بالكامل (`5,000/5,000`)، بينما الطرح الساذج لأوزان سالبة يُفسد `RP` (عائق مسجّل بوضوح).
+### إضافات R85–R87 (`hankel_k_decimation_preserves_pos` — `CI #65` GREEN، `10` جولات متتالية صفر أخطاء CI!)
+- **`R85` (`YangMillsHankelTimeShift.lean` — `CI #64`، `d993c1e`، `31s`، `8 declared / 8 printed`):** `hankel_decimation_preserves_pos` (`[propext, Quot.sound]`، `Class A`) و`subtractive_rg_breaks_rp` (صفر بديهيات، `Class F`).
+- **`R86` (`YangMillsHankelTimeShift.lean` — `CI #65`، `4dd0bbe`، `45s`، `9 declared / 9 printed`):** `hankel_k_decimation_preserves_pos` (`[propext, Quot.sound]`، `Class A`) لجميع عوامل الحجب `k : Nat`.
