@@ -109,7 +109,19 @@ abbrev Statement_HankelDecimationPreservesPos : Prop :=
     Flipping the lowest-energy mode negative (`[(-2, 1), (1, 2)]`) yields `G 0 xs < 0`. -/
 abbrev Statement_SubtractiveRGBreaksRP : Prop :=
   G 0 [(-2, 1), (1, 2)] < 0
-  
+/-- General RG time-slice decimation by arbitrary factor `k : Nat`: maps `(c, l) ↦ (c, l^k)`. -/
+def decimateSpecK (k : Nat) : List (Int × Int) → List (Int × Int)
+  | [] => []
+  | (c, l) :: rest => (c, powInt l k) :: decimateSpecK k rest
+
+/-- Statement 8 (Class A — Arbitrary `k`-fold time-slice decimation preserves OS log-convexity):
+    For every blocking factor `k : Nat`, every Euclidean time `t : Nat`, and every
+    non-negative spectrum `xs`, `G (k*(t+1)) xs ^ 2 ≤ G (k*t) xs * G (k*(t+2)) xs`. -/
+abbrev Statement_HankelKDecimationPreservesPos : Prop :=
+  ∀ (k t : Nat) (xs : List (Int × Int)),
+    allSpecNonneg xs →
+    G (k * (t + 1)) xs * G (k * (t + 1)) xs ≤ G (k * t) xs * G (k * (t + 2)) xs
+    
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
 -- ============================================================================
@@ -355,6 +367,60 @@ theorem hankel_decimation_preserves_pos : Statement_HankelDecimationPreservesPos
 
 theorem subtractive_rg_breaks_rp : Statement_SubtractiveRGBreaksRP := by
   decide
+private theorem powInt_add (l : Int) (a : Nat) :
+    ∀ b : Nat, powInt l (a + b) = powInt l a * powInt l b
+  | 0 => by
+    change powInt l a = powInt l a * 1
+    rw [Int.mul_one]
+  | b + 1 => by
+    have ih := powInt_add l a b
+    rw [Nat.add_succ]
+    change powInt l (a + b) * l = powInt l a * (powInt l b * l)
+    rw [ih, Int.mul_assoc]
+
+private theorem powInt_mul (l : Int) (k : Nat) :
+    ∀ t : Nat, powInt (powInt l k) t = powInt l (k * t)
+  | 0 => rfl
+  | t + 1 => by
+    have ih := powInt_mul l k t
+    rw [Nat.mul_succ, powInt_add l (k * t) k]
+    change powInt (powInt l k) t * powInt l k = powInt l (k * t) * powInt l k
+    rw [ih]
+
+private theorem decimateK_moment_equiv (k t : Nat) :
+    ∀ (xs : List (Int × Int)), G t (decimateSpecK k xs) = G (k * t) xs
+  | [] => rfl
+  | (c, l) :: rest => by
+    unfold decimateSpecK G
+    rw [powInt_mul l k t, decimateK_moment_equiv k t rest]
+
+private theorem decimateK_preserves_nonneg (k : Nat) :
+    ∀ (xs : List (Int × Int)), allSpecNonneg xs → allSpecNonneg (decimateSpecK k xs)
+  | [], _ => by
+    intro p hp
+    unfold decimateSpecK at hp
+    cases hp
+  | (c, l) :: rest, hspec => by
+    have ⟨hc, hl⟩ := hspec (c, l) (List.mem_cons_self ..)
+    dsimp only at hc hl
+    have hrest := allSpecNonneg_tail (c, l) rest hspec
+    intro q hq
+    unfold decimateSpecK at hq
+    cases hq with
+    | head =>
+      dsimp only
+      exact ⟨hc, powInt_nonneg l hl k⟩
+    | tail _ hmem =>
+      exact decimateK_preserves_nonneg k rest hrest q hmem
+
+theorem hankel_k_decimation_preserves_pos : Statement_HankelKDecimationPreservesPos := by
+  intro k t xs hspec
+  have hnn := decimateK_preserves_nonneg k xs hspec
+  have hbase := all_time_os_log_convexity t (decimateSpecK k xs) hnn
+  rw [decimateK_moment_equiv k t xs,
+      decimateK_moment_equiv k (t + 1) xs,
+      decimateK_moment_equiv k (t + 2) xs] at hbase
+  exact hbase
   
 end YangMillsHankelTimeShift
 
@@ -369,3 +435,4 @@ end YangMillsHankelTimeShift
 #print axioms YangMillsHankelTimeShift.negative_eigenvalue_breaks_shift
 #print axioms YangMillsHankelTimeShift.hankel_decimation_preserves_pos
 #print axioms YangMillsHankelTimeShift.subtractive_rg_breaks_rp
+#print axioms YangMillsHankelTimeShift.hankel_k_decimation_preserves_pos
