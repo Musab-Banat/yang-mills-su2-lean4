@@ -71,6 +71,7 @@ abbrev Statement_QuadDecayFailsContinuum : Prop :=
   ∀ (a_inv Delta0 : Int),
     0 < a_inv → 1 < Delta0 * a_inv →
     a_inv * 1 < Delta0 * (a_inv * a_inv)
+
 /-- Statement 6 (Volume-uniform transfer-matrix gap lower bound across all box sizes `L : Nat`):
     Reusing `transfer_gap_from_decay_ratio` directly without duplicating `powInt` or `G`.
     If for every box volume `L : Nat`, `0 < lam0_min ≤ lam0 L` and
@@ -84,6 +85,28 @@ abbrev Statement_OSGapVolumeUniform : Prop :=
     ∀ L : Nat,
       (r_den - r_num) * lam0_min ≤ (lam0 L - lam1 L) * r_den ∧
       0 < (r_den - r_num) * lam0_min
+
+/-- Statement 7 (R92, arXiv:2612.30552v1 Sec. 2.3 — Bernoulli lower bound for spectral ratio):
+    For any `0 < tau < mu` and Euclidean time `t : Nat`,
+    `tau^t * (tau + t) ≤ mu^t * tau`. -/
+abbrev Statement_SpectralBernoulliMomentLB : Prop :=
+  ∀ (tau mu : Int) (t : Nat),
+    0 < tau → tau < mu →
+    powInt tau t * (tau + (t : Int)) ≤ powInt mu t * tau
+
+/-- Statement 8 (R92, arXiv:2612.30552v1 Sec. 2.3 — Positive spectral mass above threshold
+    eventually exceeds any exponential decay bound `C * tau^t`). -/
+abbrev Statement_SpectralMassBreaksBound : Prop :=
+  ∀ (lo w C tau mu : Int),
+    0 ≤ lo → 0 < w → 0 ≤ C → 0 < tau → tau < mu →
+    ∃ t : Nat, C * powInt tau t < lo + w * powInt mu t
+
+/-- Statement 9 (R92 Falsification Guard — Non-RP negative spectral weight masks a mode
+    strictly above threshold `tau` for all `t : Nat`). -/
+abbrev Statement_NonRPMasksMode : Prop :=
+  ∀ (tau : Int) (t : Nat),
+    0 < tau →
+    powInt (tau + 1) t - powInt (tau + 2) t ≤ 0
 
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
@@ -157,6 +180,7 @@ theorem quad_decay_fails_continuum : Statement_QuadDecayFailsContinuum := by
     rw [← Int.mul_assoc, Int.mul_comm a_inv Delta0, Int.mul_assoc]
   rw [hcomm] at h1
   exact h1
+
 theorem os_gap_volume_uniform : Statement_OSGapVolumeUniform := by
   intro lam0 lam1 lam0_min r_num r_den hmin hnum hr hlow hratio L
   have hlam0_pos : 0 < lam0 L := Int.lt_of_lt_of_le hmin (hlow L)
@@ -165,6 +189,90 @@ theorem os_gap_volume_uniform : Statement_OSGapVolumeUniform := by
   have hmono : (r_den - r_num) * lam0_min ≤ (r_den - r_num) * lam0 L :=
     Int.mul_le_mul_of_nonneg_left (hlow L) (by omega)
   exact ⟨Int.le_trans hmono hgap, Int.mul_pos hdiff_pos hmin⟩
+
+private theorem powInt_mono_nonneg (a b : Int) (ha : 0 ≤ a) (hab : a ≤ b) :
+    ∀ n : Nat, powInt a n ≤ powInt b n
+  | 0 => by simp [powInt]
+  | n + 1 => by
+    have ih := powInt_mono_nonneg a b ha hab n
+    have hb : 0 ≤ b := Int.le_trans ha hab
+    have h1 : powInt a n * a ≤ powInt b n * a := Int.mul_le_mul_of_nonneg_right ih ha
+    have h2 : powInt b n * a ≤ powInt b n * b :=
+      Int.mul_le_mul_of_nonneg_left hab (powInt_nonneg b hb n)
+    exact Int.le_trans h1 h2
+
+theorem spectral_bernoulli_moment_lb : Statement_SpectralBernoulliMomentLB := by
+  intro tau mu t htau hlt
+  have hpos_tau : 0 ≤ tau := by omega
+  have hle : tau ≤ mu := by omega
+  have hstep_mu : tau + 1 ≤ mu := by omega
+  induction t with
+  | zero =>
+    simp [powInt]
+  | succ n ih =>
+    have hmono : powInt tau n ≤ powInt mu n := powInt_mono_nonneg tau mu hpos_tau hle n
+    have hmono_tau : powInt tau n * tau ≤ powInt mu n * tau :=
+      Int.mul_le_mul_of_nonneg_right hmono hpos_tau
+    have hih_tau : powInt tau n * (tau + (n : Int)) * tau ≤ powInt mu n * tau * tau :=
+      Int.mul_le_mul_of_nonneg_right ih hpos_tau
+    have hcast : ((n + 1 : Nat) : Int) = (n : Int) + 1 := by omega
+    have hcore : tau * (tau + ((n : Int) + 1)) = (tau + (n : Int)) * tau + tau := by
+      rw [Int.mul_add, Int.mul_add, Int.mul_one, Int.add_mul, Int.mul_comm (n : Int) tau]
+    have hlhs : powInt tau (n + 1) * (tau + ((n + 1 : Nat) : Int)) =
+        powInt tau n * (tau + (n : Int)) * tau + powInt tau n * tau := by
+      simp only [powInt]
+      rw [hcast, Int.mul_assoc, hcore, Int.mul_add, ← Int.mul_assoc]
+    have hrhs_mid : powInt mu n * tau * tau + powInt mu n * tau =
+        powInt mu n * tau * (tau + 1) := by
+      rw [Int.mul_add, Int.mul_one]
+    have hfin : powInt mu n * tau * (tau + 1) ≤ powInt mu n * tau * mu := by
+      have hmt : 0 ≤ powInt mu n * tau :=
+        Int.mul_nonneg (powInt_nonneg mu (by omega) n) hpos_tau
+      exact Int.mul_le_mul_of_nonneg_left hstep_mu hmt
+    have hrhs : powInt mu (n + 1) * tau = powInt mu n * tau * mu := by
+      simp only [powInt]
+      rw [Int.mul_assoc, Int.mul_comm mu tau, ← Int.mul_assoc]
+    rw [hlhs, hrhs]
+    omega
+
+theorem spectral_mass_above_threshold_breaks_bound : Statement_SpectralMassBreaksBound := by
+  intro lo w C tau mu hlo hw hC htau hlt
+  refine ⟨(C * tau).toNat, ?_⟩
+  have hCt_nonneg : 0 ≤ C * tau := Int.mul_nonneg hC (by omega)
+  have ht : (((C * tau).toNat : Nat) : Int) = C * tau := Int.toNat_of_nonneg hCt_nonneg
+  have hbern := spectral_bernoulli_moment_lb tau mu (C * tau).toNat htau hlt
+  rw [ht] at hbern
+  have hpow_pos : 0 < powInt tau (C * tau).toNat := powInt_pos tau htau (C * tau).toNat
+  have hstrict_coeff : C * tau < tau + C * tau := by omega
+  have h1 : (C * tau) * powInt tau (C * tau).toNat <
+      (tau + C * tau) * powInt tau (C * tau).toNat :=
+    Int.mul_lt_mul_of_pos_right hstrict_coeff hpow_pos
+  have h1_comm : (C * powInt tau (C * tau).toNat) * tau <
+      powInt tau (C * tau).toNat * (tau + C * tau) := by
+    rw [Int.mul_assoc, Int.mul_comm (powInt tau (C * tau).toNat) tau, ← Int.mul_assoc]
+    rw [Int.mul_comm (powInt tau (C * tau).toNat) (tau + C * tau)]
+    exact h1
+  have h2 : powInt tau (C * tau).toNat * (tau + C * tau) ≤
+      w * (powInt mu (C * tau).toNat * tau) := by
+    have hmu_nonneg : 0 ≤ powInt mu (C * tau).toNat * tau :=
+      Int.mul_nonneg (powInt_nonneg mu (by omega) (C * tau).toNat) (by omega)
+    have hw_step : 1 * (powInt mu (C * tau).toNat * tau) ≤
+        w * (powInt mu (C * tau).toNat * tau) :=
+      Int.mul_le_mul_of_nonneg_right (by omega) hmu_nonneg
+    rw [Int.one_mul] at hw_step
+    exact Int.le_trans hbern hw_step
+  have hcomb : (C * powInt tau (C * tau).toNat) * tau <
+      (w * powInt mu (C * tau).toNat) * tau := by
+    rw [Int.mul_assoc]
+    exact Int.lt_of_lt_of_le h1_comm h2
+  have hcancel : C * powInt tau (C * tau).toNat < w * powInt mu (C * tau).toNat :=
+    Int.lt_of_mul_lt_mul_right hcomb (by omega)
+  omega
+
+theorem non_rp_negative_weight_masks_mode : Statement_NonRPMasksMode := by
+  intro tau t htau
+  have h := powInt_mono_nonneg (tau + 1) (tau + 2) (by omega) (by omega) t
+  omega
 
 end YangMillsOSGapBridge
 
@@ -177,3 +285,6 @@ end YangMillsOSGapBridge
 #print axioms YangMillsOSGapBridge.strict_power_separation
 #print axioms YangMillsOSGapBridge.quad_decay_fails_continuum
 #print axioms YangMillsOSGapBridge.os_gap_volume_uniform
+#print axioms YangMillsOSGapBridge.spectral_bernoulli_moment_lb
+#print axioms YangMillsOSGapBridge.spectral_mass_above_threshold_breaks_bound
+#print axioms YangMillsOSGapBridge.non_rp_negative_weight_masks_mode
