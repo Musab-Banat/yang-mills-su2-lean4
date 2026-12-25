@@ -260,3 +260,12 @@
 - **Verification (`verify_ym_targets_r93.py`)**: `1,728/1,728` closed boxes (`E_bdry = 0`, exact `2.5x` reduction `8n` vs `20n`) and `900/900` open rectangular sheets (`max_ratio_open_to_closed = 2.5000000000` at single plaquette `n = 1`).
 - **Status**: `CI-VERIFIED` (`CI #71`, `8afe525`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `single_plaquette_hits_naive_kp`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R94 — Strict `SU(2)` vs `SU(3)` Strong-Coupling Character Separation
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`7/7` public theorems with 1:1 `#print axioms` audit).
+  - `su2_su3_leading_ratio_9_2` (**Class A**, zero axioms): `2 * 18 = 9 * 4`.
+  - `su3_quad_rel_error_eq` (**Class A**): `∀ beta : Nat, 12 * (18 * (beta * beta)) = 216 * (beta * beta)`.
+  - `su3_cubic_invariant_shifts_positive` (**Class F**): `∀ beta : Nat, 1 ≤ beta → 12 * beta < 12 * beta + beta * beta`.
+- **60-digit `Decimal` check (`verify_ym_targets_r94.py`)**: `SU(2)` odd parity confirmed (`I_2/I_1 = beta/4 - beta^3/96 + ...`, zero `beta^2` term); `SU(3)` cubic invariant `+beta^2/216` shifts `u_3` upward by exact relative error `beta/12` (`8.333%` at `beta = 1.0`, string-tension shift `0.08004271`).
+- **Status**: `CI-VERIFIED` (`CI #73`, `b640675`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 7 declared / 7 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_su3_leading_ratio_9_2`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
