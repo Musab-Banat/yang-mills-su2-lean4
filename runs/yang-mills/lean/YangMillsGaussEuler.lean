@@ -45,10 +45,44 @@ theorem box_min_six_plaqs (a b c : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 �
   have hca : 1 ≤ c * a := Nat.mul_le_mul hc ha
   omega
 
+/-- R93: Exact Gauss-law boundary-edge defect formula on `Z^4`:
+    If `4 * n = 2 * E_int + E_bdry`, then `2 * (E_int + E_bdry) - 4 * n = E_bdry`. -/
+theorem gauss_boundary_defect_eq (n E_int E_bdry : Nat)
+    (h : 4 * n = 2 * E_int + E_bdry) :
+    2 * (E_int + E_bdry) - 4 * n = E_bdry := by
+  omega
+
+/-- R93: Exact external plaquette-attachment count for an orientable surface with boundary:
+    interior edges (degree 2) touch 4 external plaquettes, boundary edges (degree 1) touch 5,
+    giving `4 * E_int + 5 * E_bdry = 8 * n + 3 * E_bdry`. -/
+theorem gauss_open_ext_attachments_eq (n E_int E_bdry : Nat)
+    (h : 4 * n = 2 * E_int + E_bdry) :
+    4 * E_int + 5 * E_bdry = 8 * n + 3 * E_bdry := by
+  omega
+
+/-- R93 Falsification Guard: any non-empty boundary (`0 < E_bdry`) strictly exceeds
+    the closed-surface Gauss-law attachment bound `8 * n`. -/
+theorem gauss_open_strictly_exceeds_closed (n E_int E_bdry : Nat)
+    (h : 4 * n = 2 * E_int + E_bdry) (hb : 0 < E_bdry) :
+    8 * n < 4 * E_int + 5 * E_bdry := by
+  omega
+
+/-- R93 Sharpness: single open plaquette (`n = 1, E_int = 0, E_bdry = 4`) hits exact
+    naive Kotecky-Preiss ceiling `20 * n`. -/
+theorem single_plaquette_hits_naive_kp :
+    8 * 1 + 3 * 4 = 20 * 1 := by
+  decide
+
+
 #print axioms box_euler_sphere
 #print axioms gauss_2_5x_reduction
 #print axioms gauss_strictly_lt_naive
 #print axioms open_plaquette_fails_closure
 #print axioms box_min_six_plaqs
+
+#print axioms gauss_boundary_defect_eq
+#print axioms gauss_open_ext_attachments_eq
+#print axioms gauss_open_strictly_exceeds_closed
+#print axioms single_plaquette_hits_naive_kp
 
 end YangMillsGaussEuler
