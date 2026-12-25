@@ -286,3 +286,11 @@
 - **Self-adversarial check**: anomalous corner term $-\gamma \ln(R+T)$ ($\gamma = 0.25$) produces persistent nonzero bias in $\chi(R, R)$ (`-0.02945` at $R=2$, `-0.00515` at $R=4$, `-0.00111` at $R=8$, `-0.00047` at $R=12$), quantifying the finite-size non-local obstruction.
 - **No new `.lean` file added** (anti-bloat rule; existing `YangMillsCreutzRatio.lean` and `YangMillsCreutzCancellation.lean` remain `CI-VERIFIED` in `33/33` green suite at `CI #75` `c6dee42`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R97 — `SU(2)` 4D Two-Loop Asymptotic Scaling vs Strong-Coupling Crossover Chasm
+
+- **60-digit `Decimal` check (`verify_ym_targets_r97.py`)**:
+  - Universal pure-$SU(N)$ two-loop exponent $\beta_1 / (2\beta_0^2) = 51/121$ verified to `< 1e-55`.
+  - Matching $\sigma_{\text{SC}}(\beta) = -\ln(I_2/I_1)$ to $C f_{\text{2-loop}}(\beta)^2$ at $\beta = 2.4$ (`0.70620652`) shows a dramatic divergence across $\beta \in [1.5, 3.0]$: ratio `SC / 2-loop` jumps from **`0.0177`** (`beta = 1.5`) -> **`0.3981`** (`2.2`) -> **`1.0000`** (`2.4`) -> **`2.5378`** (`2.6`) -> **`6.4993`** (`2.8`) -> **`16.7806`** (`3.0`).
+  - **Self-adversarial conclusion**: strong-coupling character expansion alone cannot bridge the crossover past $\beta_c \approx 2.2$ without a controlled weak-coupling RG step.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #75` `c6dee42`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
