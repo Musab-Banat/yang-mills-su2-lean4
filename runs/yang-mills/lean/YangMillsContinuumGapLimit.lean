@@ -70,6 +70,21 @@ abbrev Statement_SingleScaleZeroRefutesUniform : Prop :=
   ∀ (a_inv m_lat : Nat → Int) (Delta0 : Int) (n0 : Nat),
     0 < Delta0 → 0 < a_inv n0 → m_lat n0 ≤ 0 →
     ¬ HasUniformGap a_inv m_lat Delta0
+/-- Statement 5 (Class A — Universal pure-gauge `SU(N)` 2-loop ratio `b1 / b0^2 = 102 / 121`):
+    In exact cleared-denominator form for `b0(N) = 11*N / (3*S)` and `b1(N) = 34*N^2 / (3*S^2)`,
+    the identity `121 * (3 * (34 * (N * N))) = 102 * ((11 * N) * (11 * N))` holds for EVERY
+    `N : Int` (independent of `N` and `S`), capturing the universal scheme-independent ratio. -/
+abbrev Statement_UniversalTwoLoopRatioSUN : Prop :=
+  ∀ (N : Int),
+    121 * (3 * (34 * (N * N))) = 102 * ((11 * N) * (11 * N))
+
+/-- Statement 6 (Class A — Exact `SU(2)` vs `SU(3)` 2-loop `b1` ratio `4 : 9` and strict order):
+    For every positive scale factor `s_inv > 0` (representing `1 / (3 * (16 π²)²)`),
+    `(34 * 4) * s_inv < (34 * 9) * s_inv` and `9 * ((34 * 4) * s_inv) = 4 * ((34 * 9) * s_inv)`. -/
+abbrev Statement_SU2SU3B1Ratio : Prop :=
+  ∀ (s_inv : Int), 0 < s_inv →
+    (34 * 4) * s_inv < (34 * 9) * s_inv ∧
+    9 * ((34 * 4) * s_inv) = 4 * ((34 * 9) * s_inv)
 
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
@@ -111,6 +126,22 @@ theorem single_scale_zero_refutes_uniform : Statement_SingleScaleZeroRefutesUnif
       Int.mul_le_mul_of_nonneg_left hm (by omega)
     simpa [Int.mul_zero] using hmul
   omega
+theorem universal_two_loop_ratio_sun : Statement_UniversalTwoLoopRatioSUN := by
+  intro N
+  have hrhs : (11 * N) * (11 * N) = 121 * (N * N) := by
+    rw [Int.mul_assoc, ← Int.mul_assoc N 11 N, Int.mul_comm N 11,
+        Int.mul_assoc 11 N N, ← Int.mul_assoc]
+    rfl
+  rw [hrhs, ← Int.mul_assoc 3 34 (N * N), ← Int.mul_assoc 121 (3 * 34) (N * N),
+      ← Int.mul_assoc 102 121 (N * N)]
+  rfl
+
+theorem su2_su3_b1_ratio : Statement_SU2SU3B1Ratio := by
+  intro s_inv hs
+  constructor
+  · have h : 0 < 170 * s_inv := Int.mul_pos (by omega) hs
+    omega
+  · omega
 
 end YangMillsContinuumGapLimit
 
@@ -121,3 +152,5 @@ end YangMillsContinuumGapLimit
 #print axioms YangMillsContinuumGapLimit.quadratic_decay_collapses
 #print axioms YangMillsContinuumGapLimit.su2_su3_beta0_separation
 #print axioms YangMillsContinuumGapLimit.single_scale_zero_refutes_uniform
+#print axioms YangMillsContinuumGapLimit.universal_two_loop_ratio_sun
+#print axioms YangMillsContinuumGapLimit.su2_su3_b1_ratio
