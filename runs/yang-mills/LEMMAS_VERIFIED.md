@@ -331,3 +331,14 @@
 - `su2_r101_landau_pole_31_steps` (**Class F**, zero axioms): `31 * 643779517 < 20000000000 ∧ 20000000000 - 31 * 643779517 ≤ 643779517 ∧ 20000000000 < 32 * 643779517`.
 - **Status**: `CI-VERIFIED` (`CI #78`, `3d1efba`, `23s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r101_landau_pole_31_steps`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R103 — Balaban Large-Field Suppression vs 4D Entropy Barrier `ln(7)` in `SU(2)`
+
+- **60-digit `Decimal` check (`verify_ym_targets_r103.py`)**:
+  - Under Wilson action penalty $E(\beta, \delta) = (\beta/4)^\delta$ vs 4D polymer entropy barrier $\kappa_{4D} = \ln 7 = 1.9459101491$, the exact minimum coupling $\beta_{\min}(\delta) = 4(\ln 7)^{1/\delta}$ required for suppression to beat entropy is:
+    - $\delta = 0.1$: $\beta_{\min} = 3113.7793$ ($g^2 < 0.001285$)
+    - $\delta = 0.2$: $\beta_{\min} = 111.6025$ ($g^2 < 0.035841$)
+    - $\delta = 0.25$: $\beta_{\min} = 57.3523$ ($g^2 < 0.069744$)
+    - $\delta = 0.5$: $\beta_{\min} = 15.1463$ ($g^2 < 0.264092$)
+  - **Self-adversarial check**: **none** of $\delta \in \{0.1, 0.2, 0.25, 0.5\}$ beats $\ln 7$ at $\beta = 12.0$ (`false` for all 4), and at $\beta = 2.4$ (crossover) $E < 0.96 < \ln 7$.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #78` `3d1efba`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
