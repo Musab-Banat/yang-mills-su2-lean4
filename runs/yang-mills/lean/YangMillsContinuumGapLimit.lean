@@ -70,6 +70,7 @@ abbrev Statement_SingleScaleZeroRefutesUniform : Prop :=
   ∀ (a_inv m_lat : Nat → Int) (Delta0 : Int) (n0 : Nat),
     0 < Delta0 → 0 < a_inv n0 → m_lat n0 ≤ 0 →
     ¬ HasUniformGap a_inv m_lat Delta0
+
 /-- Statement 5 (Class A — Universal pure-gauge `SU(N)` 2-loop ratio `b1 / b0^2 = 102 / 121`):
     In exact cleared-denominator form for `b0(N) = 11*N / (3*S)` and `b1(N) = 34*N^2 / (3*S^2)`,
     the identity `121 * (3 * (34 * (N * N))) = 102 * ((11 * N) * (11 * N))` holds for EVERY
@@ -85,6 +86,25 @@ abbrev Statement_SU2SU3B1Ratio : Prop :=
   ∀ (s_inv : Int), 0 < s_inv →
     (34 * 4) * s_inv < (34 * 9) * s_inv ∧
     9 * ((34 * 4) * s_inv) = 4 * ((34 * 9) * s_inv)
+
+/-- Statement 7 (R98, Class A — Exact link between `b1 / b0^2 = 102/121` and the
+    asymptotic-scaling exponent `b1 / (2 * b0^2) = 51/121`). -/
+abbrev Statement_TwoLoopHalfExponent : Prop :=
+  2 * 51 = 102 ∧ ∀ (N : Int), 121 * (3 * (34 * (N * N))) = (2 * 51) * ((11 * N) * (11 * N))
+
+/-- Statement 8 (R98, Class A — Crossover multiplicative divergence bound):
+    If `0 < asym_k` and `m * asym_k ≤ sc_k` with `2 ≤ m`, then the absolute mismatch
+    satisfies `(m - 1) * asym_k ≤ sc_k - asym_k` and is strictly positive. -/
+abbrev Statement_CrossoverMultiplicativeGap : Prop :=
+  ∀ (sc_k asym_k m : Int),
+    0 < asym_k → 2 ≤ m → m * asym_k ≤ sc_k →
+    (m - 1) * asym_k ≤ sc_k - asym_k ∧ 0 < sc_k - asym_k
+
+/-- Statement 9 (R98, Class F — Exact 10^8-scaled R97 crossover failure certificates):
+    Normalized at `beta = 2.4` (`70620652`), strong-coupling `sigma_SC` is >56x below
+    2-loop scaling at `beta = 1.5` and >16x above 2-loop scaling at `beta = 3.0`. -/
+abbrev Statement_R97CrossoverCertificates : Prop :=
+  56 * (106669508 : Nat) < 6040244283 ∧ 16 * (3371557 : Nat) < 56576829
 
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
@@ -126,15 +146,15 @@ theorem single_scale_zero_refutes_uniform : Statement_SingleScaleZeroRefutesUnif
       Int.mul_le_mul_of_nonneg_left hm (by omega)
     simpa [Int.mul_zero] using hmul
   omega
+
 theorem universal_two_loop_ratio_sun : Statement_UniversalTwoLoopRatioSUN := by
   intro N
   have hrhs : (11 * N) * (11 * N) = 121 * (N * N) := by
     rw [Int.mul_assoc, ← Int.mul_assoc N 11 N, Int.mul_comm N 11,
         Int.mul_assoc 11 N N, ← Int.mul_assoc]
-    rfl
-  rw [hrhs, ← Int.mul_assoc 3 34 (N * N), ← Int.mul_assoc 121 (3 * 34) (N * N),
-      ← Int.mul_assoc 102 121 (N * N)]
-  rfl
+    omega
+  rw [hrhs]
+  omega
 
 theorem su2_su3_b1_ratio : Statement_SU2SU3B1Ratio := by
   intro s_inv hs
@@ -142,6 +162,23 @@ theorem su2_su3_b1_ratio : Statement_SU2SU3B1Ratio := by
   · have h : 0 < 170 * s_inv := Int.mul_pos (by omega) hs
     omega
   · omega
+
+theorem two_loop_half_exponent_51_121 : Statement_TwoLoopHalfExponent := by
+  refine ⟨by decide, fun N => ?_⟩
+  simpa using universal_two_loop_ratio_sun N
+
+theorem crossover_multiplicative_gap : Statement_CrossoverMultiplicativeGap := by
+  intro sc_k asym_k m ha hm hle
+  have hsub : (m - 1) * asym_k = m * asym_k - asym_k := by
+    rw [Int.sub_mul, Int.one_mul]
+  have hpos : 0 < (m - 1) * asym_k :=
+    Int.mul_pos (by omega) ha
+  constructor
+  · omega
+  · omega
+
+theorem su2_r97_crossover_certificates : Statement_R97CrossoverCertificates := by
+  decide
 
 end YangMillsContinuumGapLimit
 
@@ -154,3 +191,6 @@ end YangMillsContinuumGapLimit
 #print axioms YangMillsContinuumGapLimit.single_scale_zero_refutes_uniform
 #print axioms YangMillsContinuumGapLimit.universal_two_loop_ratio_sun
 #print axioms YangMillsContinuumGapLimit.su2_su3_b1_ratio
+#print axioms YangMillsContinuumGapLimit.two_loop_half_exponent_51_121
+#print axioms YangMillsContinuumGapLimit.crossover_multiplicative_gap
+#print axioms YangMillsContinuumGapLimit.su2_r97_crossover_certificates
