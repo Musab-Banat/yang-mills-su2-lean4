@@ -6,10 +6,10 @@
   "honesty_gate": "لم أثبت المسألة",
   "lean_version": "4.36.0",
   "latest_ci": {
-    "run_number": 63,
-    "commit_sha": "068e846",
+    "run_number": 65,
+    "commit_sha": "4dd0bbe",
     "summary": "PASS=33 FAIL=0 TOTAL=33",
-    "axiom_check": "1:1 AXIOM CHECK OK: 6 declared / 6 printed"
+    "axiom_check": "1:1 AXIOM CHECK OK: 9 declared / 9 printed"
   },
   "classification_key": {
     "A": "Formally proved in Lean 4.36.0 and matches exact intended algebraic/discrete statement",
@@ -171,6 +171,33 @@
       "statement": "Exact pure-gauge SU(2) vs SU(3) 2-loop b1 ratio 4:9 and strict ordering for all s_inv > 0",
       "artifact": "runs/yang-mills/lean/YangMillsContinuumGapLimit.lean",
       "commit_sha": "068e846",
+      "axioms": ["propext", "Quot.sound"],
+      "matches_continuum_4d": false
+    },
+    {
+      "id": "YM-A08",
+      "class": "A",
+      "statement": "Exact time-slice decimation t -> 2t preserves all-time Hankel OS log-convexity on non-negative discrete spectra",
+      "artifact": "runs/yang-mills/lean/YangMillsHankelTimeShift.lean",
+      "commit_sha": "d993c1e",
+      "axioms": ["propext", "Quot.sound"],
+      "matches_continuum_4d": false
+    },
+    {
+      "id": "YM-F04",
+      "class": "F",
+      "statement": "Naive subtractive RG weight [(-2, 1), (1, 2)] violates Reflection Positivity (G 0 xs < 0, zero axioms)",
+      "artifact": "runs/yang-mills/lean/YangMillsHankelTimeShift.lean",
+      "commit_sha": "d993c1e",
+      "axioms": [],
+      "status": "FALSIFICATION_GUARD"
+    },
+    {
+      "id": "YM-A09",
+      "class": "A",
+      "statement": "Arbitrary k-fold RG time-slice decimation t -> k*t preserves all-time Hankel OS log-convexity on non-negative discrete spectra (forall k t : Nat)",
+      "artifact": "runs/yang-mills/lean/YangMillsHankelTimeShift.lean",
+      "commit_sha": "4dd0bbe",
       "axioms": ["propext", "Quot.sound"],
       "matches_continuum_4d": false
     }
