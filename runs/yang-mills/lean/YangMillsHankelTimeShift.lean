@@ -92,7 +92,24 @@ abbrev Statement_EffectiveMassDeficitNonneg : Prop :=
     positivity of the transfer-matrix spectrum `l_i ≥ 0` is essential for all-time OS decay. -/
 abbrev Statement_NegativeEigenvalueBreaksShift : Prop :=
   G 1 [(1, -1)] < 0
+/-- Exact time-slice decimation `t ↦ 2*t`: squares every transfer-matrix eigenvalue. -/
+def decimateSpec : List (Int × Int) → List (Int × Int)
+  | [] => []
+  | (c, l) :: rest => (c, l * l) :: decimateSpec rest
 
+/-- Statement 6 (Class A — Exact decimation preserves all-time OS log-convexity):
+    Under `t ↦ 2*t`, `G (2*(t+1)) xs ^ 2 ≤ G (2*t) xs * G (2*(t+2)) xs` for all `t` and
+    every non-negative spectrum `xs`. -/
+abbrev Statement_HankelDecimationPreservesPos : Prop :=
+  ∀ (t : Nat) (xs : List (Int × Int)),
+    allSpecNonneg xs →
+    G (2 * (t + 1)) xs * G (2 * (t + 1)) xs ≤ G (2 * t) xs * G (2 * (t + 2)) xs
+
+/-- Statement 7 (Class F guard — Naive subtractive RG weight breaks Reflection Positivity):
+    Flipping the lowest-energy mode negative (`[(-2, 1), (1, 2)]`) yields `G 0 xs < 0`. -/
+abbrev Statement_SubtractiveRGBreaksRP : Prop :=
+  G 0 [(-2, 1), (1, 2)] < 0
+  
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
 -- ============================================================================
@@ -292,7 +309,53 @@ theorem effective_mass_deficit_nonneg : Statement_EffectiveMassDeficitNonneg := 
 
 theorem negative_eigenvalue_breaks_shift : Statement_NegativeEigenvalueBreaksShift := by
   decide
+private theorem powInt_sq (l : Int) : ∀ t : Nat, powInt (l * l) t = powInt l (2 * t)
+  | 0 => rfl
+  | t + 1 => by
+    have ih := powInt_sq l t
+    have hstep : 2 * (t + 1) = 2 * t + 1 + 1 := by omega
+    rw [hstep]
+    change powInt (l * l) t * (l * l) = (powInt l (2 * t) * l) * l
+    rw [ih, Int.mul_assoc]
 
+private theorem decimate_moment_equiv (t : Nat) :
+    ∀ (xs : List (Int × Int)), G t (decimateSpec xs) = G (2 * t) xs
+  | [] => rfl
+  | (c, l) :: rest => by
+    unfold decimateSpec G
+    rw [powInt_sq l t, decimate_moment_equiv t rest]
+
+private theorem decimate_preserves_nonneg :
+    ∀ (xs : List (Int × Int)), allSpecNonneg xs → allSpecNonneg (decimateSpec xs)
+  | [], _ => by
+    intro p hp
+    unfold decimateSpec at hp
+    cases hp
+  | (c, l) :: rest, hspec => by
+    have ⟨hc, _⟩ := hspec (c, l) (List.mem_cons_self ..)
+    dsimp only at hc
+    have hrest := allSpecNonneg_tail (c, l) rest hspec
+    intro q hq
+    unfold decimateSpec at hq
+    cases hq with
+    | head =>
+      dsimp only
+      exact ⟨hc, sq_nonneg_int l⟩
+    | tail _ hmem =>
+      exact decimate_preserves_nonneg rest hrest q hmem
+
+theorem hankel_decimation_preserves_pos : Statement_HankelDecimationPreservesPos := by
+  intro t xs hspec
+  have hnn := decimate_preserves_nonneg xs hspec
+  have hbase := all_time_os_log_convexity t (decimateSpec xs) hnn
+  rw [decimate_moment_equiv t xs,
+      decimate_moment_equiv (t + 1) xs,
+      decimate_moment_equiv (t + 2) xs] at hbase
+  exact hbase
+
+theorem subtractive_rg_breaks_rp : Statement_SubtractiveRGBreaksRP := by
+  decide
+  
 end YangMillsHankelTimeShift
 
 -- ============================================================================
@@ -304,3 +367,5 @@ end YangMillsHankelTimeShift
 #print axioms YangMillsHankelTimeShift.all_time_os_log_convexity
 #print axioms YangMillsHankelTimeShift.effective_mass_deficit_nonneg
 #print axioms YangMillsHankelTimeShift.negative_eigenvalue_breaks_shift
+#print axioms YangMillsHankelTimeShift.hankel_decimation_preserves_pos
+#print axioms YangMillsHankelTimeShift.subtractive_rg_breaks_rp
