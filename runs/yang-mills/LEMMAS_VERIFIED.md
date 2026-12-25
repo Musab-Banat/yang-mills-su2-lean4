@@ -236,3 +236,6 @@
 ### إضافات R88–R89 (`kp_sum_scale_eq` + `kp_rescaling_preserves_budget` — `CI #66` GREEN، `11` جولة متتالية صفر أخطاء CI!)
 - **`R88` (`YangMillsClusterPolymerBound.lean` — `CI #66`، `54834d6`، `40s`، `7 declared / 7 printed`):** `kp_sum_scale_eq` و`kp_rescaling_preserves_budget` (`[propext]`، `Class A`).
 - **`R89` (`verify_ym_targets_r89.py` — `Class D` فقط):** حساب نسب رموز `SU(2)` الدقيقة `u_{1/2}(β) = I_2(β)/I_1(β)` بدقة `60` خانة `Decimal` وقياس انهيار حد `KP` الساذج `4 * u_{1/2}(β) < 1` عند الاقتران الضعيف `β -> ∞`.
+### إضافات R90–R91 (`weak_coupling_asymptotic_breaks_kp` — `CI #67` GREEN + مسح `arXiv` ديسمبر 2026)
+- **`R90` (`YangMillsKPThreshold.lean` — `CI #67`، `eaa1914`، `27s`، `7 declared / 7 printed`):** `weak_coupling_asymptotic_breaks_kp` (`[propext, Quot.sound]`، `Class A`) و`kp_naive_fails_beta_2_to_100` (صفر بديهيات، `Class F`).
+- **`R91` (مسح `arXiv`):** `arXiv:2612.00046` (تحليل نهج Bałaban على شبكات `η`/`ε`)، `arXiv:2612.20720` (`4D N=1 SYM`، منفصل عن `SU(2)` النقي)، `arXiv:2611.16074` (`Holographic Wilsonian RG` في `AdS4`)، `arXiv:2503.15539v3` (محدّث سبتمبر 2026: بناء `4D` والفجوة المنتظمة غير مثبتَين).
