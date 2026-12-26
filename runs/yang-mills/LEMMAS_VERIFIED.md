@@ -349,3 +349,15 @@
   - `su2_r103_balaban_below_ln7_at_beta12` (**Class F**, zero axioms): `1116123 < 1945910 ∧ 1245731 < 1945910 ∧ 1316074 < 1945910 ∧ 1732051 < 1945910`.
 - **Status**: `CI-VERIFIED` (`CI #79`, `4518474`, `32s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r103_balaban_below_ln7_at_beta12`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R105 — Strict `SU(2)` vs `SU(3)` Separation: Balaban `β_min` & 1-Loop RG Steps
+- **60-digit `Decimal` check (`verify_ym_targets_r105.py`)**:
+  - Wilson convention kept strictly separated: $\beta_{\text{SU(2)}} = 4/g^2$ vs $\beta_{\text{SU(3)}} = 6/g^2$.
+  - Balaban large-field threshold $\beta_{\min}^{(N)}(\delta) = 2N(\ln 7)^{1/\delta}$ scales **exact `3 : 2`** (`SU(3) / SU(2)`):
+    -   $\delta = 0.1$: `3113.7793` (`SU(2)`) vs `4670.6689` (`SU(3)`)
+    -   $\delta = 0.2$: `111.6025` (`SU(2)`) vs `167.4037` (`SU(3)`)
+    -   $\delta = 0.25$: `57.3523` (`SU(2)`) vs `86.0285` (`SU(3)`)
+    -   $\delta = 0.5$: `15.1463` (`SU(2)`) vs `22.7194` (`SU(3)`)
+  -   **Mixing pitfall guard**: at fixed numerical $\beta$, `SU(3)` penalty is strictly weaker by $(2/3)^\delta$ (`0.816497` at $\delta = 0.5$).
+  -   **1-loop RG Landau-pole steps** ($L = 2$, $t_0 = 1/g_0^2 = 2.0$): `dt_2 = 0.0643779517` (**`31` steps**) vs `dt_3 = 0.0965669276` (**`20` steps**).
+-   **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #79` `4518474`).
+-   **Honesty gate**: **«لم أثبت المسألة»**.
