@@ -418,3 +418,12 @@
   - `su2_r111_dobrushin_vs_crossover_certs` (**Class F**, zero axioms): `18 u_{1/2}(0.2225) < 1 < 18 u_{1/2}(0.5)`, `18 u_{1/2}(2.2) > 8`, and `9 * β_char* < 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #83`, `6f66e5e`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r111_dobrushin_vs_crossover_certs`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R113 — Exact Single-Plaquette $Z_1(\beta)$: `SU(2)` Even-Only vs `SU(3)` Cubic Term & $\beta^4$ Log Cancellation
+
+- **60-digit `Decimal` + exact `Fraction` check (`verify_ym_targets_r113.py`)**:
+  - `SU(2)` exact: $Z_1^{(2)}(\beta) = 2 I_1(\beta)/\beta$ (only even powers of $\beta$); `β=0.1`: `1.0012505209`, `β=0.5`: `1.0315772216`, `β=1.0`: `1.1303182080`.
+  - `SU(3)` Haar moments: $c_2 = 1/36$, $c_3 = 1/648$ (cubic invariant $\operatorname{Tr}(U)^3$), $c_4 = 1/2592$.
+  - **Exact log cancellation**: $c_4 - \frac{1}{2} c_2^2 = \frac{1}{2592} - \frac{1}{2\cdot 36^2} = 0$, proving $\langle P\rangle^{(3)}(\beta) = \beta/18 + \beta^2/216 + 0\cdot\beta^3 + O(\beta^4)$ (consistent with `R94`/`R109`).
+  - **Self-adversarial check**: caught initial `1/324` slip during derivation before running script; exact Haar moment $\mathbb{E}[(\operatorname{Re}\operatorname{Tr} U)^3] = 1/4$ gives $1/648$.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #83` `6f66e5e`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
