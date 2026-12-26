@@ -384,3 +384,12 @@
   - `su2_r107_glueball_ratio_collapse` (**Class F**, zero axioms): `6925196 < 7683016 ∧ ... ∧ 3361444 < 3658903`.
 - **Status**: `CI-VERIFIED` (`CI #81`, `0894ec7`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r107_glueball_ratio_collapse`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R109 — Strict `SU(2)` vs `SU(3)` Character-Expansion & Cubic-Invariant Shift (`a = 1`)
+
+- **60-digit `Decimal` check (`verify_ym_targets_r109.py`)**:
+  - Kept Wilson conventions strictly separated: `SU(2)` exact $u_2(\beta) = I_2(\beta)/I_1(\beta)$ (pseudoreal, no cubic invariant) vs `SU(3)` $u_3(\beta) = \beta/18 + \beta^2/216 + O(\beta^3)$ (complex, with cubic invariant).
+  - Ratio `u_2(β) / u_3(β)` stays strictly below `9/2 = 4.5` at every `β > 0`:
+    - `0.01`: `4.49623439` | `0.05`: `4.48086107` | `0.1`: `4.46095157` | `0.2`: `4.41887085` | `0.5`: `4.27569160`.
+  - Strong-coupling tension gap $\sigma_{\text{SC}}^{(3)} - \sigma_{\text{SC}}^{(2)} \to \ln(9/2) = 1.5040773968$ (`1.50324024` at `β=0.01` down to `1.45294587` at `β=0.5`); leading glueball gap difference $\to 4\ln(9/2) = 6.0163095871$.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #81` `0894ec7`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
