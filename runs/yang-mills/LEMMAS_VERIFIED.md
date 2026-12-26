@@ -393,3 +393,9 @@
   - Strong-coupling tension gap $\sigma_{\text{SC}}^{(3)} - \sigma_{\text{SC}}^{(2)} \to \ln(9/2) = 1.5040773968$ (`1.50324024` at `β=0.01` down to `1.45294587` at `β=0.5`); leading glueball gap difference $\to 4\ln(9/2) = 6.0163095871$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #81` `0894ec7`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R110 — Formal `SU(2)/SU(3)` Cubic-Invariant Ratio Suppression Below `9/2` (`YangMillsStringTension.lean`)
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
+- `su2_su3_cubic_lowers_ratio_below_9_2` (**Class A**): `2 * u2 ≤ 9 * u3 → 0 < c → 2 * u2 < 9 * (u3 + c)`.
+- `su2_su3_r109_cubic_ratio_certs` (**Class F**, zero axioms): `449623439 < 450000000 ∧ ... ∧ 427569160 < 441887085`.
+- **Status**: `CI-VERIFIED` (`CI #82`, `713c405`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_su3_r109_cubic_ratio_certs`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
