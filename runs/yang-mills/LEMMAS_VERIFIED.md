@@ -342,3 +342,10 @@
   - **Self-adversarial check**: **none** of $\delta \in \{0.1, 0.2, 0.25, 0.5\}$ beats $\ln 7$ at $\beta = 12.0$ (`false` for all 4), and at $\beta = 2.4$ (crossover) $E < 0.96 < \ln 7$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #78` `3d1efba`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R104 — Formal Balaban `ln(7)` Failure Certificates at `β = 12.0` (`YangMillsKPThreshold.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsKPThreshold.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
+  - `balaban_entropy_failure_monotone` (**Class A**): `E1 < kappa → E2 ≤ E1 → E2 < kappa`.
+  - `su2_r103_balaban_below_ln7_at_beta12` (**Class F**, zero axioms): `1116123 < 1945910 ∧ 1245731 < 1945910 ∧ 1316074 < 1945910 ∧ 1732051 < 1945910`.
+- **Status**: `CI-VERIFIED` (`CI #79`, `4518474`, `32s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r103_balaban_below_ln7_at_beta12`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
