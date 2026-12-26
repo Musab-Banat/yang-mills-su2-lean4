@@ -479,3 +479,9 @@
     - `j_{1,1} / β_KP(20, R115) = 252.95`.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #87` `b7b1fb1`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R120 — Formal 4D `SU(2)` Four-Scale Radius Hierarchy (`YangMillsOSGapBridge.lean`)
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsOSGapBridge.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
+  - `radius_hierarchy_trans` (**Class A**): `r1 < r2 → r2 < r3 → r3 < r4 → r1 < r4 ∧ r2 < r4`.
+  - `su2_r119_radius_hierarchy_certs` (**Class F**, zero axioms): `10^10`-scaled `R111`/`R115`/`R119` chain `β_KP(20) < β_char* < β_c = 2.2 < j_{1,1}` with `252 * β_KP(20) < j_{1,1}`, `17 * β_char* < j_{1,1}`, and `174 * β_c < 100 * j_{1,1}`.
+- **Status**: `CI-VERIFIED` (`CI #88`, `acc4fb9`, `27s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Classical.choice, Quot.sound]` / zero axioms for `su2_r119_radius_hierarchy_certs`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
