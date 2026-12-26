@@ -411,3 +411,10 @@
   - At `β_c = 2.2`: `α_naive = 19.80000000`, `α_char = 8.36062245` (`char_in_uniqueness = false`).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #82` `713c405`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R112 — Formal 4D `SU(2)` Dobrushin Neighbor Count & `R111` Crossover Gap (`YangMillsDobrushinUniqueness.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
+  - `dobrushin_4d_neighbor_count_18` (**Class A**): `∀ d, 2 * (d - 1) * 3 = 6 * (d - 1)` and `2 * (4 - 1) * 3 = 18`.
+  - `su2_r111_dobrushin_vs_crossover_certs` (**Class F**, zero axioms): `18 u_{1/2}(0.2225) < 1 < 18 u_{1/2}(0.5)`, `18 u_{1/2}(2.2) > 8`, and `9 * β_char* < 2.2`.
+- **Status**: `CI-VERIFIED` (`CI #83`, `6f66e5e`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r111_dobrushin_vs_crossover_certs`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
