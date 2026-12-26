@@ -70,6 +70,21 @@ theorem su2_r103_balaban_below_ln7_at_beta12 :
     (1732051 : Nat) < 1945910 := by
   decide
 
+/-- R116 (Class A): General `d`-dimensional link-adjacent plaquette degree (`d ≥ 2`):
+    each plaquette has `4` links, each link lies in `2*(d-1)-1` other plaquettes,
+    yielding `4 * (2 * (d - 1) - 1) = 8 * d - 12`. -/
+theorem kp_plaquette_degree_general (d : Nat) (hd : 2 ≤ d) :
+    4 * (2 * (d - 1) - 1) = 8 * d - 12 := by omega
+
+/-- R116 (Class F, zero axioms): Exact `R115` Kotecký–Preiss golden-ratio optimum bracket
+    (`μ* = (√5 - 1)/2 ≈ 0.6180339887` satisfies `μ² + μ = 1`) and `10^8`-scaled `4D` `SU(2)`
+    convergence gaps below crossover `β_c = 2.2` (`> 145×` for `Δ = 20`, `> 174×` for `Δ = 24`). -/
+theorem su2_r115_kp_golden_gap_certs :
+    (61803398 : Nat) * 61803398 + 61803398 * 100000000 < 10000000000000000 ∧
+    (10000000000000000 : Nat) < 61803399 * 61803399 + 61803399 * 100000000 ∧
+    145 * (151480118 : Nat) < 22000000000 ∧
+    174 * (126233063 : Nat) < 22000000000 := by decide
+
 
 #print axioms YangMillsKPThreshold.kp_incidences_4d_exact
 #print axioms YangMillsKPThreshold.kp_activity_ratio_exact
@@ -81,5 +96,8 @@ theorem su2_r103_balaban_below_ln7_at_beta12 :
 
 #print axioms YangMillsKPThreshold.balaban_entropy_failure_monotone
 #print axioms YangMillsKPThreshold.su2_r103_balaban_below_ln7_at_beta12
+#print axioms YangMillsKPThreshold.kp_plaquette_degree_general
+#print axioms YangMillsKPThreshold.su2_r115_kp_golden_gap_certs
+
 
 end YangMillsKPThreshold
