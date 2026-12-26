@@ -277,6 +277,24 @@ theorem non_rp_negative_weight_masks_mode : Statement_NonRPMasksMode := by
   have h := powInt_mono_nonneg (tau + 1) (tau + 2) (by omega) (by omega) t
   omega
 
+/-- R120 (Class A): Transitivity of the four-scale analyticity / convergence radius
+    hierarchy `r_KP < r_Dobrushin < r_crossover < r_Fisher`. -/
+theorem radius_hierarchy_trans (r1 r2 r3 r4 : Nat)
+    (h12 : r1 < r2) (h23 : r2 < r3) (h34 : r3 < r4) :
+    r1 < r4 ∧ r2 < r4 := by omega
+
+/-- R120 (Class F, zero axioms): Exact `10^10`-scaled 4D `SU(2)` radius hierarchy
+    synthesizing `R111`, `R115`, and `R119`:
+    `β_KP(20) = 0.0151480118 < β_char* = 0.2226808855 < β_c = 2.2 < j_{1,1} = 3.8317059702`,
+    with `252 * β_KP(20) < j_{1,1}`, `17 * β_char* < j_{1,1}`, and `174 * β_c < 100 * j_{1,1}`. -/
+theorem su2_r119_radius_hierarchy_certs :
+    (151480118 : Nat) < 2226808855 ∧
+    (2226808855 : Nat) < 22000000000 ∧
+    (22000000000 : Nat) < 38317059702 ∧
+    252 * (151480118 : Nat) < 38317059702 ∧
+    17 * (2226808855 : Nat) < 38317059702 ∧
+    174 * (22000000000 : Nat) < 100 * 38317059702 := by decide
+    
 end YangMillsOSGapBridge
 
 -- ============================================================================
@@ -291,3 +309,5 @@ end YangMillsOSGapBridge
 #print axioms YangMillsOSGapBridge.spectral_bernoulli_moment_lb
 #print axioms YangMillsOSGapBridge.spectral_mass_above_threshold_breaks_bound
 #print axioms YangMillsOSGapBridge.non_rp_negative_weight_masks_mode
+#print axioms YangMillsOSGapBridge.radius_hierarchy_trans
+#print axioms YangMillsOSGapBridge.su2_r119_radius_hierarchy_certs
