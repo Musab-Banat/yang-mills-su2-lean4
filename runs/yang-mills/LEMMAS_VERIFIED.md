@@ -399,3 +399,15 @@
 - `su2_su3_r109_cubic_ratio_certs` (**Class F**, zero axioms): `449623439 < 450000000 ∧ ... ∧ 427569160 < 441887085`.
 - **Status**: `CI-VERIFIED` (`CI #82`, `713c405`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_su3_r109_cubic_ratio_certs`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R111 — 2026 arXiv Scan & 4D `SU(2)` Dobrushin Uniqueness Thresholds vs Crossover
+
+- **arXiv 2026 scan**:
+  - `arXiv:2606.28945v2` (`[math-ph]`, Aug 2026, T. Lemoine): large-$N$ `U(N)` heat-kernel master field on $\mathbb{Z}^d$ ($d \ge 2$) at strong coupling; confirms non-Abelian continuum construction in $d=3,4$ remains open.
+  - `arXiv:2608.02452v1` (`[hep-th]`, Aug 2026): higher-form codes / center-monopole correlators vs transfer-matrix mass gaps.
+  - `arXiv:2605.02156v1` (May 2026): distinguishes exponential decay / mass gap from Wilson-loop area law.
+- **60-digit `Decimal` check (`verify_ym_targets_r111.py`, 4D `SU(2)` `18` neighboring links/link)**:
+  - Naive Dobrushin bound (`9β < 1`): fails at `β* = 0.1111111111` (`19.80×` below crossover `β_c = 2.2`).
+  - Character-ratio bound (`18 u_{1/2}(β) < 1`): fails at `β* = 0.2226808855` (`9.88×` below `β_c = 2.2`).
+  - At `β_c = 2.2`: `α_naive = 19.80000000`, `α_char = 8.36062245` (`char_in_uniqueness = false`).
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #82` `713c405`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
