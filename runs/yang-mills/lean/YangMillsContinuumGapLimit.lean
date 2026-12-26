@@ -123,6 +123,24 @@ abbrev Statement_R101LandauPole31Steps : Prop :=
   20000000000 - 31 * (643779517 : Nat) ≤ 643779517 ∧
   20000000000 < 32 * (643779517 : Nat)
 
+/-- Statement 12 (R106, Class A — Exact `SU(2)` vs `SU(3)` 1-loop RG step ordering):
+    If `3 * dt2 = 2 * dt3` and `0 < dt2`, then `dt2 < dt3` and for every step count `k`,
+    `k * dt2 ≤ k * dt3`, showing `SU(3)` drifts toward the IR strictly faster than `SU(2)`. -/
+abbrev Statement_SU2SU3RGStepRatio : Prop :=
+  ∀ (dt2 dt3 k : Nat),
+    3 * dt2 = 2 * dt3 → 0 < dt2 →
+    dt2 < dt3 ∧ k * dt2 ≤ k * dt3
+
+/-- Statement 13 (R106, Class F — Exact 10^10-scaled R105 `SU(2)` vs `SU(3)` Landau-pole steps):
+    From the same UV `t0 = 2.0` (`20000000000`), `SU(2)` (`dt2 = 643779517`) crosses zero
+    between steps `31` and `32`, while `SU(3)` (`dt3 = 965669276`) crosses between `20` and `21`. -/
+abbrev Statement_R105SU2VsSU3LandauSteps : Prop :=
+  31 * (643779517 : Nat) < 20000000000 ∧
+  20000000000 < 32 * (643779517 : Nat) ∧
+  20 * (965669276 : Nat) < 20000000000 ∧
+  20000000000 < 21 * (965669276 : Nat) ∧
+  (20 : Nat) < 31
+
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
 -- ============================================================================
@@ -204,6 +222,14 @@ theorem one_loop_rg_finite_drift_before_landau : Statement_OneLoopRGFiniteDrift 
 theorem su2_r101_landau_pole_31_steps : Statement_R101LandauPole31Steps := by
   decide
 
+theorem su2_su3_rg_step_ratio_2_3 : Statement_SU2SU3RGStepRatio := by
+  intro dt2 dt3 k hratio hpos
+  have hlt : dt2 < dt3 := by omega
+  exact ⟨hlt, Nat.mul_le_mul_left k (Nat.le_of_lt hlt)⟩
+
+theorem su2_vs_su3_r105_landau_steps : Statement_R105SU2VsSU3LandauSteps := by
+  decide
+
 end YangMillsContinuumGapLimit
 
 -- ============================================================================
@@ -220,3 +246,5 @@ end YangMillsContinuumGapLimit
 #print axioms YangMillsContinuumGapLimit.su2_r97_crossover_certificates
 #print axioms YangMillsContinuumGapLimit.one_loop_rg_finite_drift_before_landau
 #print axioms YangMillsContinuumGapLimit.su2_r101_landau_pole_31_steps
+#print axioms YangMillsContinuumGapLimit.su2_su3_rg_step_ratio_2_3
+#print axioms YangMillsContinuumGapLimit.su2_vs_su3_r105_landau_steps
