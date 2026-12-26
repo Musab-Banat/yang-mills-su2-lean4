@@ -485,3 +485,13 @@
   - `su2_r119_radius_hierarchy_certs` (**Class F**, zero axioms): `10^10`-scaled `R111`/`R115`/`R119` chain `β_KP(20) < β_char* < β_c = 2.2 < j_{1,1}` with `252 * β_KP(20) < j_{1,1}`, `17 * β_char* < j_{1,1}`, and `174 * β_c < 100 * j_{1,1}`.
 - **Status**: `CI-VERIFIED` (`CI #88`, `acc4fb9`, `27s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Classical.choice, Quot.sound]` / zero axioms for `su2_r119_radius_hierarchy_certs`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R121 — Strictly Separated `SU(2)` vs `SU(3)` Elementary 3-Cube (`χ = 2, F = 6`) Weight
+
+- **Exact rational + 60-digit `Decimal` check (`verify_ym_targets_r121.py`)**:
+  - For an elementary 3-cube ($V=8, E=12, F=6 \implies \chi = 2$), $w_R(\text{cube}) = d_R^2 \cdot u_R(\beta)^6$.
+  - **`SU(2)`** ($d=2, u_{1/2} = \beta/4 + O(\beta^3)$): leading cube weight $\mathbf{\beta^6 / 1024}$.
+  - **`SU(3)`** ($d=3, u_3 = \beta/18 + O(\beta^2)$, standard Wilson $\frac{\beta}{3}\operatorname{Re}\operatorname{Tr}U$): leading cube weight $\mathbf{\beta^6 / 3779136}$.
+  - **Exact leading ratio**: $w_{\text{cube}}^{\text{SU(2)}} / w_{\text{cube}}^{\text{SU(3)}} = \mathbf{59049 / 16 = 3^{10} / 2^4 = 3690.5625}$.
+  - **Self-adversarial check**: exact `SU(2)` Bessel cube weight is `0.997504×` leading at `β = 0.1`, dropping to `0.786556×` leading at `β = 1.0`.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #88` `acc4fb9`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
