@@ -361,3 +361,10 @@
   -   **1-loop RG Landau-pole steps** ($L = 2$, $t_0 = 1/g_0^2 = 2.0$): `dt_2 = 0.0643779517` (**`31` steps**) vs `dt_3 = 0.0965669276` (**`20` steps**).
 -   **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #79` `4518474`).
 -   **Honesty gate**: **«لم أثبت المسألة»**.
+## R106 — Formal `SU(2)` vs `SU(3)` 1-Loop RG Step Ordering & `R105` Landau-Pole Separation
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsContinuumGapLimit.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
+  - `su2_su3_rg_step_ratio_2_3` (**Class A**): `3 * dt2 = 2 * dt3 → 0 < dt2 → dt2 < dt3 ∧ k * dt2 ≤ k * dt3`.
+  - `su2_vs_su3_r105_landau_steps` (**Class F**, zero axioms): `SU(2)` crosses `20000000000` at `31→32` steps while `SU(3)` crosses at `20→21` steps (`20 < 31`).
+- **Status**: `CI-VERIFIED` (`CI #80`, `9dd2ff1`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_vs_su3_r105_landau_steps`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
