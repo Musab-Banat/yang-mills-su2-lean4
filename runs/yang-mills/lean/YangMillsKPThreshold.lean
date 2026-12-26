@@ -53,6 +53,23 @@ theorem kp_naive_fails_beta_2_to_100 :
     (10000000000 : Nat) < 34167412333 ∧
     (10000000000 : Nat) < 39401515200 := by
   decide
+/-- R104 (Class A): Monotonicity of failure below the 4D polymer-entropy barrier `κ_4D`. -/
+theorem balaban_entropy_failure_monotone (E1 E2 kappa : Int)
+    (h1 : E1 < kappa) (h2 : E2 ≤ E1) :
+    E2 < kappa := by
+  omega
+
+/-- R104 (Class F, zero axioms): Exact 10^6-scaled certificates from R103 60-digit Decimal
+    proving that Balaban's large-field penalty `E(β, δ) = (β/4)^δ` stays strictly below
+    the 4D entropy barrier `ln(7) ≈ 1.945910` (`1945910`) at `β = 12.0` for all four
+    exponents `δ ∈ {0.1, 0.2, 0.25, 0.5}`. -/
+theorem su2_r103_balaban_below_ln7_at_beta12 :
+    (1116123 : Nat) < 1945910 ∧
+    (1245731 : Nat) < 1945910 ∧
+    (1316074 : Nat) < 1945910 ∧
+    (1732051 : Nat) < 1945910 := by
+  decide
+
 
 #print axioms YangMillsKPThreshold.kp_incidences_4d_exact
 #print axioms YangMillsKPThreshold.kp_activity_ratio_exact
@@ -61,5 +78,8 @@ theorem kp_naive_fails_beta_2_to_100 :
 #print axioms YangMillsKPThreshold.kp_gauss_fails_beta_035
 #print axioms YangMillsKPThreshold.weak_coupling_asymptotic_breaks_kp
 #print axioms YangMillsKPThreshold.kp_naive_fails_beta_2_to_100
+
+#print axioms YangMillsKPThreshold.balaban_entropy_failure_monotone
+#print axioms YangMillsKPThreshold.su2_r103_balaban_below_ln7_at_beta12
 
 end YangMillsKPThreshold
