@@ -377,3 +377,10 @@
   - **Self-adversarial check**: `ratio_strictly_decreasing = true` — leading strong coupling produces **no constant continuum scaling plateau** and decays to `0` as $\beta \to \infty$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #80` `9dd2ff1`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R108 — Formal `0++` Glueball-to-String-Tension Ratio Collapse (`YangMillsStringTension.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
+  - `glueball_ratio_sq_strict_mono` (**Class A**): `s2 < s1 → 16 * s2 < 16 * s1`.
+  - `su2_r107_glueball_ratio_collapse` (**Class F**, zero axioms): `6925196 < 7683016 ∧ ... ∧ 3361444 < 3658903`.
+- **Status**: `CI-VERIFIED` (`CI #81`, `0894ec7`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r107_glueball_ratio_collapse`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
