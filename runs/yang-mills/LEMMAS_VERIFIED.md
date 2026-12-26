@@ -368,3 +368,12 @@
   - `su2_vs_su3_r105_landau_steps` (**Class F**, zero axioms): `SU(2)` crosses `20000000000` at `31→32` steps while `SU(3)` crosses at `20→21` steps (`20 < 31`).
 - **Status**: `CI-VERIFIED` (`CI #80`, `9dd2ff1`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_vs_su3_r105_landau_steps`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R107 — Leading Strong-Coupling `SU(2)` `0++` Glueball Mass vs String Tension (`a = 1`)
+
+- **60-digit `Decimal` check (`verify_ym_targets_r107.py`)**:
+  - Cross-checked exact `SU(2)` fundamental character $u_{1/2}(\beta) = I_2(\beta)/I_1(\beta)$ matching `R97` (`sigma_SC(1.5) = 1.0666950840`, `sigma_SC(2.4) = 0.7062065155`).
+  - Leading minimal-tube ratio $R_{\text{SC}}(\beta) = m_{0^{++}}^{\text{SC}} / \sqrt{\sigma_{\text{SC}}} = 4\sqrt{\sigma_{\text{SC}}(\beta)}$ collapses **strictly monotonically** across $\beta \in [0.1, 2.4]$:
+    - `0.1`: `7.683016` | `0.2`: `6.925196` | `0.5`: `5.782389` | `1.0`: `4.777128` | `1.5`: `4.131237` | `2.0`: `3.658903` | `2.4`: `3.361444`.
+  - **Self-adversarial check**: `ratio_strictly_decreasing = true` — leading strong coupling produces **no constant continuum scaling plateau** and decays to `0` as $\beta \to \infty$.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #80` `9dd2ff1`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
