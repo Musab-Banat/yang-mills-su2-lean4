@@ -434,3 +434,14 @@
   - `su3_cubic_haar_coeff_vs_su2_even_only` (**Class F**, zero axioms): `6 * 27 * 4 = 648 ∧ 2 * 9 * 2 = 36 ∧ 24 * 81 * 4 = 3 * 2592 ∧ 10900000 < 10977088`.
 - **Status**: `CI-VERIFIED` (`CI #85`, `d5bdb68`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, **zero axioms** on both new theorems; caught & fixed CodeMirror indentation on `CI #84` `8dee45f`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R115 — Exact Kotecký–Preiss Golden-Ratio Optimum & 4D `SU(2)` Convergence Gap
+
+- **60-digit `Decimal` check (`verify_ym_targets_r115.py`)**:
+  - Tree-counting KP condition $x/(1-x) \le \mu$ with $x = e\Delta\rho e^\mu$ reduces to $\rho \le g(\mu)/(e\Delta)$ where $g(\mu) = \frac{\mu}{1+\mu} e^{-\mu}$.
+  - Analytical optimum: $\mu^2 + \mu - 1 = 0 \implies \mu^* = (\sqrt{5}-1)/2 = 0.6180339887$ (golden-ratio conjugate), $g_{\max} = 0.2058808576$.
+  - **4D `SU(2)` exact link-adjacent plaquette degree $\Delta = 4 \times (2(4-1)-1) = 20$**:
+    - `ρ_KP = 0.0037869667`, `β_KP = 0.0151480118` (**`145.23×` below** crossover `β_c = 2.2`).
+  - **Conservative $\Delta = 24$**:
+    - `ρ_KP = 0.0031558056`, `β_KP = 0.0126233063` (**`174.28×` below** `β_c = 2.2`).
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #85` `d5bdb68`).
+- **Honesty gate**: **«لم أثبت المسألة»**.    
