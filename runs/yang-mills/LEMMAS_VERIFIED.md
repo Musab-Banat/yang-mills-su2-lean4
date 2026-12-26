@@ -427,3 +427,10 @@
   - **Self-adversarial check**: caught initial `1/324` slip during derivation before running script; exact Haar moment $\mathbb{E}[(\operatorname{Re}\operatorname{Tr} U)^3] = 1/4$ gives $1/648$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #83` `6f66e5e`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R114 — Formal `SU(3)` Single-Plaquette $\beta^4$ Log Cancellation & Cubic Haar Denominator (`YangMillsCenterSymmetry.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsCenterSymmetry.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
+  - `su3_single_plaquette_beta4_log_cancel` (**Class A**, zero axioms): `2 * (36 * 36) = 2592 ∧ 3 * 216 = 648 ∧ 18 * 12 = 216`.
+  - `su3_cubic_haar_coeff_vs_su2_even_only` (**Class F**, zero axioms): `6 * 27 * 4 = 648 ∧ 2 * 9 * 2 = 36 ∧ 24 * 81 * 4 = 3 * 2592 ∧ 10900000 < 10977088`.
+- **Status**: `CI-VERIFIED` (`CI #85`, `d5bdb68`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, **zero axioms** on both new theorems; caught & fixed CodeMirror indentation on `CI #84` `8dee45f`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
