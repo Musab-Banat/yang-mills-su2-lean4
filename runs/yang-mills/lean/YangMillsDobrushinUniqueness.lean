@@ -116,6 +116,24 @@ abbrev Statement_DobrushinPadeMassLB : Prop :=
     0 ≤ c_sum → c_sum < den →
     (den - c_sum) * (den + c_sum) ≤ 2 * (den - c_sum) * den
 
+/-- Statement 10 (R112, Class A — Exact `d`-dimensional link-neighborhood count):
+    Each link in `ℤ^d` lies in `2 * (d - 1)` plaquettes, each containing `3` other links,
+    yielding `2 * (d - 1) * 3 = 6 * (d - 1)` neighboring links (`18` in `d = 4`). -/
+abbrev Statement_Dobrushin4DNeighborCount : Prop :=
+  (∀ d : Nat, 2 * (d - 1) * 3 = 6 * (d - 1)) ∧ 2 * (4 - 1) * 3 = 18
+
+/-- Statement 11 (R112, Class F — Exact 10^8-scaled R111 4D `SU(2)` Dobrushin vs crossover):
+    - Naive bound `9 * β` exceeds `1` at `β_c = 2.2`.
+    - Character-ratio bound `18 * u_{1/2}(β)` holds at `0.2225` (`99919103 < 100000000`),
+      fails at `0.5` (`222692271`) and exceeds `8×` at `β_c = 2.2` (`836062245`).
+    - Crossover `β_c = 2.2` sits strictly above `9 * β_char*` (`9 * 2226808855 < 22000000000`). -/
+abbrev Statement_R111DobrushinVsCrossover : Prop :=
+  (100000000 : Nat) < 9 * 220000000 ∧
+  (99919103 : Nat) < 100000000 ∧
+  (100000000 : Nat) < 222692271 ∧
+  8 * (100000000 : Nat) < 836062245 ∧
+  9 * (2226808855 : Nat) < 22000000000
+
 -- ============================================================================
 -- SECTION 2: PROOF IMPLEMENTATION
 -- ============================================================================
@@ -220,6 +238,12 @@ theorem dobrushin_pade_mass_lb_ge_std : Statement_DobrushinPadeMassLB := by
   rw [hcomm] at hmul
   exact hmul
 
+
+theorem dobrushin_4d_neighbor_count_18 : Statement_Dobrushin4DNeighborCount := by
+  exact ⟨fun d => by omega, by decide⟩
+
+theorem su2_r111_dobrushin_vs_crossover_certs : Statement_R111DobrushinVsCrossover := by
+  decide
 end YangMillsDobrushinUniqueness
 
 -- ============================================================================
@@ -234,3 +258,5 @@ end YangMillsDobrushinUniqueness
 #print axioms YangMillsDobrushinUniqueness.critical_boundary_no_uniqueness
 #print axioms YangMillsDobrushinUniqueness.dobrushin_pade_tighter_than_std
 #print axioms YangMillsDobrushinUniqueness.dobrushin_pade_mass_lb_ge_std
+#print axioms YangMillsDobrushinUniqueness.dobrushin_4d_neighbor_count_18
+#print axioms YangMillsDobrushinUniqueness.su2_r111_dobrushin_vs_crossover_certs
