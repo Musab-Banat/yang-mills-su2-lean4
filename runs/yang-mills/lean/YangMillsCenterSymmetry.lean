@@ -80,15 +80,13 @@ theorem adjoint_neutral_vs_fund_charged :
     - Derivative of `β^3 / 648` yields `β^2 / 216`, cleared as `3 * 216 = 648`.
     - Ratio of quadratic to linear coefficient in `⟨P⟩^(3)` is `1/12` (`18 * 12 = 216`). -/
 theorem su3_single_plaquette_beta4_log_cancel :
-    2 * (36 * 36) = 2592 ∧ 3 * 216 = 648 ∧ 18 * 12 = 216 := by
-  decide
+    2 * (36 * 36) = 2592 ∧ 3 * 216 = 648 ∧ 18 * 12 = 216 := by decide
 /-- R114 (Class F, zero axioms): Exact `SU(3)` cubic Haar denominator `6 * 27 * 4 = 648`
     (nonzero due to `det U = 1`, absent in `SU(2)`) and `R113` `β = 1.0` partition ratio
    `Z1_SU2(1.0) / Z1_SU3(1.0) > 1.09` (`10977088 > 10900000`). -/
 theorem su3_cubic_haar_coeff_vs_su2_even_only :
     6 * 27 * 4 = 648 ∧ 2 * 9 * 2 = 36 ∧ 24 * 81 * 4 = 3 * 2592 ∧
-  (10900000 : Nat) < 10977088 := by
-  decide
+  (10900000 : Nat) < 10977088 := by decide
   
 #print axioms YangMillsAlt.center_selection_mod
 #print axioms YangMillsAlt.z2_odd_power_parity
