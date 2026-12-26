@@ -230,6 +230,23 @@ theorem su2_su3_rg_step_ratio_2_3 : Statement_SU2SU3RGStepRatio := by
 theorem su2_vs_su3_r105_landau_steps : Statement_R105SU2VsSU3LandauSteps := by
   decide
 
+/-- R118 (Class A, zero axioms): Exact weak-coupling `O(β⁻²)` difference between
+    `SU(2)` Heat-Kernel (`9/8`) and Wilson (`3/8`) character ratios equals `3/4`:
+    `9 - 3 = 6 ∧ 6 * 4 = 3 * 8`. -/
+theorem su2_hk_minus_wilson_weak_coeff :
+    9 - 3 = 6 ∧ 6 * 4 = 3 * 8 := by decide
+
+/-- R118 (Class F, zero axioms): Exact `10^10`-scaled `R117` certificates comparing
+    `SU(2)` Wilson vs Heat-Kernel actions:
+    - Strong coupling (`β = 0.1`): `81000 * u_HK < u_W`.
+    - Sign flip between `β = 1.0` (`u_HK < u_W`) and `β_c = 2.2` (`u_W < u_HK`).
+    - Weak coupling (`β = 100.0`): `0.74 < β² (u_HK - u_W) < 0.75`. -/
+theorem su2_r117_wilson_hk_certs :
+    81000 * (3059 : Nat) < 249895898 ∧
+    (2231301601 : Nat) < 2401937239 ∧
+    (4644790253 : Nat) < 5056967074 ∧
+    (74000000 : Nat) < 74059595 ∧ (74059595 : Nat) < 75000000 := by decide
+
 end YangMillsContinuumGapLimit
 
 -- ============================================================================
@@ -248,3 +265,5 @@ end YangMillsContinuumGapLimit
 #print axioms YangMillsContinuumGapLimit.su2_r101_landau_pole_31_steps
 #print axioms YangMillsContinuumGapLimit.su2_su3_rg_step_ratio_2_3
 #print axioms YangMillsContinuumGapLimit.su2_vs_su3_r105_landau_steps
+#print axioms YangMillsContinuumGapLimit.su2_hk_minus_wilson_weak_coeff
+#print axioms YangMillsContinuumGapLimit.su2_r117_wilson_hk_certs
