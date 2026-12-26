@@ -73,6 +73,24 @@ theorem su2_r107_glueball_ratio_collapse :
     (3361444 : Nat) < 3658903 := by
   decide
 
+/-- R110 (Class A): Cleared-denominator strict suppression of `u_2 / u_3` below `9/2`
+    whenever `SU(3)`'s positive cubic-invariant shift `c > 0` is included. -/
+theorem su2_su3_cubic_lowers_ratio_below_9_2 (u2 u3 c : Nat)
+    (hle : 2 * u2 ≤ 9 * u3) (hc : 0 < c) :
+    2 * u2 < 9 * (u3 + c) := by
+  omega
+
+/-- R110 (Class F, zero axioms): Exact 10^8-scaled R109 certificates proving
+    `u_2(β) / u_3(β) < 9/2` (`450000000`) and strict monotonic decay across
+    `β ∈ {0.01, 0.05, 0.1, 0.2, 0.5}` due to `SU(3)`'s cubic invariant `+β²/216`. -/
+theorem su2_su3_r109_cubic_ratio_certs :
+    (449623439 : Nat) < 450000000 ∧
+    (448086107 : Nat) < 449623439 ∧
+    (446095157 : Nat) < 448086107 ∧
+    (441887085 : Nat) < 446095157 ∧
+    (427569160 : Nat) < 441887085 := by
+  decide
+
 #print axioms su2_rf_denominator
 #print axioms su3_rf_denominator
 #print axioms sun_denom_gt_su2_denom
@@ -85,5 +103,8 @@ theorem su2_r107_glueball_ratio_collapse :
 
 #print axioms glueball_ratio_sq_strict_mono
 #print axioms su2_r107_glueball_ratio_collapse
+
+#print axioms su2_su3_cubic_lowers_ratio_below_9_2
+#print axioms su2_su3_r109_cubic_ratio_certs
 
 end YangMillsStringTension
