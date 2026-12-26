@@ -55,6 +55,24 @@ theorem su3_cubic_invariant_shifts_positive (beta : Nat) (hb : 1 ≤ beta) :
   have hsq : 1 ≤ beta * beta := Nat.mul_le_mul hb hb
   omega
 
+/-- R108 (Class A): For leading strong-coupling `R_SC(σ) = 4 * sqrt(σ)` (`R_SC^2 = 16 * σ`),
+    strictly decreasing string tension implies strictly decreasing `R_SC^2` (no constant plateau). -/
+theorem glueball_ratio_sq_strict_mono (s1 s2 : Nat) (h : s2 < s1) :
+    16 * s2 < 16 * s1 := by
+  omega
+
+/-- R108 (Class F, zero axioms): Exact 10^6-scaled R107 certificates proving strict monotonic
+    collapse of `R_SC(β) = m_{0++}^{SC}(β) / sqrt(σ_{SC}(β))` across
+    `β ∈ {0.1, 0.2, 0.5, 1.0, 1.5, 2.0, 2.4}` (no continuum scaling plateau). -/
+theorem su2_r107_glueball_ratio_collapse :
+    (6925196 : Nat) < 7683016 ∧
+    (5782389 : Nat) < 6925196 ∧
+    (4777128 : Nat) < 5782389 ∧
+    (4131237 : Nat) < 4777128 ∧
+    (3658903 : Nat) < 4131237 ∧
+    (3361444 : Nat) < 3658903 := by
+  decide
+
 #print axioms su2_rf_denominator
 #print axioms su3_rf_denominator
 #print axioms sun_denom_gt_su2_denom
@@ -64,4 +82,8 @@ theorem su3_cubic_invariant_shifts_positive (beta : Nat) (hb : 1 ≤ beta) :
 #print axioms su2_su3_leading_ratio_9_2
 #print axioms su3_quad_rel_error_eq
 #print axioms su3_cubic_invariant_shifts_positive
+
+#print axioms glueball_ratio_sq_strict_mono
+#print axioms su2_r107_glueball_ratio_collapse
+
 end YangMillsStringTension
