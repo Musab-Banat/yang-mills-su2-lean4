@@ -468,3 +468,14 @@
   - `su2_r117_wilson_hk_certs` (**Class F**, zero axioms): `81000 * 3059 < 249895898`, sign flip between `β=1.0` and `β=2.2`, and `0.74 < β²(u_HK - u_W) < 0.75` at `β=100`.
 - **Status**: `CI-VERIFIED` (`CI #87`, `b7b1fb1`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R119 — Exact First Fisher Zero $j_{1,1}$ of Single-Plaquette `SU(2)` & Radius Hierarchy
+
+- **60-digit `Decimal` check (`verify_ym_targets_r119.py`)**:
+  - Single-plaquette `SU(2)` partition function on the imaginary axis: $Z_1^{(2)}(i\gamma) = 2 J_1(\gamma)/\gamma$.
+  - First positive Fisher zero (exact convergence radius of $\ln Z_1^{(2)}(\beta)$): **$j_{1,1} = 3.831705970207512$** (residual `1.075e-41`).
+  - **4D `SU(2)` radius hierarchy**:
+    - `j_{1,1} / β_c(2.2) = 1.741685` (crossover is strictly collective / many-plaquette, not a single-plaquette singularity).
+    - `j_{1,1} / β_char*(R111) = 17.2072`.
+    - `j_{1,1} / β_KP(20, R115) = 252.95`.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #87` `b7b1fb1`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
