@@ -445,3 +445,10 @@
     - `ρ_KP = 0.0031558056`, `β_KP = 0.0126233063` (**`174.28×` below** `β_c = 2.2`).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #85` `d5bdb68`).
 - **Honesty gate**: **«لم أثبت المسألة»**.    
+## R116 — Formal General-`d` Plaquette Degree & `R115` KP Golden-Ratio Gap (`YangMillsKPThreshold.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsKPThreshold.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
+  - `kp_plaquette_degree_general` (**Class A**): `∀ d, 2 ≤ d → 4 * (2 * (d - 1) - 1) = 8 * d - 12`.
+  - `su2_r115_kp_golden_gap_certs` (**Class F**, zero axioms): exact golden-ratio bracket `μ² + μ = 1` and `145 * β_KP(20) < 2.2`, `174 * β_KP(24) < 2.2`.
+- **Status**: `CI-VERIFIED` (`CI #86`, `f8b3f46`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r115_kp_golden_gap_certs`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
