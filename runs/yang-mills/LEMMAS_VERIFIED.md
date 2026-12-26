@@ -452,3 +452,12 @@
   - `su2_r115_kp_golden_gap_certs` (**Class F**, zero axioms): exact golden-ratio bracket `μ² + μ = 1` and `145 * β_KP(20) < 2.2`, `174 * β_KP(24) < 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #86`, `f8b3f46`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r115_kp_golden_gap_certs`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R117 — `SU(2)` Single-Plaquette Wilson vs Heat-Kernel Action (cf. Lemoine 2026)
+
+- **60-digit `Decimal` check (`verify_ym_targets_r117.py`)**:
+  - Compared Wilson $u_{1/2}^{\text{W}}(\beta) = I_2(\beta)/I_1(\beta)$ vs Heat-Kernel $u_{1/2}^{\text{HK}}(\beta) = e^{-3/(2\beta)}$ across $\beta \in [0.1, 100]$.
+  - **Strong coupling**: at `β = 0.1`, $u_{\text{W}} / u_{\text{HK}} = 81691.40$ (HK decays exponentially faster).
+  - **Sign flip between `β = 1.0` and `β = 2.2`**: `u_W > u_HK` at `1.0` (`0.2401937239 > 0.2231301601`), reversing at `β_c = 2.2` (`0.4644790253 < 0.5056967074`).
+  - **Weak-coupling asymptotic limit**: $\beta^2(u_{\text{HK}} - u_{\text{W}}) \to \frac{9}{8} - \frac{3}{8} = \frac{3}{4} = 0.75$ (`0.65226681` at `β=10`, `0.74059595` at `β=100`).
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #86` `f8b3f46`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
