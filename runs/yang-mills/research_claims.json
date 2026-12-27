@@ -279,6 +279,8 @@
       "commit_sha": "21c4483",
       "axioms": [],
       "status": "FALSIFICATION_GUARD"
-    }
+    },
+    {"id": "YM-A35", "class": "A", "statement": "Any strict drift r1 < r2 between two couplings refutes a constant continuum scaling plateau (r1 != r2)", "artifact": "runs/yang-mills/lean/YangMillsContinuumGapLimit.lean", "commit_sha": "4e6191a", "axioms": ["propext", "Quot.sound"], "matches_continuum_4d": false},
+    {"id": "YM-F27", "class": "F", "statement": "10^6-scaled R133 certs: R_scale(2.0) < R_scale(2.2) < R_scale(2.5) < R_scale(2.7) with drift > 3.19x across [2.2, 2.7]", "artifact": "runs/yang-mills/lean/YangMillsContinuumGapLimit.lean", "commit_sha": "4e6191a", "axioms": [], "status": "FALSIFICATION_GUARD"}
   ]
 }
