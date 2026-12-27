@@ -569,3 +569,12 @@
   - `su2_r127_r129_combined_ordering` (**Class F**, zero axioms): `β_4*(1.7834) < β_R(1.90) < β_{0++}*(1.9506) < β_2*(2.0932) < β_c(2.20)`.
 - **Status**: `CI-VERIFIED` (`CI #93`, `3ac8750`, `27s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R131 — Strictly Separated 4D `SU(2)` vs `SU(3)` Asymptotic-Freedom Scaling (`1`-loop vs `2`-loop)
+
+- **60-digit `Decimal` + exact `Fraction` check (`verify_ym_targets_r131.py`)**:
+  - Exact universal pure-YM exponent: **$b_1(N) / (2 b_0(N)^2) = 51 / 121$** (verified exact for $N \in \{2,3,4,5\}$).
+  - **`SU(2)` (`β = 4/g²`)**: at crossover `β_c = 2.2`, `1/(b_0 g²) = 11.843525`, 2-loop/1-loop prefactor = **`2.834386×`** (`aΛ_2loop = 7.597489e-3` vs `aΛ_1loop = 2.680471e-3`). At `β = 4.0`, prefactor = `3.646640×` (`aΛ_2loop = 7.689766e-5`).
+  - **`SU(3)` (`β = 6/g²`)**: at `β = 6.0`, `1/(b_0 g²) = 14.355788`, 2-loop/1-loop prefactor = **`3.073778×`** (`aΛ_2loop = 2.346134e-3` vs `aΛ_1loop = 7.632735e-4`).
+- **Claims audit**: local `research_claims.json` has `65` unique IDs (`0` duplicates).
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #93` `3ac8750`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
