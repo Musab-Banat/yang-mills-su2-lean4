@@ -562,3 +562,10 @@
   - **Combined `R127`–`R129` ordering**: `β_4* (1.7834) < β_R (1.90) < β_{0++}* (1.9506) < β_2* (2.0932) < β_c (2.20)`.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #92` `bab51aa`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R130 — Formal `R127–R129` Combined Ordering & Glueball Ratio Exponent (`YangMillsKPThreshold.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsKPThreshold.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
+  - `glueball_ratio_exponent_exact` (**Class A**, zero axioms): `37^2 = 1369`, `40^2 = 1600`, `1369/1600 = 0.855625`.
+  - `su2_r127_r129_combined_ordering` (**Class F**, zero axioms): `β_4*(1.7834) < β_R(1.90) < β_{0++}*(1.9506) < β_2*(2.0932) < β_c(2.20)`.
+- **Status**: `CI-VERIFIED` (`CI #93`, `3ac8750`, `27s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, **zero axioms** on both new theorems).
+- **Honesty gate**: **«لم أثبت المسألة»**.
