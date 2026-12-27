@@ -521,3 +521,14 @@
   - `su2_r123_double_cube_crossover_cert` (**Class F**, zero axioms): `826446 < 1000000 ∧ 1000000 < 1158798` at `β_c = 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #90`, `c93533e`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R125 — 4D `SU(2)` String-Tension $O(u^4)$ Bump Breakdown at Roughening (`β_R = 1.9`)
+
+- **60-digit `Decimal` check (`verify_ym_targets_r125.py`)**:
+  - Compared bare `σ_0(β) = -ln u_{1/2}(β)` against truncated 4D bump expansion `σ_bump(β) = -ln u - 4 u^2 - 12 u^4`:
+    - `β = 0.1`: `σ_bump = +3.6867933492` (`bump / σ_0 = 0.000678`)
+    - `β = 1.0`: `σ_bump = +1.1555955769` (`bump / σ_0 = 0.189800`)
+    - `β = 1.5`: `σ_bump = +0.4246322255` (`bump / σ_0 = 0.601918`)
+    - **`β_R = 1.9`**: **`σ_bump = -0.1796313718 < 0`** (`bump / σ_0 = 1.205120`, **positivity breaks right at roughening!**)
+    - **`β_c = 2.2`**: **`σ_bump = -0.6546531142 < 0`** (`bump / σ_0 = 1.853704`)
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #90` `c93533e`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
