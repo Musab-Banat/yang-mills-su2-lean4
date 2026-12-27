@@ -634,3 +634,12 @@
 - `su2_r137_unified_8bound_chain` (**Class F**, zero axioms): all 8 verified `R137` bounds strictly ordered below `β_c = 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #97`, `ad87c34`, `38s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R139 — Exact Rooted Plaquette Polymer Entropy Explosion (`2D` vs `3D` vs `4D`)
+
+- **Exact BFS enumeration + 60-digit `Decimal` (`verify_ym_targets_r139.py`)**, cross-checked `c_2(d) = 8d - 12`:
+  - **`2D`**: `c1 = 1`, `c2 = 4`, **`c3 = 18`** → `c3·u_c^3 = 1.803727`, `c3^(-1/3) = 0.381571`.
+  - **`3D`**: `c1 = 1`, `c2 = 12`, **`c3 = 158`** → `c3·u_c^3 = 15.832716`, `c3^(-1/3) = 0.184976`.
+  - **`4D`**: `c1 = 1`, `c2 = 20`, **`c3 = 458`** → **`c3·u_c^3 = 45.894834`**, `c3^(-1/3) = 0.129731`.
+  - **Ratio `c_3(4) / c_3(2)`**: **`458 / 18 = 25.4444×`** at crossover `u_half(2.2) = 0.4644790253`.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #97` `ad87c34`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
