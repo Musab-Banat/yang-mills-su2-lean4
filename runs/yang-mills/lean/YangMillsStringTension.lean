@@ -91,6 +91,19 @@ theorem su2_su3_r109_cubic_ratio_certs :
     (427569160 : Nat) < 441887085 := by
   decide
 
+/-- R126 (Class A): Any truncated string-tension bump correction `bump > s0`
+    strictly breaks positivity (`s0 - bump < 0`). -/
+theorem truncated_sigma_breaks_positivity (s0 bump : Int) (h : s0 < bump) :
+    s0 - bump < 0 := by omega
+
+/-- R126 (Class F, zero axioms): Exact `10^10`-scaled `R125` certificates showing
+    the 4D `SU(2)` `O(u^4)` bump expansion stays positive at `β = 1.5` and breaks
+    positivity right at roughening `β_R = 1.9` and crossover `β_c = 2.2`. -/
+theorem su2_r125_roughening_bump_certs :
+    (6420628585 : Nat) < 10666950840 ∧
+    (8757384340 : Nat) < 10553698058 ∧
+    (7668388772 : Nat) < 14214919914 := by decide
+
 #print axioms su2_rf_denominator
 #print axioms su3_rf_denominator
 #print axioms sun_denom_gt_su2_denom
@@ -106,5 +119,8 @@ theorem su2_su3_r109_cubic_ratio_certs :
 
 #print axioms su2_su3_cubic_lowers_ratio_below_9_2
 #print axioms su2_su3_r109_cubic_ratio_certs
+
+#print axioms truncated_sigma_breaks_positivity
+#print axioms su2_r125_roughening_bump_certs
 
 end YangMillsStringTension
