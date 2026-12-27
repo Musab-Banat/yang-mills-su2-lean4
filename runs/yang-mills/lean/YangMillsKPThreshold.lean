@@ -85,6 +85,19 @@ theorem su2_r115_kp_golden_gap_certs :
     145 * (151480118 : Nat) < 22000000000 ∧
     174 * (126233063 : Nat) < 22000000000 := by decide
 
+/-- R130 (Class A, zero axioms): Exact rational exponent `(3.7 / 4)^2 = 1369 / 1600 = 0.855625`
+    for the continuum 4D `SU(2)` `0++` glueball mass-to-string-tension ratio crossing. -/
+theorem glueball_ratio_exponent_exact :
+    37 * 37 = 1369 ∧ 40 * 40 = 1600 ∧ 1369 < 1600 ∧ 1369 * 1000000 = 855625 * 1600 := by decide
+
+/-- R130 (Class F, zero axioms): Combined `10^12`-scaled `R127–R129` ordering chain:
+    `β_4* (1.7834) < β_R (1.90) < β_{0++}* (1.9506) < β_2* (2.0932) < β_c (2.20)`. -/
+theorem su2_r127_r129_combined_ordering :
+    (1783387937852 : Nat) < 1900000000000 ∧
+    (1900000000000 : Nat) < 1950608907327 ∧
+    (1950608907327 : Nat) < 2093156919985 ∧
+    (2093156919985 : Nat) < 2200000000000 := by decide
+
 
 #print axioms YangMillsKPThreshold.kp_incidences_4d_exact
 #print axioms YangMillsKPThreshold.kp_activity_ratio_exact
@@ -98,6 +111,7 @@ theorem su2_r115_kp_golden_gap_certs :
 #print axioms YangMillsKPThreshold.su2_r103_balaban_below_ln7_at_beta12
 #print axioms YangMillsKPThreshold.kp_plaquette_degree_general
 #print axioms YangMillsKPThreshold.su2_r115_kp_golden_gap_certs
-
+#print axioms YangMillsKPThreshold.glueball_ratio_exponent_exact
+#print axioms YangMillsKPThreshold.su2_r127_r129_combined_ordering
 
 end YangMillsKPThreshold
