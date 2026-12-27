@@ -578,3 +578,10 @@
 - **Claims audit**: local `research_claims.json` has `65` unique IDs (`0` duplicates).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #93` `3ac8750`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R132 — Formal Universal 2-Loop Exponent `51/121` & Prefactor Certs (`YangMillsOSGapBridge.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsOSGapBridge.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
+  - `ym_universal_twoloop_exponent_51_121` (**Class A**, zero axioms): `121*(34*2304) = 51*(2*121*768)`, `102 = 2*51`, `242 = 2*121`.
+  - `su2_su3_r131_twoloop_prefactor_certs` (**Class F**, zero axioms): `10^6`-scaled `R131` prefactor bounds for `SU(2)` (`β_c=2.2`, `β=4.0`) and `SU(3)` (`β=6.0`).
+- **Status**: `CI-VERIFIED` (`CI #94`, `21c4483`, `27s`, `33/33`, **zero axioms** on both new theorems; minor cosmetic note: CI regex saw `11 declared / 13 printed` due to 4 leading spaces before `theorem`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
