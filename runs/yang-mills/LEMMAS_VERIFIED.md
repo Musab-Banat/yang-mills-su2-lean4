@@ -502,3 +502,15 @@
   - `su2_r121_cube_bessel_vs_leading_certs` (**Class F**, zero axioms): exact `SU(2)` Bessel 3-cube weight drops below leading `β^6/1024` at `β=0.1` and `β=1.0`.
 - **Status**: `CI-VERIFIED` (`CI #89`, `639e39f`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R123 — Connected `1×1×2` Double-Cube Cumulant (`SU(2)` vs `SU(3)`) & 2026 arXiv Scan
+
+- **2026 arXiv scan**:
+  - `arXiv:2608.02452v1` (Bao, Aug 2026): *Confinement as Decoding: Higher Form Codes and Lattice Yang–Mills Theory* — distinguishes suppression of global center-flux sectors from local transfer-matrix mass gap.
+  - `arXiv:2605.02156v1` (May 2026): *Lattice Gauge Theory and Wilson-Loop Confinement* — Ursell cluster expansion $\log Z_\Lambda = \sum \phi_T(\Gamma)\prod w(\gamma)$; explicitly flags that mass gap alone does not prove area law.
+  - `arXiv:2603.15770` (Mar 2026): *Formalization of QFT* — confirms 4D non-Abelian continuum YM remains open.
+- **60-digit `Decimal` + exact `Fraction` check (`verify_ym_targets_r123.py`)**:
+  - Fused `1×1×2` box ($V=12, E=20, F=10 \implies \chi=2$) vs disconnected pair $w_1^2$: $w_{112}/w_1^2 = 1/(d^2 u^2)$.
+  - **`SU(2)`**: $4/\beta^2 + 1/3 + O(\beta^2)$ (`400.333333` at `β=0.1`, `4.333279` at `β=1.0`, **`1.158798 > 1`** at `β_c=2.2` while leading `4/β² = 0.826446 < 1`).
+  - **`SU(3)`**: leading $36/\beta^2$ (`9×` larger fused-box dominance than `SU(2)`).
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #89` `639e39f`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
