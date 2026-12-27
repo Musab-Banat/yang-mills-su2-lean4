@@ -514,3 +514,10 @@
   - **`SU(3)`**: leading $36/\beta^2$ (`9×` larger fused-box dominance than `SU(2)`).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #89` `639e39f`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R124 — Formal `1×1×2` Double-Cube Cumulant Dominance (`YangMillsDobrushinUniqueness.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
+  - `double_cube_dominance_su3_9x_su2` (**Class A**, zero axioms): `4^2 = 4*4 ∧ 18^2 = 9*36 ∧ 36 = 9*4`.
+  - `su2_r123_double_cube_crossover_cert` (**Class F**, zero axioms): `826446 < 1000000 ∧ 1000000 < 1158798` at `β_c = 2.2`.
+- **Status**: `CI-VERIFIED` (`CI #90`, `c93533e`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, **zero axioms** on both new theorems).
+- **Honesty gate**: **«لم أثبت المسألة»**.
