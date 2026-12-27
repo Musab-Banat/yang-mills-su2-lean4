@@ -495,3 +495,10 @@
   - **Self-adversarial check**: exact `SU(2)` Bessel cube weight is `0.997504×` leading at `β = 0.1`, dropping to `0.786556×` leading at `β = 1.0`.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #88` `acc4fb9`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R122 — Formal `SU(2)` vs `SU(3)` Elementary 3-Cube Weight Ratio (`YangMillsGaussEuler.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsGaussEuler.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
+  - `cube_weight_ratio_su2_su3_exact` (**Class A**, zero axioms): `4^6 = 4*1024`, `18^6 = 9*3779136`, and `3779136/1024 = 59049/16 = 3^10/2^4`.
+  - `su2_r121_cube_bessel_vs_leading_certs` (**Class F**, zero axioms): exact `SU(2)` Bessel 3-cube weight drops below leading `β^6/1024` at `β=0.1` and `β=1.0`.
+- **Status**: `CI-VERIFIED` (`CI #89`, `639e39f`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, **zero axioms** on both new theorems).
+- **Honesty gate**: **«لم أثبت المسألة»**.
