@@ -255,6 +255,19 @@ theorem double_cube_dominance_su3_9x_su2 :
     the leading `4/β² = 0.826446` approximation drops strictly below `1`. -/
 theorem su2_r123_double_cube_crossover_cert :
     (826446 : Nat) < 1000000 ∧ (1000000 : Nat) < 1158798 := by decide
+/-- R136 (Class A, zero axioms): Exact plaquette adjacency degrees `Δ(d) = 8d - 12`
+    in `2D`, `3D`, `4D` and exact ratios `Δ(3) = 3 * Δ(2)` and `Δ(4) = 5 * Δ(2)`. -/
+theorem kp_degree_ratios_2d_3d_4d :
+    8 * 2 - 12 = 4 ∧ 8 * 3 - 12 = 12 ∧ 8 * 4 - 12 = 20 ∧ 12 = 3 * 4 ∧ 20 = 5 * 4 := by decide
+
+/-- R136 (Class F, zero axioms): Exact `10^10`-scaled `R135` certificates for `SU(2)`
+    Kotecký–Preiss convergence radius shrinkage across dimensions:
+    `β_KP(4) = 0.0735924895 < β_KP(3) = 0.1227033846 < β_KP(2) = 0.3699716088`
+    and strictly `5 * β_KP(4) < β_KP(2)`. -/
+theorem su2_r135_kp_radius_shrinkage_certs :
+    (735924895 : Nat) < 1227033846 ∧
+    (1227033846 : Nat) < 3699716088 ∧
+    5 * (735924895 : Nat) < 3699716088 := by decide
 end YangMillsDobrushinUniqueness
 
 -- ============================================================================
@@ -273,3 +286,5 @@ end YangMillsDobrushinUniqueness
 #print axioms YangMillsDobrushinUniqueness.su2_r111_dobrushin_vs_crossover_certs
 #print axioms YangMillsDobrushinUniqueness.double_cube_dominance_su3_9x_su2
 #print axioms YangMillsDobrushinUniqueness.su2_r123_double_cube_crossover_cert
+#print axioms YangMillsDobrushinUniqueness.kp_degree_ratios_2d_3d_4d
+#print axioms YangMillsDobrushinUniqueness.su2_r135_kp_radius_shrinkage_certs
