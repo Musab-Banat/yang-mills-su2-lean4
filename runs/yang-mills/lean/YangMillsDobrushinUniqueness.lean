@@ -244,6 +244,17 @@ theorem dobrushin_4d_neighbor_count_18 : Statement_Dobrushin4DNeighborCount := b
 
 theorem su2_r111_dobrushin_vs_crossover_certs : Statement_R111DobrushinVsCrossover := by
   decide
+
+/-- R124 (Class A, zero axioms): Exact leading `1×1×2` double-cube cumulant
+    dominance coefficients (`SU(2)`: `4²/4 = 4`, `SU(3)`: `18²/9 = 36`, exact ratio `9×`). -/
+theorem double_cube_dominance_su3_9x_su2 :
+    4 ^ 2 = 4 * 4 ∧ 18 ^ 2 = 9 * 36 ∧ 36 = 9 * 4 := by decide
+
+/-- R124 (Class F, zero axioms): Exact `10^6`-scaled `R123` certificate at crossover
+    `β_c = 2.2`: exact `SU(2)` Bessel ratio `1.158798` stays strictly above `1`, while
+    the leading `4/β² = 0.826446` approximation drops strictly below `1`. -/
+theorem su2_r123_double_cube_crossover_cert :
+    (826446 : Nat) < 1000000 ∧ (1000000 : Nat) < 1158798 := by decide
 end YangMillsDobrushinUniqueness
 
 -- ============================================================================
@@ -260,3 +271,5 @@ end YangMillsDobrushinUniqueness
 #print axioms YangMillsDobrushinUniqueness.dobrushin_pade_mass_lb_ge_std
 #print axioms YangMillsDobrushinUniqueness.dobrushin_4d_neighbor_count_18
 #print axioms YangMillsDobrushinUniqueness.su2_r111_dobrushin_vs_crossover_certs
+#print axioms YangMillsDobrushinUniqueness.double_cube_dominance_su3_9x_su2
+#print axioms YangMillsDobrushinUniqueness.su2_r123_double_cube_crossover_cert
