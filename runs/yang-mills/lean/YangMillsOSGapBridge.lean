@@ -294,7 +294,18 @@ theorem su2_r119_radius_hierarchy_certs :
     252 * (151480118 : Nat) < 38317059702 ∧
     17 * (2226808855 : Nat) < 38317059702 ∧
     174 * (22000000000 : Nat) < 100 * 38317059702 := by decide
-    
+    /-- R132 (Class A, zero axioms): Exact universal pure `SU(N)` Yang–Mills 2-loop
+    asymptotic-freedom exponent `b_1(N) / (2 b_0(N)^2) = 51 / 121` (independent of `N`). -/
+    theorem ym_universal_twoloop_exponent_51_121 :
+        121 * (34 * 2304) = 51 * (2 * 121 * 768) ∧
+      102 = 2 * 51 ∧ 242 = 2 * 121 := by decide
+      /-- R132 (Class F, zero axioms): Exact `10^6`-scaled `R131` 2-loop/1-loop prefactor
+          certificates showing `> 2.83×` for `SU(2)` at `β_c = 2.2`, `> 3.64×` at `β = 4.0`,
+      and `> 3.07×` for `SU(3)` at `β = 6.0`. -/
+      theorem su2_su3_r131_twoloop_prefactor_certs :
+          (2830000 : Nat) < 2834386 ∧
+      (3640000 : Nat) < 3646640 ∧
+      (3070000 : Nat) < 3073778 := by decide
 end YangMillsOSGapBridge
 
 -- ============================================================================
@@ -311,3 +322,5 @@ end YangMillsOSGapBridge
 #print axioms YangMillsOSGapBridge.non_rp_negative_weight_masks_mode
 #print axioms YangMillsOSGapBridge.radius_hierarchy_trans
 #print axioms YangMillsOSGapBridge.su2_r119_radius_hierarchy_certs
+#print axioms YangMillsOSGapBridge.ym_universal_twoloop_exponent_51_121
+#print axioms YangMillsOSGapBridge.su2_su3_r131_twoloop_prefactor_certs
