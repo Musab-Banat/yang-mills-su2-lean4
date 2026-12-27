@@ -600,3 +600,12 @@
 - `su2_r133_scaling_drift_certs` (**Class F**, zero axioms): `10^6`-scaled `R133` strict drift chain across `β ∈ {2.0, 2.2, 2.5, 2.7}` and `> 3.19×` across `[2.2, 2.7]`.
 - **Status**: `CI-VERIFIED` (`CI #95`, `4e6191a`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 17 declared / 17 printed`, `[propext, Quot.sound]` / zero axioms).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R135 — Dimensional Shrinkage of Kotecký–Preiss Convergence Radius (`2D` vs `3D` vs `4D` `SU(2)`)
+
+- **60-digit `Decimal` check (`verify_ym_targets_r135.py`, using `R116` degree $\Delta(d) = 8d - 12$)**:
+  - **`2D` (`Δ = 4`)**: `u_KP = 0.0919698603` → **`β_KP(2) = 0.3699716088`** (naive: `0.2953714602`).
+  - **`3D` (`Δ = 12`)**: `u_KP = 0.0306566201` → **`β_KP(3) = 0.1227033846`** (naive: `0.1132541530`).
+  - **`4D` (`Δ = 20`)**: `u_KP = 0.0183939721` → **`β_KP(4) = 0.0735924895`** (naive: `0.0700866149`).
+  - **Ratio `β_KP(2) / β_KP(4)`**: **`5.027301×`** (strictly `> Δ(4)/Δ(2) = 5`).
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #95` `4e6191a`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
