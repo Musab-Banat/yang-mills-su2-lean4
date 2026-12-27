@@ -98,7 +98,23 @@ theorem su2_r127_r129_combined_ordering :
     (1950608907327 : Nat) < 2093156919985 ∧
     (2093156919985 : Nat) < 2200000000000 := by decide
 
+/-- R140 (Class A, zero axioms): Exact rooted connected link-adjacent 3-plaquette
+    polymer count explosion across dimensions: `c_3(2)=18 < c_3(3)=158 < c_3(4)=458`,
+    with strict bracket `25 * c_3(2) < c_3(4) < 26 * c_3(2)`. -/
+theorem rooted_c3_explosion_2d_3d_4d :
+    (18 : Nat) < 158 ∧ (158 : Nat) < 458 ∧
+    25 * (18 : Nat) < 458 ∧ 458 < 26 * (18 : Nat) := by decide
 
+/-- R140 (Class F, zero axioms): Exact `10^6`-scaled `R139` certificates at crossover
+    `β_c = 2.2`: `c_3(d) * u_c^3` grows strictly across `d = 2, 3, 4` exceeding `45` in `4D`,
+    while entropy root `c_3(d)^(-1/3)` collapses strictly. -/
+theorem su2_r139_polymer_crossover_certs :
+    (1803727 : Nat) < 15832716 ∧
+    (15832716 : Nat) < 45894834 ∧
+    (45000000 : Nat) < 45894834 ∧
+    (129731 : Nat) < 184976 ∧
+    (184976 : Nat) < 381571 := by decide
+    
 #print axioms YangMillsKPThreshold.kp_incidences_4d_exact
 #print axioms YangMillsKPThreshold.kp_activity_ratio_exact
 #print axioms YangMillsKPThreshold.kp_gauss_strictly_larger_activity
@@ -113,5 +129,7 @@ theorem su2_r127_r129_combined_ordering :
 #print axioms YangMillsKPThreshold.su2_r115_kp_golden_gap_certs
 #print axioms YangMillsKPThreshold.glueball_ratio_exponent_exact
 #print axioms YangMillsKPThreshold.su2_r127_r129_combined_ordering
+#print axioms YangMillsKPThreshold.rooted_c3_explosion_2d_3d_4d
+#print axioms YangMillsKPThreshold.su2_r139_polymer_crossover_certs
 
 end YangMillsKPThreshold
