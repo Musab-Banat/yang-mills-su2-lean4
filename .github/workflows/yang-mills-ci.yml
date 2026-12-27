@@ -24,8 +24,32 @@ jobs:
           for f in runs/yang-mills/lean/*.lean; do
             COUNT=$((COUNT + 1))
             echo "=== Checking $f ==="
-            if grep -nE '^\s*(axiom|sorry|admit|native_decide|bv_decide|unsafe|partial|implemented_by)\b' "$f"; then
-              echo "FAIL: BANNED TOKEN in $f"
+            if ! python3 - "$f" << 'PREPY'
+          import pathlib, re, sys
+          fname = sys.argv[1]
+          src = pathlib.Path(fname).read_text(encoding="utf-8")
+          # Nested block comment & line comment stripper
+          out, i, n, depth = [], 0, len(src), 0
+          while i < n:
+              if depth == 0 and src[i:i+2] == "--":
+                  j = src.find("\n", i)
+                  if j == -1: break
+                  i = j
+              elif src[i:i+2] == "/-":
+                  depth += 1; i += 2
+              elif depth > 0 and src[i:i+2] == "-/":
+                  depth -= 1; i += 2
+              elif depth == 0:
+                  out.append(src[i]); i += 1
+              else:
+                  i += 1
+          clean = re.sub(r"#print\s+axioms\b", "", "".join(out))
+          banned = re.findall(r"\b(sorry|admit|sorryAx|native_decide|bv_decide|ofReduceBool|trustCompiler|axiom|unsafe|partial|implemented_by)\b|_native\.", clean)
+          if banned:
+              print(f"FAIL: BANNED TOKEN(S) in {fname}: {sorted(set(banned))}")
+              sys.exit(1)
+          PREPY
+            then
               FAIL=$((FAIL + 1))
               continue
             fi
@@ -38,74 +62,97 @@ jobs:
             echo "$OUT"
             if ! python3 - "$f" "$OUT" << 'PY'
           import pathlib, re, sys
+          from collections import Counter
           fname, out = sys.argv[1], sys.argv[2]
           src = pathlib.Path(fname).read_text(encoding="utf-8")
-          clean = re.sub(r"/-.*?-/", "", src, flags=re.S)
-          clean = re.sub(r"--.*", "", clean)
+          # Nested block comment & line comment stripper
+          chars, i, n, depth = [], 0, len(src), 0
+          while i < n:
+              if depth == 0 and src[i:i+2] == "--":
+                  j = src.find("\n", i)
+                  if j == -1: break
+                  i = j
+              elif src[i:i+2] == "/-":
+                  depth += 1; i += 2
+              elif depth > 0 and src[i:i+2] == "-/":
+                  depth -= 1; i += 2
+              elif depth == 0:
+                  chars.append(src[i]); i += 1
+              else:
+                  i += 1
+          clean = "".join(chars)
 
-          # Declared public theorems vs #print axioms outputs (1:1 check)
-          declared = re.findall(r"^(?:@\[[^\]]+\]\s*)?theorem\s+([A-Za-z_][A-Za-z0-9_']*)", clean, re.M)
+          # Anchored declaration matching covering public & private theorem/lemma
+          decl_pat = re.compile(
+              r"^\s*(?:@\[[^\]]+\]\s*)*((?:(?:private|protected|noncomputable)\s+)*)(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_']*)",
+              re.M,
+          )
+          public_declared, private_declared = [], []
+          for mods, tname in decl_pat.findall(clean):
+              if "private" in mods.split():
+                  private_declared.append(tname)
+              else:
+                  public_declared.append(tname)
+
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           # Normalize Lean 4.36.0 wrapped `#print axioms` lines
-          norm = []
-          buf = ""
-          in_br = False
+          norm, buf, in_br = [], "", False
           for raw in out.splitlines():
               s = raw.strip()
               if not in_br:
                   if "depends on axioms:" in s and "[" in s and "]" not in s:
-                      buf = s
-                      in_br = True
+                      buf = s; in_br = True
                   elif s.startswith("'") and s.endswith("'") and "depends on axioms" not in s:
                       buf = s
                   elif buf and ("depends on axioms:" in s or "does not depend on any axioms" in s):
-                      combined = buf + " " + s
-                      buf = ""
+                      combined = buf + " " + s; buf = ""
                       if "depends on axioms:" in combined and "[" in combined and "]" not in combined:
-                          buf = combined
-                          in_br = True
+                          buf = combined; in_br = True
                       else:
                           norm.append(combined)
                   else:
-                      if buf:
-                          norm.append(buf)
-                          buf = ""
+                      if buf: norm.append(buf); buf = ""
                       norm.append(s)
               else:
                   buf += " " + s
                   if "]" in s:
-                      norm.append(buf)
-                      buf = ""
-                      in_br = False
-          if buf:
-              norm.append(buf)
+                      norm.append(buf); buf = ""; in_br = False
+          if buf: norm.append(buf)
 
-          printed = []
+          printed_full = []
           for line in norm:
               m = re.search(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", line)
               if m:
-                  thm_short = m.group(1).split(".")[-1]
-                  printed.append(thm_short)
+                  full_name = m.group(1)
+                  printed_full.append(full_name)
                   axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
                   bad = axs - allowed
                   if bad:
-                      print(f"FAIL: NON-WHITELIST AXIOMS in {m.group(1)}: {sorted(bad)}")
+                      print(f"FAIL: NON-WHITELIST AXIOMS in {full_name}: {sorted(bad)}")
                       sys.exit(1)
               else:
                   m0 = re.search(r"'([^']+)'\s+does not depend on any axioms", line)
                   if m0:
-                      printed.append(m0.group(1).split(".")[-1])
+                      printed_full.append(m0.group(1))
 
-          if not printed:
+          if not printed_full:
               print("FAIL: MISSING #print axioms OUTPUT")
               sys.exit(1)
 
-          missing = [t for t in declared if t not in printed]
+          # Reject duplicate full names (no silent namespace masking)
+          full_dups = [k for k, v in Counter(printed_full).items() if v > 1]
+          if full_dups:
+              print(f"FAIL: DUPLICATE #print axioms entries in {fname}: {full_dups}")
+              sys.exit(1)
+
+          # Multiset 1:1 matching between public declarations and printed axiom entries
+          printed_short = [fn.rsplit(".", 1)[-1] for fn in printed_full]
+          missing = list((Counter(public_declared) - Counter(printed_short)).elements())
           if missing:
               print(f"FAIL: 1:1 #print axioms mismatch in {fname}; missing: {missing}")
               sys.exit(1)
 
-          print(f"1:1 AXIOM CHECK OK: {len(declared)} declared / {len(printed)} printed")
+          print(f"1:1 AXIOM CHECK OK: {len(public_declared)} declared / {len(printed_full)} printed (private helpers audited: {len(private_declared)})")
           PY
             then
               FAIL=$((FAIL + 1))
