@@ -547,3 +547,10 @@
   - **Truncation shift**: $\Delta u = -0.051566334877$, $\Delta \beta = -0.309768982133$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #91` `1fc875f`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R128 — Formal Monotonic Downward Shift of String-Tension Zeros (`YangMillsCenterSymmetry.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsCenterSymmetry.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
+  - `truncation_shift_strict_downward` (**Class A**): `0 < bump4 → s4 = s2 - bump4 → s4 < s2`.
+  - `su2_r127_truncation_zero_certs` (**Class F**, zero axioms): `10^12`-scaled `R127` chain `u_4* < u_2*` and `β_4* < 1.87 < β_2* < 2.2`.
+- **Status**: `CI-VERIFIED` (`CI #92`, `bab51aa`, `30s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, `[propext, Quot.sound]` / zero axioms).
+- **Honesty gate**: **«لم أثبت المسألة»**.
