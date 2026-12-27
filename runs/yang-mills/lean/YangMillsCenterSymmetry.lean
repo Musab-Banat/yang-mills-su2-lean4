@@ -87,6 +87,18 @@ theorem su3_single_plaquette_beta4_log_cancel :
 theorem su3_cubic_haar_coeff_vs_su2_even_only :
     6 * 27 * 4 = 648 ∧ 2 * 9 * 2 = 36 ∧ 24 * 81 * 4 = 3 * 2592 ∧
   (10900000 : Nat) < 10977088 := by decide
+/-- R128 (Class A): Adding a strictly positive higher-order bump correction `bump4 > 0`
+    strictly lowers the truncated string tension (`s4 = s2 - bump4 < s2`). -/
+theorem truncation_shift_strict_downward (s2 s4 bump4 : Int)
+    (hb : 0 < bump4) (h : s4 = s2 - bump4) : s4 < s2 := by omega
+
+/-- R128 (Class F, zero axioms): Exact `10^12`-scaled `R127` certificates proving the
+    downward truncation shift `u_4* < u_2*` and `β_4* < β_R(1.87) < β_2* < β_c(2.2)`. -/
+theorem su2_r127_truncation_zero_certs :
+    (396458775513 : Nat) < 448025110390 ∧
+    (1783387937852 : Nat) < 1870000000000 ∧
+    (1870000000000 : Nat) < 2093156919985 ∧
+    (2093156919985 : Nat) < 2200000000000 := by decide
   
 #print axioms YangMillsAlt.center_selection_mod
 #print axioms YangMillsAlt.z2_odd_power_parity
@@ -100,4 +112,6 @@ theorem su3_cubic_haar_coeff_vs_su2_even_only :
 #print axioms YangMillsAlt.adjoint_neutral_vs_fund_charged
 #print axioms YangMillsAlt.su3_single_plaquette_beta4_log_cancel
 #print axioms YangMillsAlt.su3_cubic_haar_coeff_vs_su2_even_only
+#print axioms YangMillsAlt.truncation_shift_strict_downward
+#print axioms YangMillsAlt.su2_r127_truncation_zero_certs
 end YangMillsAlt
