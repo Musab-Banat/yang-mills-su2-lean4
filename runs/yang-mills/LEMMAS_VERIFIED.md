@@ -554,3 +554,11 @@
   - `su2_r127_truncation_zero_certs` (**Class F**, zero axioms): `10^12`-scaled `R127` chain `u_4* < u_2*` and `β_4* < 1.87 < β_2* < 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #92`, `bab51aa`, `30s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, `[propext, Quot.sound]` / zero axioms).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R129 — 4D `SU(2)` Strong-Coupling `0++` Glueball Ratio $R_{0++}(\beta) = 4\sqrt{-\ln u_{1/2}(\beta)}$
+
+- **60-digit `Decimal` root-finding (`verify_ym_targets_r129.py`, residual `-1.881e-39`)**:
+  - Exact crossing with continuum benchmark `R_{0++} = 3.7`: **$u^* = e^{-0.855625} = 0.425017472134$**, **$\beta_{0++}^* = 1.950608907327$**.
+  - Sample values: `7.683016` (`β=0.1`), `4.777128` (`β=1.0`), `3.743236` (`β=1.9`), **`3.502773 < 3.7`** (`β_c=2.2`).
+  - **Combined `R127`–`R129` ordering**: `β_4* (1.7834) < β_R (1.90) < β_{0++}* (1.9506) < β_2* (2.0932) < β_c (2.20)`.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #92` `bab51aa`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
