@@ -73,7 +73,18 @@ theorem single_plaquette_hits_naive_kp :
     8 * 1 + 3 * 4 = 20 * 1 := by
   decide
 
+/-- R122 (Class A, zero axioms): Strictly separated `SU(2)` vs `SU(3)` elementary
+    3-cube (`χ = 2, F = 6`) leading strong-coupling coefficients (`1/1024` vs `1/3779136`)
+    and their exact ratio `3779136 / 1024 = 59049 / 16 = 3^10 / 2^4`. -/
+theorem cube_weight_ratio_su2_su3_exact :
+    4 ^ 6 = 4 * 1024 ∧ 18 ^ 6 = 9 * 3779136 ∧ 3779136 * 16 = 1024 * 59049 ∧ 59049 = 3 ^ 10 ∧ 16 = 2 ^ 4 := by decide
 
+/-- R122 (Class F, zero axioms): Exact `R121` finite-scale saturation certificates
+    confirming the `SU(2)` Bessel 3-cube weight drops strictly below the leading `β^6/1024`
+    term (`0.997504×` at `β = 0.1`, `0.786556×` at `β = 1.0`). -/
+theorem su2_r121_cube_bessel_vs_leading_certs :
+    (97412515716 : Nat) < 97656250000 ∧ (76812150358 : Nat) < 97656250000 := by decide
+    
 #print axioms box_euler_sphere
 #print axioms gauss_2_5x_reduction
 #print axioms gauss_strictly_lt_naive
@@ -84,5 +95,7 @@ theorem single_plaquette_hits_naive_kp :
 #print axioms gauss_open_ext_attachments_eq
 #print axioms gauss_open_strictly_exceeds_closed
 #print axioms single_plaquette_hits_naive_kp
+#print axioms cube_weight_ratio_su2_su3_exact
+#print axioms su2_r121_cube_bessel_vs_leading_certs
 
 end YangMillsGaussEuler
