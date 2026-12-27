@@ -594,3 +594,9 @@
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #94` `21c4483`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
   
+## R134 — Formal Scaling Plateau Impossibility & Drift Certs (`YangMillsContinuumGapLimit.lean`)
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsContinuumGapLimit.lean` (`17/17` public theorems with 1:1 `#print axioms` audit).
+- `no_scaling_plateau_if_strict_drift` (**Class A**): `r1 < r2 → r1 ≠ r2`.
+- `su2_r133_scaling_drift_certs` (**Class F**, zero axioms): `10^6`-scaled `R133` strict drift chain across `β ∈ {2.0, 2.2, 2.5, 2.7}` and `> 3.19×` across `[2.2, 2.7]`.
+- **Status**: `CI-VERIFIED` (`CI #95`, `4e6191a`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 17 declared / 17 printed`, `[propext, Quot.sound]` / zero axioms).
+- **Honesty gate**: **«لم أثبت المسألة»**.
