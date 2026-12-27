@@ -146,11 +146,13 @@ theorem kp_golden_poly_strict_mono (p1 q1 p2 q2 : Nat)
   have hlhs : (p1 * p1 + p1 * q1) * (q2 * q2) =
       (p1 * q2) * (p1 * q2) + (p1 * q2) * (q1 * q2) := by
     rw [Nat.add_mul]
-    exact congrArg₂ Nat.add (by ac_rfl) (by ac_rfl)
+    rw [show p1 * p1 * (q2 * q2) = (p1 * q2) * (p1 * q2) by ac_rfl]
+    rw [show p1 * q1 * (q2 * q2) = (p1 * q2) * (q1 * q2) by ac_rfl]
   have hrhs : (p2 * p2 + p2 * q2) * (q1 * q1) =
       (p2 * q1) * (p2 * q1) + (p2 * q1) * (q1 * q2) := by
     rw [Nat.add_mul]
-    exact congrArg₂ Nat.add (by ac_rfl) (by ac_rfl)
+    rw [show p2 * p2 * (q1 * q1) = (p2 * q1) * (p2 * q1) by ac_rfl]
+    rw [show p2 * q2 * (q1 * q1) = (p2 * q1) * (q1 * q2) by ac_rfl]
   rw [hlhs, hrhs]
   have hq12 : 0 < q1 * q2 := Nat.mul_pos hq1 hq2
   have hbpos : 0 < p2 * q1 := Nat.lt_of_le_of_lt (Nat.zero_le _) hlt
