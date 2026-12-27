@@ -585,3 +585,12 @@
   - `su2_su3_r131_twoloop_prefactor_certs` (**Class F**, zero axioms): `10^6`-scaled `R131` prefactor bounds for `SU(2)` (`β_c=2.2`, `β=4.0`) and `SU(3)` (`β=6.0`).
 - **Status**: `CI-VERIFIED` (`CI #94`, `21c4483`, `27s`, `33/33`, **zero axioms** on both new theorems; minor cosmetic note: CI regex saw `11 declared / 13 printed` due to 4 leading spaces before `theorem`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R133 — Quantitative Failure of 2-Loop Scaling for Bare 4D `SU(2)` Strong-Coupling String Tension
+
+- **60-digit `Decimal` check (`verify_ym_targets_r133.py`)**:
+  - Ratio $R_{\text{scale}}(\beta) = \sqrt{\sigma_0(\beta)} / (a_{\text{2-loop}}(\beta)\Lambda_L)$ rises monotonically with **no plateau**:
+    - `β=2.0`: `73.159101`, `β=2.2`: `115.260890`, `β=2.5`: `230.419103`, `β=2.7`: **`367.929657`**.
+  - **Drift factor across `[2.2, 2.7]`**: **`3.192147×`** (proves algebraic decay of bare $\sigma_0$ cannot match exponential asymptotic freedom $e^{-3\pi^2\beta/11}$).
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #94` `21c4483`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
+  
