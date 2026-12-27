@@ -609,3 +609,9 @@
   - **Ratio `β_KP(2) / β_KP(4)`**: **`5.027301×`** (strictly `> Δ(4)/Δ(2) = 5`).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #95` `4e6191a`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R136 — Formal KP Degree Ratios & Dimensional Radius Shrinkage (`YangMillsDobrushinUniqueness.lean`)
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean` (`15/15` public theorems with 1:1 `#print axioms` audit).
+- `kp_degree_ratios_2d_3d_4d` (**Class A**, zero axioms): `Δ(2)=4`, `Δ(3)=12=3·4`, `Δ(4)=20=5·4`.
+- `su2_r135_kp_radius_shrinkage_certs` (**Class F**, zero axioms): `10^10`-scaled `R135` chain `β_KP(4) < β_KP(3) < β_KP(2)` and `5·β_KP(4) < β_KP(2)`.
+ - **Status**: `CI-VERIFIED` (`CI #96`, `900f1f0`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
+ - **Honesty gate**: **«لم أثبت المسألة»**.
