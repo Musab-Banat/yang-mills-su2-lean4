@@ -539,3 +539,11 @@
   - `su2_r125_roughening_bump_certs` (**Class F**, zero axioms): `10^10`-scaled `R125` certificates confirming positivity at `β=1.5` and breakdown at `β_R=1.9` and `β_c=2.2`.
 - **Status**: `CI-VERIFIED` (`CI #91`, `1fc875f`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, `[propext, Quot.sound]` / zero axioms).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R127 — Exact Zeros of 4D `SU(2)` $O(u^2)$ and $O(u^4)$ Bump-Truncated String Tension
+
+- **60-digit `Decimal` root-finding (`verify_ym_targets_r127.py`, residuals `~1.7e-37`)**:
+  - **$O(u^2)$ zero** (`-ln u - 4 u^2 = 0`): **$u_2^* = 0.448025110390$**, **$\beta_2^* = 2.093156919985$** (between `β_R ≈ 1.9` and `β_c = 2.2`).
+  - **$O(u^4)$ zero** (`-ln u - 4 u^2 - 12 u^4 = 0`): **$u_4^* = 0.396458775513$**, **$\beta_4^* = 1.783387937852$** (drops strictly below `β_R ≈ 1.87–1.90`).
+  - **Truncation shift**: $\Delta u = -0.051566334877$, $\Delta \beta = -0.309768982133$.
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #91` `1fc875f`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
