@@ -532,3 +532,10 @@
     - **`β_c = 2.2`**: **`σ_bump = -0.6546531142 < 0`** (`bump / σ_0 = 1.853704`)
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #90` `c93533e`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R126 — Formal 4D `SU(2)` String-Tension Roughening Bump Breakdown (`YangMillsStringTension.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
+  - `truncated_sigma_breaks_positivity` (**Class A**): `s0 < bump → s0 - bump < 0`.
+  - `su2_r125_roughening_bump_certs` (**Class F**, zero axioms): `10^10`-scaled `R125` certificates confirming positivity at `β=1.5` and breakdown at `β_R=1.9` and `β_c=2.2`.
+- **Status**: `CI-VERIFIED` (`CI #91`, `1fc875f`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, `[propext, Quot.sound]` / zero axioms).
+- **Honesty gate**: **«لم أثبت المسألة»**.
