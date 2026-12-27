@@ -53,6 +53,7 @@ theorem kp_naive_fails_beta_2_to_100 :
     (10000000000 : Nat) < 34167412333 ∧
     (10000000000 : Nat) < 39401515200 := by
   decide
+
 /-- R104 (Class A): Monotonicity of failure below the 4D polymer-entropy barrier `κ_4D`. -/
 theorem balaban_entropy_failure_monotone (E1 E2 kappa : Int)
     (h1 : E1 < kappa) (h2 : E2 ≤ E1) :
@@ -114,7 +115,7 @@ theorem su2_r139_polymer_crossover_certs :
     (45000000 : Nat) < 45894834 ∧
     (129731 : Nat) < 184976 ∧
     (184976 : Nat) < 381571 := by decide
-    
+
 #print axioms YangMillsKPThreshold.kp_incidences_4d_exact
 #print axioms YangMillsKPThreshold.kp_activity_ratio_exact
 #print axioms YangMillsKPThreshold.kp_gauss_strictly_larger_activity
@@ -125,11 +126,42 @@ theorem su2_r139_polymer_crossover_certs :
 
 #print axioms YangMillsKPThreshold.balaban_entropy_failure_monotone
 #print axioms YangMillsKPThreshold.su2_r103_balaban_below_ln7_at_beta12
+
 #print axioms YangMillsKPThreshold.kp_plaquette_degree_general
 #print axioms YangMillsKPThreshold.su2_r115_kp_golden_gap_certs
+
 #print axioms YangMillsKPThreshold.glueball_ratio_exponent_exact
 #print axioms YangMillsKPThreshold.su2_r127_r129_combined_ordering
+
 #print axioms YangMillsKPThreshold.rooted_c3_explosion_2d_3d_4d
 #print axioms YangMillsKPThreshold.su2_r139_polymer_crossover_certs
+
+/-- R141-MAINT (Class A): Strict monotonicity of the cleared-denominator KP golden-ratio
+    polynomial `f(r) = r² + r` on positive rationals `p1/q1 < p2/q2`.
+    Note: `β_R = 1.90` in `su2_r127_r129_combined_ordering` is unified with `R128`'s
+    `β_R = 1.87` over `[1.87, 1.90]` in `YangMillsStringTension.su2_roughening_interval_ordering`. -/
+theorem kp_golden_poly_strict_mono (p1 q1 p2 q2 : Nat)
+    (hq1 : 0 < q1) (hq2 : 0 < q2) (hlt : p1 * q2 < p2 * q1) :
+    (p1 * p1 + p1 * q1) * (q2 * q2) < (p2 * p2 + p2 * q2) * (q1 * q1) := by
+  have hlhs : (p1 * p1 + p1 * q1) * (q2 * q2) =
+      (p1 * q2) * (p1 * q2) + (p1 * q2) * (q1 * q2) := by
+    rw [Nat.add_mul]
+    exact congrArg₂ Nat.add (by ac_rfl) (by ac_rfl)
+  have hrhs : (p2 * p2 + p2 * q2) * (q1 * q1) =
+      (p2 * q1) * (p2 * q1) + (p2 * q1) * (q1 * q2) := by
+    rw [Nat.add_mul]
+    exact congrArg₂ Nat.add (by ac_rfl) (by ac_rfl)
+  rw [hlhs, hrhs]
+  have hq12 : 0 < q1 * q2 := Nat.mul_pos hq1 hq2
+  have hbpos : 0 < p2 * q1 := Nat.lt_of_le_of_lt (Nat.zero_le _) hlt
+  have hsq : (p1 * q2) * (p1 * q2) < (p2 * q1) * (p2 * q1) :=
+    Nat.lt_of_le_of_lt
+      (Nat.mul_le_mul_left (p1 * q2) (Nat.le_of_lt hlt))
+      (Nat.mul_lt_mul_of_pos_right hlt hbpos)
+  have hlin : (p1 * q2) * (q1 * q2) < (p2 * q1) * (q1 * q2) :=
+    Nat.mul_lt_mul_of_pos_right hlt hq12
+  exact Nat.add_lt_add hsq hlin
+
+#print axioms YangMillsKPThreshold.kp_golden_poly_strict_mono
 
 end YangMillsKPThreshold

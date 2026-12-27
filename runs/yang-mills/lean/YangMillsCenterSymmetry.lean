@@ -75,31 +75,36 @@ theorem adjoint_neutral_vs_fund_charged :
     2 % 2 = 0 ∧ 1 % 2 = 1 ∧ 2 % 2 ≠ 1 % 2 ∧
     (1 + 2 * 1) % 3 = 0 ∧ (1 + 2 * 0) % 3 = 1 ∧ (0 + 2 * 1) % 3 = 2 := by
   decide
-  /-- R114 (Class A, zero axioms): Exact single-plaquette `SU(3)` Haar-moment identities:
+
+/-- R114 (Class A, zero axioms): Exact single-plaquette `SU(3)` Haar-moment identities:
     - `β^4` log cancellation: `c4 - c2^2 / 2 = 0`, cleared as `2 * (36 * 36) = 2592`.
     - Derivative of `β^3 / 648` yields `β^2 / 216`, cleared as `3 * 216 = 648`.
     - Ratio of quadratic to linear coefficient in `⟨P⟩^(3)` is `1/12` (`18 * 12 = 216`). -/
 theorem su3_single_plaquette_beta4_log_cancel :
-    2 * (36 * 36) = 2592 ∧ 3 * 216 = 648 ∧ 18 * 12 = 216 := by decide
+    2 * (36 * 36) = 2592 ∧ 3 * 216 = 648 ∧ 18 * 12 = 216 := by
+  decide
+
 /-- R114 (Class F, zero axioms): Exact `SU(3)` cubic Haar denominator `6 * 27 * 4 = 648`
     (nonzero due to `det U = 1`, absent in `SU(2)`) and `R113` `β = 1.0` partition ratio
-   `Z1_SU2(1.0) / Z1_SU3(1.0) > 1.09` (`10977088 > 10900000`). -/
+    `Z1_SU2(1.0) / Z1_SU3(1.0) > 1.09` (`10977088 > 10900000`). -/
 theorem su3_cubic_haar_coeff_vs_su2_even_only :
     6 * 27 * 4 = 648 ∧ 2 * 9 * 2 = 36 ∧ 24 * 81 * 4 = 3 * 2592 ∧
-  (10900000 : Nat) < 10977088 := by decide
+    (10900000 : Nat) < 10977088 := by
+  decide
+
 /-- R128 (Class A): Adding a strictly positive higher-order bump correction `bump4 > 0`
     strictly lowers the truncated string tension (`s4 = s2 - bump4 < s2`). -/
 theorem truncation_shift_strict_downward (s2 s4 bump4 : Int)
     (hb : 0 < bump4) (h : s4 = s2 - bump4) : s4 < s2 := by omega
 
 /-- R128 (Class F, zero axioms): Exact `10^12`-scaled `R127` certificates proving the
-    downward truncation shift `u_4* < u_2*` and `β_4* < β_R(1.87) < β_2* < β_c(2.2)`. -/
+    downward truncation shift `u_4* < u_2*` and `β_4* < β_R(1.87) < β_2* < β_c(2.2)` (unified with `R130`'s `β_R = 1.90` over `[1.87, 1.90]` in `YangMillsStringTension.su2_roughening_interval_ordering`). -/
 theorem su2_r127_truncation_zero_certs :
     (396458775513 : Nat) < 448025110390 ∧
     (1783387937852 : Nat) < 1870000000000 ∧
     (1870000000000 : Nat) < 2093156919985 ∧
     (2093156919985 : Nat) < 2200000000000 := by decide
-  
+
 #print axioms YangMillsAlt.center_selection_mod
 #print axioms YangMillsAlt.z2_odd_power_parity
 #print axioms YangMillsAlt.z2_even_power_parity
@@ -110,8 +115,11 @@ theorem su2_r127_truncation_zero_certs :
 #print axioms YangMillsAlt.zn_center_charge_product_mod
 #print axioms YangMillsAlt.coprime_nality_separation
 #print axioms YangMillsAlt.adjoint_neutral_vs_fund_charged
+
 #print axioms YangMillsAlt.su3_single_plaquette_beta4_log_cancel
 #print axioms YangMillsAlt.su3_cubic_haar_coeff_vs_su2_even_only
+
 #print axioms YangMillsAlt.truncation_shift_strict_downward
 #print axioms YangMillsAlt.su2_r127_truncation_zero_certs
+
 end YangMillsAlt

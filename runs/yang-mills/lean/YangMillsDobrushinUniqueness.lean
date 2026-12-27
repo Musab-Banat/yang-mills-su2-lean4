@@ -238,7 +238,6 @@ theorem dobrushin_pade_mass_lb_ge_std : Statement_DobrushinPadeMassLB := by
   rw [hcomm] at hmul
   exact hmul
 
-
 theorem dobrushin_4d_neighbor_count_18 : Statement_Dobrushin4DNeighborCount := by
   exact ⟨fun d => by omega, by decide⟩
 
@@ -255,6 +254,7 @@ theorem double_cube_dominance_su3_9x_su2 :
     the leading `4/β² = 0.826446` approximation drops strictly below `1`. -/
 theorem su2_r123_double_cube_crossover_cert :
     (826446 : Nat) < 1000000 ∧ (1000000 : Nat) < 1158798 := by decide
+
 /-- R136 (Class A, zero axioms): Exact plaquette adjacency degrees `Δ(d) = 8d - 12`
     in `2D`, `3D`, `4D` and exact ratios `Δ(3) = 3 * Δ(2)` and `Δ(4) = 5 * Δ(2)`. -/
 theorem kp_degree_ratios_2d_3d_4d :
@@ -268,6 +268,46 @@ theorem su2_r135_kp_radius_shrinkage_certs :
     (735924895 : Nat) < 1227033846 ∧
     (1227033846 : Nat) < 3699716088 ∧
     5 * (735924895 : Nat) < 3699716088 := by decide
+
+/-- R141-MAINT (Class A): Explicit geometric lattice representation of a directed
+    positive-orientation unit link on `ℤ⁴` with origin `(x0, x1, x2, x3)` and axis `dir`. -/
+structure Link4D where
+  x0 : Int
+  x1 : Int
+  x2 : Int
+  x3 : Int
+  dir : Nat
+  deriving DecidableEq
+
+/-- Canonical base link `(0,0,0,0) → (1,0,0,0)` on `ℤ⁴`. -/
+def baseLink4D : Link4D := ⟨0, 0, 0, 0, 0⟩
+
+/-- The 3 remaining links of the plaquette spanned by `baseLink4D` and `±e_ν` (`ν ∈ {1,2,3}`). -/
+def basePlaquetteNeighbors (sgn : Bool) (ν : Nat) : List Link4D :=
+  let s : Int := if sgn then 1 else -1
+  let d1 : Int := if ν = 1 then s else 0
+  let d2 : Int := if ν = 2 then s else 0
+  let d3 : Int := if ν = 3 then s else 0
+  if sgn then
+    [⟨0, d1, d2, d3, 0⟩, ⟨0, 0, 0, 0, ν⟩, ⟨1, 0, 0, 0, ν⟩]
+  else
+    [⟨0, d1, d2, d3, 0⟩, ⟨0, d1, d2, d3, ν⟩, ⟨1, d1, d2, d3, ν⟩]
+
+/-- All 18 adjacent links sharing a plaquette with `baseLink4D` on `ℤ⁴`. -/
+def lattice4dLinkNeighbors18 : List Link4D :=
+  basePlaquetteNeighbors true 1 ++ basePlaquetteNeighbors false 1 ++
+  basePlaquetteNeighbors true 2 ++ basePlaquetteNeighbors false 2 ++
+  basePlaquetteNeighbors true 3 ++ basePlaquetteNeighbors false 3
+
+/-- R141-MAINT (Class A): Geometric proof on `ℤ⁴` that the 18 links sharing a
+    plaquette with the canonical unit link `(0,0,0,0) → (1,0,0,0)` are pairwise
+    distinct (`Nodup`), have exact count `18`, and exclude the base link itself. -/
+theorem lattice4d_link_neighbors_18_nodup :
+    lattice4dLinkNeighbors18.length = 18 ∧
+    lattice4dLinkNeighbors18.Nodup ∧
+    baseLink4D ∉ lattice4dLinkNeighbors18 := by
+  decide
+
 end YangMillsDobrushinUniqueness
 
 -- ============================================================================
@@ -288,3 +328,4 @@ end YangMillsDobrushinUniqueness
 #print axioms YangMillsDobrushinUniqueness.su2_r123_double_cube_crossover_cert
 #print axioms YangMillsDobrushinUniqueness.kp_degree_ratios_2d_3d_4d
 #print axioms YangMillsDobrushinUniqueness.su2_r135_kp_radius_shrinkage_certs
+#print axioms YangMillsDobrushinUniqueness.lattice4d_link_neighbors_18_nodup

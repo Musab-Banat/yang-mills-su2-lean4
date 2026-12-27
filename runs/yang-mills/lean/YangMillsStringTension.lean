@@ -144,4 +144,62 @@ theorem su2_r137_unified_8bound_chain :
 #print axioms kp4_crossover_gap_bracket_29_30
 #print axioms su2_r137_unified_8bound_chain
 
+/-- R141-MAINT (Class A): Strict antitonicity (cleared-denominator monotonicity of
+    the complementary positive terms) of the `O(u^4)` string-tension upper bound
+    on positive rationals `0 < p1/q1 < p2/q2`. -/
+theorem string_tension_u4_upper_strict_anti (p1 q1 p2 q2 : Nat)
+    (hp1 : 0 < p1) (hq1 : 0 < q1) (hp2 : 0 < p2) (hq2 : 0 < q2)
+    (hlt : p1 * q2 < p2 * q1) :
+    p1 * q1 ^ 4 * q2 ^ 5 + 4 * p1 ^ 5 * p2 * q2 ^ 4 <
+    p2 * q1 ^ 5 * q2 ^ 4 + 4 * p1 * p2 ^ 5 * q1 ^ 4 := by
+  have h1l : p1 * q1 ^ 4 * q2 ^ 5 = (p1 * q2) * (q1 ^ 4 * q2 ^ 4) := by
+    rw [show q2 ^ 5 = q2 ^ 4 * q2 from Nat.pow_succ q2 4]
+    ac_rfl
+  have h1r : p2 * q1 ^ 5 * q2 ^ 4 = (p2 * q1) * (q1 ^ 4 * q2 ^ 4) := by
+    rw [show q1 ^ 5 = q1 ^ 4 * q1 from Nat.pow_succ q1 4]
+    ac_rfl
+  have hqpos : 0 < q1 ^ 4 * q2 ^ 4 :=
+    Nat.mul_pos (Nat.pow_pos hq1) (Nat.pow_pos hq2)
+  have hterm1 : p1 * q1 ^ 4 * q2 ^ 5 < p2 * q1 ^ 5 * q2 ^ 4 := by
+    rw [h1l, h1r]
+    exact Nat.mul_lt_mul_of_pos_right hlt hqpos
+  have ha_lt_b : ∀ a b : Nat, a < b → a * a < b * b := fun a b hab => by
+    have hb : 0 < b := Nat.lt_of_le_of_lt (Nat.zero_le _) hab
+    exact Nat.lt_of_le_of_lt
+      (Nat.mul_le_mul_left a (Nat.le_of_lt hab))
+      (Nat.mul_lt_mul_of_pos_right hab hb)
+  have hpow4 : ∀ x : Nat, x ^ 4 = (x * x) * (x * x) := fun x => by
+    rw [show x ^ 4 = x ^ 3 * x from Nat.pow_succ x 3,
+        show x ^ 3 = x ^ 2 * x from Nat.pow_succ x 2,
+        show x ^ 2 = x * x from by rw [Nat.pow_succ, Nat.pow_succ, Nat.pow_zero, Nat.one_mul]]
+    ac_rfl
+  have h4 : (p1 * q2) ^ 4 < (p2 * q1) ^ 4 := by
+    rw [hpow4 (p1 * q2), hpow4 (p2 * q1)]
+    exact ha_lt_b _ _ (ha_lt_b _ _ hlt)
+  have h2l : 4 * p1 ^ 5 * p2 * q2 ^ 4 = (4 * p1 * p2) * (p1 * q2) ^ 4 := by
+    rw [Nat.mul_pow, show p1 ^ 5 = p1 * p1 ^ 4 by rw [Nat.pow_succ, Nat.mul_comm]]
+    ac_rfl
+  have h2r : 4 * p1 * p2 ^ 5 * q1 ^ 4 = (4 * p1 * p2) * (p2 * q1) ^ 4 := by
+    rw [Nat.mul_pow, show p2 ^ 5 = p2 * p2 ^ 4 by rw [Nat.pow_succ, Nat.mul_comm]]
+    ac_rfl
+  have hcpos : 0 < 4 * p1 * p2 :=
+    Nat.mul_pos (Nat.mul_pos (by decide : 0 < 4) hp1) hp2
+  have hterm2 : 4 * p1 ^ 5 * p2 * q2 ^ 4 < 4 * p1 * p2 ^ 5 * q1 ^ 4 := by
+    rw [h2l, h2r]
+    exact Nat.mul_lt_mul_of_pos_left h4 hcpos
+  exact Nat.add_lt_add hterm1 hterm2
+
+/-- R141-MAINT (Class A): Unified `10^12`-scaled roughening-interval ordering
+    reconciling `R128` (`β_R = 1.87`, `YangMillsCenterSymmetry.lean`) and `R130`
+    (`β_R = 1.90`, `YangMillsKPThreshold.lean`) over the unified interval
+    `β_R ∈ [1.87, 1.90]`. -/
+theorem su2_roughening_interval_ordering (bR : Nat)
+    (hlo : 1870000000000 ≤ bR) (hhi : bR ≤ 1900000000000) :
+    1783387937852 < bR ∧ bR < 1950608907327 ∧
+    1950608907327 < 2093156919985 ∧ 2093156919985 < 2200000000000 := by
+  omega
+
+#print axioms string_tension_u4_upper_strict_anti
+#print axioms su2_roughening_interval_ordering
+
 end YangMillsStringTension
