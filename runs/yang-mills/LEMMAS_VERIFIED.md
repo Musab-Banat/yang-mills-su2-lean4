@@ -643,3 +643,10 @@
   - **Ratio `c_3(4) / c_3(2)`**: **`458 / 18 = 25.4444×`** at crossover `u_half(2.2) = 0.4644790253`.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #97` `ad87c34`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R140 — Formal Rooted 3-Plaquette Polymer Explosion (`YangMillsKPThreshold.lean`)
+
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsKPThreshold.lean` (`15/15` public theorems with 1:1 `#print axioms` audit).
+  - `rooted_c3_explosion_2d_3d_4d` (**Class A**, zero axioms): `18 < 158 < 458` and `25 · 18 < 458 < 26 · 18`.
+  - `su2_r139_polymer_crossover_certs` (**Class F**, zero axioms): `10^6`-scaled `R139` chain at `β_c = 2.2` (`c_3(4)·u_c^3 > 45`).
+- **Status**: `CI-VERIFIED` (`CI #98`, `c10baab`, `37s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
+- **Honesty gate**: **«لم أثبت المسألة»**.
