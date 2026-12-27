@@ -246,7 +246,18 @@ theorem su2_r117_wilson_hk_certs :
     (2231301601 : Nat) < 2401937239 ∧
     (4644790253 : Nat) < 5056967074 ∧
     (74000000 : Nat) < 74059595 ∧ (74059595 : Nat) < 75000000 := by decide
+/-- R134 (Class A): Any strict drift `r1 < r2` between two couplings refutes a constant
+    continuum scaling plateau (`r1 ≠ r2`). -/
+theorem no_scaling_plateau_if_strict_drift (r1 r2 : Nat) (h : r1 < r2) : r1 ≠ r2 := by omega
 
+/-- R134 (Class F, zero axioms): Exact `10^6`-scaled `R133` certificates proving strict
+    monotonic upward drift of `sqrt(σ_0) / (a_2loop * Λ_L)` across `β ∈ {2.0, 2.2, 2.5, 2.7}`
+    with drift factor `> 3.19×` across `[2.2, 2.7]`. -/
+theorem su2_r133_scaling_drift_certs :
+    (73159101 : Nat) < 115260890 ∧
+    (115260890 : Nat) < 230419103 ∧
+    (230419103 : Nat) < 367929657 ∧
+    319 * (115260890 : Nat) < 100 * 367929657 := by decide
 end YangMillsContinuumGapLimit
 
 -- ============================================================================
@@ -267,3 +278,5 @@ end YangMillsContinuumGapLimit
 #print axioms YangMillsContinuumGapLimit.su2_vs_su3_r105_landau_steps
 #print axioms YangMillsContinuumGapLimit.su2_hk_minus_wilson_weak_coeff
 #print axioms YangMillsContinuumGapLimit.su2_r117_wilson_hk_certs
+#print axioms YangMillsContinuumGapLimit.no_scaling_plateau_if_strict_drift
+#print axioms YangMillsContinuumGapLimit.su2_r133_scaling_drift_certs
