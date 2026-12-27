@@ -615,3 +615,16 @@
 - `su2_r135_kp_radius_shrinkage_certs` (**Class F**, zero axioms): `10^10`-scaled `R135` chain `β_KP(4) < β_KP(3) < β_KP(2)` and `5·β_KP(4) < β_KP(2)`.
  - **Status**: `CI-VERIFIED` (`CI #96`, `900f1f0`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
  - **Honesty gate**: **«لم أثبت المسألة»**.
+## R137 — Unified 4D `SU(2)` Rigorous-Bound Gap Table vs Crossover `β_c = 2.2`
+
+- **60-digit `Decimal` synthesis (`verify_ym_targets_r137.py`)**: 8 strictly ordered verified bounds below `β_c = 2.2`:
+  - `KP_golden_R115`: `0.0151480118` (**`145.2336×`**)
+  - `KP_naive_4D_R135`: `0.0700866149` (**`31.3897×`**)
+  - `KP_opt_4D_R135`: `0.0735924895` (**`29.8944×`**)
+  - `char_root_R119`: `0.2226808855` (**`9.8796×`**)
+  - `beta_4_star_R129`: `1.7833879379` (**`1.2336×`**)
+  - `beta_R_R127`: `1.9000000000` (**`1.1579×`**)
+  - `beta_0pp_star_R127`: `1.9506089073` (**`1.1279×`**)
+  - `beta_2_star_R129`: `2.0931569200` (**`1.0510×`**)
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #96` `900f1f0`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
