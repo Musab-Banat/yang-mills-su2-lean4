@@ -628,3 +628,9 @@
   - `beta_2_star_R129`: `2.0931569200` (**`1.0510×`**)
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #96` `900f1f0`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+## R138 — Formal Unified 8-Bound Chain & `29–30×` `KP_opt(4)` Bracket (`YangMillsStringTension.lean`)
+- **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`15/15` public theorems with 1:1 `#print axioms` audit).
+- `kp4_crossover_gap_bracket_29_30` (**Class A**, zero axioms): `29 · β_KP(4) < β_c < 30 · β_KP(4)`.
+- `su2_r137_unified_8bound_chain` (**Class F**, zero axioms): all 8 verified `R137` bounds strictly ordered below `β_c = 2.2`.
+- **Status**: `CI-VERIFIED` (`CI #97`, `ad87c34`, `38s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
+- **Honesty gate**: **«لم أثبت المسألة»**.
