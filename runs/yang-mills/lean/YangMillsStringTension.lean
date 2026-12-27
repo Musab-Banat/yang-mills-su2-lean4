@@ -104,6 +104,24 @@ theorem su2_r125_roughening_bump_certs :
     (8757384340 : Nat) < 10553698058 ∧
     (7668388772 : Nat) < 14214919914 := by decide
 
+/-- R138 (Class A, zero axioms): Exact `10^10`-scaled bracket between `4D SU(2)`
+    optimal Kotecký–Preiss radius `β_KP(4) = 0.0735924895` and crossover `β_c = 2.2`:
+    `29 * β_KP(4) < β_c < 30 * β_KP(4)`. -/
+theorem kp4_crossover_gap_bracket_29_30 :
+    29 * (735924895 : Nat) < 22000000000 ∧ 22000000000 < 30 * (735924895 : Nat) := by decide
+
+/-- R138 (Class F, zero axioms): Unified `10^10`-scaled `R137` strict ordering chain
+    of all 8 verified `4D SU(2)` bounds below crossover `β_c = 2.2`. -/
+theorem su2_r137_unified_8bound_chain :
+    (151480118 : Nat) < 700866149 ∧
+    (700866149 : Nat) < 735924895 ∧
+    (735924895 : Nat) < 2226808855 ∧
+    (2226808855 : Nat) < 17833879379 ∧
+    (17833879379 : Nat) < 19000000000 ∧
+    (19000000000 : Nat) < 19506089073 ∧
+    (19506089073 : Nat) < 20931569200 ∧
+    (20931569200 : Nat) < 22000000000 := by decide
+
 #print axioms su2_rf_denominator
 #print axioms su3_rf_denominator
 #print axioms sun_denom_gt_su2_denom
@@ -122,5 +140,8 @@ theorem su2_r125_roughening_bump_certs :
 
 #print axioms truncated_sigma_breaks_positivity
 #print axioms su2_r125_roughening_bump_certs
+
+#print axioms kp4_crossover_gap_bracket_29_30
+#print axioms su2_r137_unified_8bound_chain
 
 end YangMillsStringTension
