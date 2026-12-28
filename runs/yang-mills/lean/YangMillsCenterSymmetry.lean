@@ -122,4 +122,58 @@ theorem su2_r127_truncation_zero_certs :
 #print axioms YangMillsAlt.truncation_shift_strict_downward
 #print axioms YangMillsAlt.su2_r127_truncation_zero_certs
 
+/-- R143 (Class A, local — pending CI): For every higher `SU(2)` representation
+    with `k = 2j ≥ 2`, the exact quadratic Casimir ratio `C_2(j)/C_2(1/2) = k(k+2)/3`
+    strictly exceeds the naive strong-coupling index `k` (`3*k < k*(k+2)`). -/
+theorem su2_casimir_ratio_gt_index (k : Nat) (hk : 2 ≤ k) :
+    3 * k < k * (k + 2) := by
+  have h1 : 3 < k + 2 := by omega
+  have h2 : k * 3 < k * (k + 2) := Nat.mul_lt_mul_of_pos_left h1 (by omega : 0 < k)
+  rw [Nat.mul_comm 3 k]
+  exact h2
+
+#print axioms YangMillsAlt.su2_casimir_ratio_gt_index
+
+/-- R144 (Class A, local — pending CI): Exact strict convexity of the `SU(2)` quadratic
+    Casimir sequence `f(k) = k(k+2)` (`k = 2j`): the second finite difference equals `2`
+    identically for all `k : Nat`. -/
+theorem su2_casimir_second_diff_eq_two (k : Nat) :
+    (k + 2) * (k + 4) + k * (k + 2) = 2 * ((k + 1) * (k + 3)) + 2 := by
+  simp only [Nat.add_mul, Nat.mul_succ, Nat.mul_zero, Nat.zero_add]
+  omega
+
+#print axioms YangMillsAlt.su2_casimir_second_diff_eq_two
+
+/-- R145 (Class A, local — pending CI): Exact cleared-denominator iff condition for
+    the fundamental representation (`k = 1`, weight `4 u_1²`) to strictly overtake
+    the trivial representation (`k = 0`, weight `1`) in the single-plaquette `SU(2)`
+    Haar `L²` Parseval norm (`u_1 = p/q > 1/2`). -/
+theorem su2_parseval_k1_gt_k0_iff (p q : Nat) :
+    q * q < 4 * (p * p) ↔ q < 2 * p := by
+  have heq : 4 * (p * p) = (2 * p) * (2 * p) := by
+    rw [show (4 : Nat) = 2 * 2 from rfl]
+    ac_rfl
+  rw [heq]
+  constructor
+  · intro h
+    exact Nat.lt_of_not_ge fun hge =>
+      Nat.not_lt_of_ge (Nat.mul_le_mul hge hge) h
+  · intro h
+    have hpos : 0 < 2 * p := Nat.lt_of_le_of_lt (Nat.zero_le _) h
+    exact Nat.lt_of_le_of_lt
+      (Nat.mul_le_mul_left q (Nat.le_of_lt h))
+      (Nat.mul_lt_mul_of_pos_right h hpos)
+
+#print axioms YangMillsAlt.su2_parseval_k1_gt_k0_iff
+
+/-- R146 (Class A, local — pending CI): Exact algebraic difference of consecutive
+    `SU(2)` Casimir-weighted Parseval terms: `(m+1)(m+2)(m+3) = m(m+1)(m+2) + 3(m+1)(m+2)`. -/
+theorem su2_parseval_overtake_gap_3 (m : Nat) :
+    (m + 1) * (m + 2) * (m + 3) = m * (m + 1) * (m + 2) + 3 * ((m + 1) * (m + 2)) := by
+  rw [Nat.mul_add]
+  rw [show (m + 1) * (m + 2) * m = m * (m + 1) * (m + 2) by ac_rfl]
+  rw [show (m + 1) * (m + 2) * 3 = 3 * ((m + 1) * (m + 2)) by ac_rfl]
+
+#print axioms YangMillsAlt.su2_parseval_overtake_gap_3
+
 end YangMillsAlt
