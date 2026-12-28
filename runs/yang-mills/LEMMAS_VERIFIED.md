@@ -178,68 +178,246 @@
 - **ترقية `lean/YangMillsRedTeamBridge.lean`:** ترقية `YangMillsAlt.lattice_gap_pos_of_fp_margin` إلى الصيغة الناطقة المصفّاة المقام `(hbridge : 4 * mu_num * gap_den ≤ gap_num * mu_den) : 0 < gap_num` وإضافة `YangMillsAlt.kp_tail_domination_su2_beta_010396` لربط `geom_tail_bound_ratio_quarter` بـ `kp_domination_step` عند `β ≤ 0.010396`.
 - **عائق مرفوض خامس مُثبَّت (Red-Team R37):**
   5. **❌ تشغيل `grep` لفحص البديهيات على ملف يخلو من `#print axioms`:** يمرّ فراغيًا دون إثبات غياب البديهيات غير القياسية؛ يجب تغطية `100%` من المبرهنات العامة بـ `#print axioms`.
-## تحديث التدقيق النقدي العاجل (Red-Team R56 — إغلاق العيوب الأربعة وتحقيق CI `19/19`)
-- **التصريح الصادق:** **«لم أثبت المسألة»**
-- **حالة CI الحية (`CI #29`، `72ccd42`):** **`SUMMARY: PASS=19 FAIL=0 TOTAL=19`** (`100%` تغطية كافة ملفات `runs/yang-mills/lean/*.lean` عبر `.github/workflows/yang-mills-ci.yml` بعد التحديثات `e8ef98d` → `762900d` → `addbba1`).
-- **الملفات المُصلحة في R56 (دون إضافة أي ملف `.lean` جديد):**
-  - `YangMillsCenterSymmetry.lean` (`392a828`): استبدال التوتولوجيا الحرفية `(0:Nat)=0 ∧ (1:Nat)=1 ∧ (2:Nat)=2 ∧ (5:Nat)=5` بمبرهنات رمزية مكمَّمة تحت `YangMillsAlt` (`center_selection_mod`, `z2_odd_power_parity`, `z2_even_power_parity`, `z3_triality_sum_closed`, `z3_cubic_singlet_allowed`, `su3_cubic_allowed_su2_forbidden`).
-  - `YangMillsFreeEnergyO8.lean` (`49964d1`): إعادة صياغة المبرهنات الخمس رمزيًا فوق `x : Int` (`x = β^2`) و`beta : Int` (`su2_b4_symbolic_cleared`, `su2_b6_symbolic_cleared`, `su2_b8_symbolic_cleared`, `su2_b4_differs_from_192_symbolic`, `su3_cubic_term_strictly_pos`).
-  - `YangMillsRedTeamBridge.lean` (`c899404`): استبدال الاقتران المفكوك `kp_tail_domination_su2_beta_010396` بالمبرهنة المقترنة دلاليًا `YangMillsAlt.kp_coupled_tail_domination` (`S ≤ S_trunc + R → 3*R ≤ T → 3*S_trunc + T ≤ 3*A → 0 ≤ M → 3*(M*S) ≤ 3*(M*A)`).
-  - `YangMillsCreutzCancellation.lean` (`72ccd42`): إصلاح `Int.neg_mul` قبل `omega` لإغلاق الخطأ الوحيد الذي كشفه `CI #28` (`PASS=18 FAIL=1` → **`PASS=19 FAIL=0`**).
-- **توثيق `YangMillsGaussEuler.lean` (`6d6d79a`):** نظيف بنيويًا ومكمَّم رمزيًا (4 نظريات بـ `omega` + مثال مضاد بـ `decide`) والآن **`CI-VERIFIED` ضمن `CI #29` (`19/19`)**.
-- **العوائق المرفوضة (ممنوع تكرارها):**
-  - إدراج توتولوجيا حرفية (`0=0 ∧ 1=1 ∧ 2=2 ∧ 5=5`) أو هويات `decide` ثابتة كشهادات فيزيائية.
-  - جسور اقتران `∧` مفكوكة لا تربط حدّ الذيل `R` داخل `M*S ≤ M*A`.
-  - إضافة ملفات Lean جديدة أثناء بقاء تغطية CI دون `100%`.
-### مزامنة السجل (`R60–R74` — ترقية تغطية CI من `19/19` إلى `32/32`)
-- **`R60` (`YangMillsMunsterBulge.lean` — `CI #31`، `a6df3cc`، `25s`، `20/20`):** إزاحة `4u⁴` في 4D.
-- **`R61` (`YangMillsOSGapBridge.lean` — `CI #33`، `ae141c2`، `24s`، `21/21`):** جسر OS واستمرارية الفجوة.
-- **`R62` (`YangMillsDobrushinUniqueness.lean` — `CI #36`، `0c42a80`، `25s`، `22/22`):** شرط دوبروشين والوحدانية *(مُرقّى لاحقًا بـ `dobrushin_iter_full`)*.
-- **`R63` (`YangMillsAreaLawBound.lean` — `CI #38`، `6e068de`، `25s`، `23/23`):** قانون المساحة ونسبة كروتز.
-- **`R64` (`SUMMARY_R51_R64.md` — `02f2d39`):** جرد ثوابت `SU(2)` مقابل `SU(3)`.
-- **`R65` (`YangMillsReflectionPositivityGap.lean` — `CI #39`، `2d81009`، `22s`، `24/24`):** محدد هانكل لحالتين.
-- **`R66` (`YangMillsSpectralFilter3State.lean` — `CI #40`، `bf62ac9`، `25s`، `25/25`):** مرشّح هانكل لـ 3 حالات.
-- **`R67` (`YangMillsSpectralFilterNState.lean` — `CI #42`، `6c508ff`، `23s`، `26/26`):** تعميم هانكل لـ `N` حالة *(أُزيل السطر غير المستخدم `have hd`)*.
-- **`R68` (`SUMMARY_R65_R68.md` — `148e21f`):** فصل معاملات بيتا `SU(2)` مقابل `SU(3)`.
-- **`R69` (`YangMillsHankelTimeShift.lean` — `CI #45`، `5929903`، `26s`، `27/27`):** إزاحة هانكل لجميع الأزمنة.
-- **`R70` (`YangMillsSpectralRatioMonotone.lean` — `CI #47`، `f9d61d8`، `33s`، `28/28`):** حصر النسبة الطيفية الثنائي.
-- **`R71` (`YangMillsSpectralGapDecayBridge.lean` — `CI #48`، `6d9319c`، `30s`، `29/29`):** هيمنة الحالة الأرضية واضمحلال التلوث المثار.
-- **`R72` (`YangMillsClusterPolymerBound.lean` — `CI #49`، `46aba07`، `24s`، `30/30`):** استقرار كوتيكي–برايس الجبري للبوليمرات.
-- **`R73` (`YangMillsPolymerDecayBound.lean` — `CI #51`، `508c7b3`، `26s`، `31/31`):** تثبيت البوليمرات واضمحلال الارتباط الأسّي (`[propext, Quot.sound]`).
-- **`R74` (`YangMillsStringGapInequality.lean` — `CI #52`، `d9d53b6`، `26s`، `32/32`):** متباينة توتر الوتر وفجوة الكتلة وفصل كازيمير `SU(2)`/`SU(3)` (`[propext]` / `[propext, Quot.sound]`).
-- **الحالة العلمية الثابتة:** **«لم أثبت المسألة»** | مسألة الألفية الكاملة: **`1/5`** (حد أقصى `2/5`) | الأهداف الجزئية عند `a = 1`: **`3/5`** (`32/32` أخضر).
+
+
+### إضافات R39 (صياغة Lean الثانية عشرة لمعاملات نسب بيسل NLO + ترقية بوابة الفحص)
+- **نتائج Python الكسرية الدقيقة (`verify_ym_targets_r39.py` — `fractions.Fraction`):** تطابق `8/8` فحوص تامة: `I_2/I_1 = β/4 - β^3/96`، `I_3/I_1 = β^2/24 - β^4/384` (حارس تراجع ضد `-1/768` — الخطأ #15)، `I_4/I_1 = β^3/192 - β^5/2560`، ونسبة المرافق/الأساسي القيادية `β/6`.
+- **ملف Lean 4.36.0 الثاني عشر المستقل (`lean/YangMillsBesselNLO.lean` — نطاق `YangMillsBesselNLO`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لكل مبرهنة): `i2_over_i1_nlo_cleared`, `i3_over_i1_nlo_cleared`, `i4_over_i1_nlo_cleared`, `su2_nlo_adj_over_fund_lead`, `i3_nlo_coeff_differs_from_768`.
+- **ترقية `pre_push_gate.py`:** إضافة كشف فخَّي Lean 4.36.0 (`/-!` قبل `import` و`by_contra` في النواة الصافية).
+
+
+### إضافات R40 (مصفوفات غرام غير القطرية لإيجابية الانعكاس — `YangMillsGramRP.lean`)
+- **نتائج Python الطيفية والعددية (`verify_ym_targets_r40.py` — `7/7` فحوص سليمة):**
+  - مصفوفة غرام غير قطرية `2×2` (`[[2,1],[1,2]]`): القيم الذاتية `[1, 3]`، وموجبة شبه معينة عبر `10,000` متجه عشوائي (`q2_min ≥ 0`).
+  - مصفوفة غرام غير قطرية `3×3` (`[[2,1,1],[1,2,1],[1,1,2]]`): القيم الذاتية `[1, 1, 4]`، وموجبة شبه معينة عبر `10,000` متجه عشوائي (`q3_min ≥ 0`).
+  - مثال مضاد عدائي: المصفوفة غير القطرية `[[1,2],[2,1]]` تفشل في إيجابية الانعكاس بقيمة ذاتية سالبة `-1` وقيمة شكل تربيعي `-2` عند `(1, -1)`.
+- **ملف Lean 4.36.0 الثالث عشر المستقل (`lean/YangMillsGramRP.lean` — نطاق `YangMillsGramRP`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لكل مبرهنة): `gram2x2_factorized_identity`, `gram2x2_nondiag_psd`, `gram3x3_expanded_eq`, `gram3x3_nondiag_psd`, `gram2x2_indef_counterexample`.
+
+
+### إضافات R41 (مقارنة توتر الوتر `σ_N(β)` بين `SU(3)` و`SU(2)` وأثر المنفردة المكعبة `Z_3`)
+- **نتائج Python الدقيقة (`verify_ym_targets_r41.py` — `3/3` فحوص سليمة):**
+  - تحقق `σ_{SU(3)}(β) > σ_{SU(2)}(β)` عند جميع قيم `β ∈ {0.0025, 0.0050, 0.010396, 0.0200}` مع تقارب الفرق إلى $\ln(9/2) \approx 1.50408$.
+  - تأكيد الإزاحة النسبية الدقيقة للمنفردة المكعبة $\mathbb{Z}_3$ في $r_F^{SU(3)}(\beta) = \beta/18 + \beta^2/216$ مساويةً $\beta/12$ (`0.1667%` عند $\beta = 0.02$).
+- **حالة الرفع البعيد:** أحدث إيداع مؤكد على `exp/yang-mills` يبقى **`931dac7`** (`CI #15` أخضر عند `5728249`)؛ ملفات `R40–R41` المحلية (`YangMillsGramRP.lean`, `verification_results_r40.json`, `verification_results_r41.json`) جاهزة ومفحوصة بانتظار رفعها في جلسة متصفح نشطة.
+
+
+### إضافات R42 (التحقق الطوبولوجي لقانون غاوس `8n` مقابل `20n` عبر 5 أسطح مغلقة + مراجع arXiv ديسمبر 2026)
+- **نتائج Python الطوبولوجية (`verify_ym_targets_r42.py` — `4/4` فحوص سليمة):**
+  - تحقق خاصية أويلر $\chi = V - E + n = 2$ و`2E = 4n` وارتباطات البلاكيتات الخارجية `4E = 8n` مقابل `20n` (**عامل تخفيض `2.5×`**) عبر 5 صناديق مغلقة (`1x1x1`, `2x1x1`, `2x2x1`, `2x2x2`, `3x2x1` حتى `n = 24`).
+  - **التدقيق العدائي الذاتي:** بلاكيتة مفردة مفتوحة (`n = 1, E = 4, V = 4, χ = 1`) تفشل في شرط `2E = 4n` (`8 ≠ 4`) وتُثبت ضرورة انغلاق السطح لتطبيق حد `8n`.
+- **مراجع arXiv جديدة (ديسمبر 2026):**
+  - `arXiv:2612.00849v1` (1 Dec 2026, `hep-lat`): *Glueball bound state and mass gap at weak coupling in SU(2) lattice...*
+  - `arXiv:2612.28122v2` (18 Dec 2026): *The Yang-Mills Mass Gap and Violation of Non-Abelian Bianchi...*
+  - `arXiv:2612.25118v1` (16 Dec 2026): *Krylov Complexity of Wilson Loops: From Scalar Fields to Yang-Mills...*
+
+
+### إضافات R43 (تعميم خاصية أويلر وقانون غاوس لجميع الصناديق المغلقة — `YangMillsGaussEuler.lean`)
+- **نتائج Python الشاملة (`verify_ym_targets_r43.py` — `5/5` فحوص سليمة عبر `1,000` هندسة حتى `10×10×10`):** تحقق $\chi = 2$ و`n ≥ 6` و`2*(20n) = 5*(8n)` و`8n < 20n` لجميع الصناديق المغلقة، وفشل البلاكيتة المفتوحة (`n=1, E=4, V=4`).
+- **ملف Lean 4.36.0 الرابع عشر المستقل (`lean/YangMillsGaussEuler.lean` — نطاق `YangMillsGaussEuler`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لكل مبرهنة): `box_euler_sphere`, `gauss_2_5x_reduction`, `gauss_strictly_lt_naive`, `open_plaquette_fails_closure`, `box_min_six_plaqs`.
+
+
+### إضافات R44 (توسّع الطاقة الحرة SU(2) حتى $O(\beta^8)$)
+- **نتائج Python الكسرية الدقيقة (`verify_ym_targets_r44.py` — `6/6` فحوص سليمة):** تثبيت $f_0(\beta) = \ln(2 I_1(\beta)/\beta) = \frac{\beta^2}{8} - \frac{\beta^4}{384} + \frac{\beta^6}{9216} - \frac{\beta^8}{184320} + O(\beta^{10})$ باستخدام `fractions.Fraction` ودقة `Decimal` (`60` خانة).
+
+### إضافات R45 (صياغة Lean الخامسة عشرة `YangMillsFreeEnergyO8.lean` + حدّ الذيل $b_{10}$)
+- **نتائج Python (`verify_ym_targets_r45.py` — `7/7` فحوص سليمة):**
+  - حساب المعامل التالي $b_{10} = 13/44236800 > 0$ وتأكيد حدّ الذيل المتناوب $0 \le f_0(\beta) - P_8(\beta) \le b_{10}\beta^{10}$ عبر 6 نقاط ارتباط قوي حتى $\beta = 0.5$ بدقة 60 خانة.
+  - تأكيد فصل `SU(2)` عن `SU(3)` عند الرتبتين $\beta^3$ و$\beta^4$: `SU(2) = (0, -1/384)` مقابل `SU(3) = (1/648, 0)`.
+- **ملف Lean 4.36.0 الخامس عشر المستقل (`lean/YangMillsFreeEnergyO8.lean` — نطاق `YangMillsFreeEnergyO8`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لكل مبرهنة): `su2_b4_cumulant_cleared`, `su2_b6_cumulant_cleared`, `su2_b8_cumulant_cleared`, `su2_b4_differs_from_192`, `su2_vs_su3_b3_b4_separation`.
+- **مراجع arXiv مستحدثة في R45:**
+  - `arXiv:2612.20720v1` (13 Dec 2026, `hep-th`, Kai Xu): *The Chiral Ring and the Mass Gap in Four-Dimensional Super Yang–Mills Theory*.
+  - `arXiv:2606.28945v2` (9 Aug 2026, `math-ph`, Thibaut Lemoine): *The heat-kernel master field on $\mathbb{Z}^d$ at strong coupling*.
+
+
+### إضافات R46 (قواعد انتخاب التناظر المركزي $\mathbb{Z}_2$ مقابل $\mathbb{Z}_3$ + محلل التعليقات المتداخلة المكدسي)
+- **نتائج Python الكسرية الدقيقة (`verify_ym_targets_r46.py` — `6/6` فحوص سليمة):**
+  - عزوم `SU(2)` الدقيقة لـ $X_2 = \frac{1}{2}\operatorname{Tr}_2 U$ حتى الرتبة 6: `m1=0, m2=1/4, m3=0, m4=1/8, m5=0, m6=5/64` (اختفاء كامل للعزوم الفردية بتناظر $\mathbb{Z}_2$).
+  - عزوم `SU(3)` الدقيقة لـ $X_3 = \frac{1}{3}\operatorname{Re}\operatorname{Tr}_3 U$ حتى الرتبة 6: `m1=0, m2=1/18, m3=1/108, m4=1/108, m5=5/1296, m6=65/23328` (بقاء الرتبتين 3 و5 بتناظر $\mathbb{Z}_3$ الثلاثي!).
+  - التراكمات الدقيقة: $\kappa_4^{SU(2)} = -1/16$، $\kappa_4^{SU(3)} = 0$، $b_3^{SU(3)} = 1/648$، $b_5^{SU(3)} = -1/93312$.
+- **ترقية `pre_push_gate.py` (المحلل المكدسي للتعليقات المتداخلة):** فحص جميع الملفات الـ **`15/15`** بتوازن تام (`final_depth=0, min_depth=0, nested_openings=0`)، `0` رموز محظورة، `100%` `#print axioms`، و`MANIFEST.sha256` (`114/114` OK).
+- **مراجع arXiv مستحدثة في R46:**
+  - `arXiv:2612.29425v1` (17 Dec 2026): *Mixed electric-magnetic basis for Hamiltonian $\mathbf{SU(3)}$ simulations* (شرط الثلاثية الصفرية $r - s \equiv 0 \bmod 3$).
+  - `arXiv:2612.04479v1` (2 Dec 2026): *D SU(2) Yang–Mills lattice gauge theory with tree tensor networks*.
+
+
+### إضافات R47 (صياغة Lean السادسة عشرة `YangMillsCenterSymmetry.lean`)
+- **نتائج Python (`verify_ym_targets_r47.py` — `4/4` فحوص سليمة):** مطابقة جميع الهويات المصفّاة المقام في `YangMillsCenterSymmetry.lean` (`b_3^{SU(3)} = 1/648`, `b_5^{SU(3)} = -1/93312`, `κ_4^{SU(2)} = -1/16 ≠ 0 = κ_4^{SU(3)}`)، مع اختبار عدائي يؤكد ضرورة طرح الحدّ غير المتصل `-10*m_2*m_3` (`1/31104 ≠ -1/93312`).
+- **ملف Lean 4.36.0 السادس عشر المستقل (`lean/YangMillsCenterSymmetry.lean` — نطاق `YangMillsCenterSymmetry`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لكل مبرهنة، `final_depth=0, min_depth=0, nested_openings=0`): `su2_odd_vanish_even_catalan`, `su3_triality_div3_criterion`, `su2_vs_su3_cubic_quintic_sep`, `su3_b3_b5_exact_cleared`, `su2_vs_su3_kappa4_cleared`.
+
+
+### إضافات R48 (إلغاء المحيط والزاوية في نسب كرويتز + توتر الوتر SU(2)/SU(3) بدقة 60 خانة)
+- **نتائج Python (`verify_ym_targets_r48.py` — `4/4` فحوص سليمة):**
+  - تحقق الإلغاء التام لحدّي المحيط (`2μ`) والزاوية (`c`) في نسب كرويتز $\chi(I, J)$ عبر `15` زوجًا (`β ∈ {0.0025..0.0200}` × `{(2,2),(3,2),(4,3)}`) بدقة `< 1e-55`.
+  - تأكيد $\sigma_{SU(3)}(\beta) > \sigma_{SU(2)}(\beta)$ وتقارب الفرق نحو $\ln(9/2) \approx 1.50407740$.
+  - **التدقيق العدائي الذاتي:** إزاحة حلقة واحدة في نسبة كرويتز تفشل في إلغاء المحيط بخطأ قدره `13.3673` (مؤكِّدةً ضرورة التوازن الهندسي التام للبسط والمقام).
+- **مراجع arXiv مستحدثة في R48:**
+  - `arXiv:2612.00046` (ديسمبر 2026، Dybalski–Tanimoto–Stottmeister): *Towards an understanding of the Yang-Mills Existence and Mass Gap problem*.
+  - `arXiv:2612.20720v2` (محدّثة 17 ديسمبر 2026، Kai Xu): *The Chiral Ring and the Mass Gap in Four-Dimensional Super Yang–Mills Theory*.
+  - `arXiv:2602.00436` (محدّثة 10 يونيو 2026): *A short proof of confinement in three-dimensional lattice gauge theory*.
+
+
+### إضافات R49 (البرهان الجبري العام لإلغاء المحيط والزاوية في نسب كرويتز — `YangMillsCreutzCancellation.lean`)
+- **نتائج Python (`verify_ym_targets_r49.py`):** تطابق `10,000/10,000` تجربة عشوائية لهوية الإلغاء التام $\chi(I,J) = \sigma$ لجميع القيم الصحيحة `(sigma, mu, c, I, J)`، وتأكيد المثال المضاد (`-8 ≠ 6` عند استبدال `(I, J-1)` بـ `(I, J)`).
+- **ملف Lean 4.36.0 السابع عشر المستقل (`lean/YangMillsCreutzCancellation.lean` — نطاق `YangMillsCreutzCancellation`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لكل مبرهنة، `final_depth=0, min_depth=0, nested_openings=0`): `rect_area_diff_eq_one`, `creutz_ratio_exact_cancellation`, `creutz_ratio_independent_of_mu`, `creutz_ratio_independent_of_c`, `creutz_bad_ratio_fails_perimeter`.
+
+
+### إضافات R51 (فجوة كتلة كرة الغلو $0^{++}$ عبر الأنبوب الرباعي المغلق مقابل الأنبوب المفتوح)
+- **نتائج Python (`verify_ym_targets_r51.py` — `3/3` فحوص سليمة بدقة 60 خانة):**
+  - تحقق $m_{0^{++}}(\beta) = 4\sigma(\beta)$ عبر 6 نقاط ارتباط قوي ($\beta \in \{0.0025..0.0500\}$): عند $\beta = 0.010396$ نحصل على $m_{0^{++}}^{SU(2)} = 23.81053211$ و$m_{0^{++}}^{SU(3)} = 29.82335985$.
+  - تقارب الفرق $m_{0^{++}}^{SU(3)} - m_{0^{++}}^{SU(2)}$ نحو $4\ln(9/2) \approx 6.01630959$ (`6.01547530` عند $\beta = 0.0025$).
+  - **التدقيق العدائي الذاتي:** استخدام بلاكيتة مفردة (`naive = 5.9526`) أقل بـ `4×` من وزن الأنبوب الرباعي المغلق الأدنى (`tube4 = 23.8105`)، لأن الأنبوب الثلاثي المفتوح يترك رابطًا أساسيًا غير مطابق تكامله الصفري على Haar ($\int U\,dU = 0$).
+
+
+### إضافات R52 (صياغة Lean الثامنة عشرة `YangMillsGlueballTube.lean` — الأنبوب الرباعي المغلق $0^{++}$)
+- **نتائج Python (`verify_ym_targets_r52.py`):** الأنبوب الرباعي المغلق يحقق درجة زوجية متماثلة `2` على جميع الروابط العمودية الأربعة (`{v0:2, v1:2, v2:2, v3:2}`)، بينما الأنبوب الثلاثي المفتوح يترك رابطَين بدرجة فردية `1` (`{v0:1, v1:2, v2:2, v3:1}`).
+- **ملف Lean 4.36.0 الثامن عشر المستقل (`lean/YangMillsGlueballTube.lean` — نطاق `YangMillsGlueballTube`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لكل مبرهنة، `final_depth=0, min_depth=0, nested_openings=0`): `tube_side_plaq_count`, `closed_tube_vertical_degree_two`, `open_tube3_unmatched_links`, `tube4_gap_strictly_gt_single_plaq`, `tube4_su3_vs_su2_gap_multiplier`.
+
+
+### إضافات R53 (مقارنة عتبة تقارب كوتيكي–برايس عند $a = 1$ بعكس $I_2/I_1$ الدقيق)
+- **نتائج Python (`verify_ym_targets_r53.py` — دقة 60 خانة):**
+  - مع $1 - e^{-1} = 0.6321205588$: المعامل الساذج (`20`) يعطي $w_{\max} = 0.0316060279$ و$\beta_{\max}^{\text{naive}} = 0.1265083894$، بينما معامل غاوس المغلق (`8`) يعطي $w_{\max} = 0.0790150699$ و$\beta_{\max}^{\text{Gauss}} = 0.3173840710$ (**تحسّن `2.500000×` في $w_{\max}$ و`2.508799×` في $\beta_{\max}$**).
+  - **التدقيق العدائي الذاتي:** عند $\beta = 0.13$ يفشل الحد الساذج ويصمد حد غاوس؛ عند $\beta = 0.35$ يفشل حد غاوس أيضًا بصدق (يقتصر على الارتباط القوي ولا يدّعي الوصول إلى حدّ المتصل $\beta \to \infty$).
+
+
+### إضافات R54 (صياغة Lean التاسعة عشرة `YangMillsKPThreshold.lean` — عتبات كوتيكي–برايس)
+- **نتائج Python (`verify_ym_targets_r54.py`):** مطابقة جميع الشهادات المقياسة $10^{10}$: `316060279 < 324771387 < 790150699 < 870567771`.
+- **ملف Lean 4.36.0 التاسع عشر المستقل (`lean/YangMillsKPThreshold.lean` — نطاق `YangMillsKPThreshold`):** 5 مبرهنات نظيفة (`0 imports`/`0 sorry`/`0 admit`/`0 native_decide`/`0 bv_decide`، `#print axioms` لكل مبرهنة، `final_depth=0, min_depth=0, nested_openings=0`): `kp_incidences_4d_exact`, `kp_activity_ratio_exact`, `kp_gauss_strictly_larger_activity`, `kp_naive_fails_gauss_holds_beta_013`, `kp_gauss_fails_beta_035`.
+
+
+### إصلاحات التدقيق النقدي العاجل (Red-Team R56 — إغلاق العيوب الأربعة، دون إضافة ملفات Lean جديدة)
+- **الحالة العلمية:** **«لم أثبت المسألة»** | التقييم الجزئي هبط إلى **`1/5`** حتى تغطي حلقة CI كافة الملفات الـ 19 فعليًا.
+- **1. استبدال التوتولوجيا الحرفية وهويات `decide` الثابتة:**
+  - **`YangMillsCenterSymmetry.lean`** (استبدال `e35d1c5`): أُزيلت التوتولوجيا الحرفية `(0:Nat)=0 ∧ (1:Nat)=1 ∧ (2:Nat)=2 ∧ (5:Nat)=5 := by decide` بالكامل، واستُبدلت بست مبرهنات رمزية مكمَّمة تحت نطاق `YangMillsAlt`: `center_selection_mod`، `z2_odd_power_parity`، `z2_even_power_parity`، `z3_triality_sum_closed`، `z3_cubic_singlet_allowed`، `su3_cubic_allowed_su2_forbidden`.
+  - **`YangMillsFreeEnergyO8.lean`** (استبدال `4f5e549`): أُعيدت صياغة المبرهنات الخمس رمزيًا فوق `x : Int` (حيث `x = β^2`) و`beta : Int`: `su2_b4_symbolic_cleared`، `su2_b6_symbolic_cleared`، `su2_b8_symbolic_cleared`، `su2_b4_differs_from_192_symbolic`، `su3_cubic_term_strictly_pos`.
+- **2. إصلاح الانفصال الدلالي في `YangMillsRedTeamBridge.lean`:**
+  - استُبدلت `kp_tail_domination_su2_beta_010396` (التي كانت تربط 3 فرضيات منفصلة بـ `∧`) بالمبرهنة المقترنة دلاليًا **`YangMillsAlt.kp_coupled_tail_domination`** (`S ≤ S_trunc + R → 3*R ≤ T → 3*S_trunc + T ≤ 3*A → 0 ≤ M → 3*(M*S) ≤ 3*(M*A)`).
+- **3. توثيق `YangMillsGaussEuler.lean` (`6d6d79a`):** نظيف بنيويًا ومكمَّم رمزيًا (4 نظريات بـ `omega` + مثال مضاد بـ `decide`)، لكنه **خارج حلقة CI حاليًا (`UNCOMPILED`)** حتى يتوسّع `yang-mills-ci.yml`.
+- **4. العوائق المرفوضة (ممنوع تكرارها):**
+  - ❌ إدراج توتولوجيا حرفية (`0=0 ∧ 1=1 ∧ 2=2 ∧ 5=5`) أو هويات `decide` ثابتة كشهادات فيزيائية.
+  - ❌ جسور اقتران `∧` مفكوكة لا تربط حدّ الذيل `R` داخل `M*S ≤ M*A`.
+  - ❌ إضافة ملفات Lean جديدة أثناء بقاء تغطية CI عند `1/19` (`5.3%`).
+
+- **إغلاق فجوة CI بالكامل (`1/19` → `19/19 = 100%` — `CI #29`, `72ccd42`):**
+  - وُسِّع `.github/workflows/yang-mills-ci.yml` (`e8ef98d` ← `762900d` ← `addbba1`) بحلقة `for` تفحص كافة ملفات `runs/yang-mills/lean/*.lean` وتقبل `does not depend on any axioms` و`depends on axioms:` مع حظر `sorryAx|ofReduceBool|trustCompiler|_native\.`.
+  - كشف `CI #28` (`addbba1`) خطأً واحدًا فقط (`SUMMARY: PASS=18 FAIL=1 TOTAL=19`) في `YangMillsCreutzCancellation.lean:52` (الحاجة إلى `rw [Int.neg_mul, Int.neg_mul, Int.neg_mul, Int.neg_mul]` قبل `omega`).
+  - أُصلح الخطأ في **`72ccd42`** وحقّق **`CI #29`** ([سجل `verify`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51379446233/job/158745039336)): **`SUMMARY: PASS=19 FAIL=0 TOTAL=19`** (23 ثانية).
+
+### إضافات R60 (انبعاج مونستر في 4D — `YangMillsMunsterBulge.lean` — `CI #31` GREEN)
+- **ملف Lean 4.36.0 العشرون المستقل (`lean/YangMillsMunsterBulge.lean`):** إزاحة `4u⁴` في 4D وتصريف أخضر كامل تحت `{propext, Classical.choice, Quot.sound}` (`CI #31`: `SUMMARY: PASS=20 FAIL=0 TOTAL=20`, commit `a6df3cc`, `25s`).
+
+### إضافات R61 (جسر OS وطيف مصفوفة النقل واستمرارية الفجوة — `YangMillsOSGapBridge.lean` — `CI #33` GREEN)
+- **المسار الاستراتيجي وبوابة Layer 3:** فُصلت تواقيع الصياغات (`abbrev Statement_*`) عن البراهين ومخرجات التدقيق (`#print axioms`).
+- **نتائج Python (`verify_ym_targets_r61.py`):** اجتياز `4,998` تجربة صالحة لـ `transfer_gap_from_decay_ratio` و`5,000/5,000` للمبرهنات الأربع الأخرى، وفحص `m_gap = -ln(u⁴)` بدقة `60` خانة (`β ∈ {0.01, 0.10, 0.30}`)، واختبار عكسي يؤكد انهيار `Δ_phys` عند `m_lat = a²`.
+- **ملف Lean 4.36.0 الحادي والعشرون (`lean/YangMillsOSGapBridge.lean` — [`CI #33`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51466554446)، `ae141c2`، `24s`):**
+  - `SUMMARY: PASS=21 FAIL=0 TOTAL=21`
+  - المبرهنات الخمس: `transfer_gap_from_decay_ratio` (`[propext, Quot.sound]`)، `os_clustering_monotone_in_time` (`[propext]`)، `continuum_gap_uniform_in_a` (`[propext, Quot.sound]`)، `strict_power_separation` (`[propext, Quot.sound]`)، `quad_decay_fails_continuum` (`[propext]`).
+- **الأخطاء المكتشفة والمُصلحة ذاتيًا:** `#20` (`def_returning_Prop` محليًا عبر `pre_push_gate.py`)، `#21` (`decide` على متغير حر `b` و`simp only [powInt]` عبر `CI #32` `6b93153` → أُصلح في `ae141c2`).
+
+### إضافات R62 (شرط دوبروشين ووحدانية نهاية الحجم اللانهائي — `YangMillsDobrushinUniqueness.lean` — `CI #36` GREEN)
+- **نتائج Python (`verify_ym_targets_r62.py`):** اجتياز `5,000/5,000` تجربة لكل مبرهنة؛ وعند `β = 0.30` يفشل التقدير الساذج (`20w = 1.500000 ≥ 1`) بينما ينجح المخفّض بغاوس (`8w = 0.600000 < 1` — تحسّن `2.5×`).
+- **ملف Lean 4.36.0 الثاني والعشرون (`lean/YangMillsDobrushinUniqueness.lean` — [`CI #36`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51471832578)، `0c42a80`، `25s`):**
+  - `SUMMARY: PASS=22 FAIL=0 TOTAL=22`
+  - المبرهنات الخمس: `dobrushin_strict_step` (`[propext]`)، `dobrushin_iter_step` (`[propext, Quot.sound]`)، `dobrushin_fixed_point_unique` (`[propext, Quot.sound]`)، `dobrushin_margin_stability` (`[propext, Quot.sound]`)، `critical_boundary_no_uniqueness` (`[propext, Quot.sound]`).
+- **الخطأ المكتشف والمُصلح ذاتيًا:** `#22` (تعثّر `simp` داخل `hrhs`/`hlhs` عبر `CI #34` `e28eac9` و`CI #35` `2433fd0` → أُصلح باستبداله بـ `change` و`rw` صريحين في `0c42a80`).
+
+### إضافات R63 (قانون المساحة واستخراج توتر الوتر عبر نسبة كروتز — `YangMillsAreaLawBound.lean` — `CI #38` GREEN)
+- **نتائج Python (`verify_ym_targets_r63.py`):** اجتياز `5,000/5,000` تجربة لكل مبرهنة؛ واستخراج توتر الوتر من نسبة كروتز `5×6` بدقة `60` خانة بخطأ مطلق `≤ 9.80e-58`.
+- **ملف Lean 4.36.0 الثالث والعشرون (`lean/YangMillsAreaLawBound.lean` — [`CI #38`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51480732499)، `6e068de`، `25s`):**
+  - `SUMMARY: PASS=23 FAIL=0 TOTAL=23`
+  - المبرهنات الخمس: `area_dominates_perimeter` (`[propext, Quot.sound]`)، `area_law_monotone` (`[propext, Classical.choice, Quot.sound]`)، `creutz_extracts_neg_sigma` (`[propext, Quot.sound]`)، `positive_sigma_survives_renorm` (`[propext, Quot.sound]`)، `perimeter_only_zero_creutz` (`[propext, Quot.sound]`).
+- **الخطأ المكتشف والمُصلح ذاتيًا:** `#23` (نسيان إعادة كتابة `h2r`/`h2t` داخل `hp1` عبر `CI #37` `f656fd7` → أُصلح في `6e068de`).
+
+### إضافات R64 (مزامنة السجل وجرد ثوابت `SU(2)` مقابل `SU(3)`)
+- **نتائج Python (`verify_ym_targets_r64.py`):** تأكيد الفصل الصارم بين `SU(2)` (`C_F = 3/4`, `C_A = 2`, `C_A/C_F = 8/3`) و`SU(3)` (`C_F = 4/3`, `C_A = 3`, `C_A/C_F = 9/4`) وجرد `23/23` ملف `.lean` في `runs/yang-mills/lean/`.
+- **الحالة العلمية الثابتة:** **«لم أثبت المسألة»** | مسألة الألفية الكاملة: **`1/5`** (حد أقصى `2/5`) | الأهداف الجزئية عند `a = 1`: **`3/5`** (مدعوم بـ `23/23` ملف Lean أخضر).
+
+### إضافات R65–R72 (أُغلقت وارتُقيت إلى `30/30` أخضر — `CI #39–#49`)
+- **`R65` (`YangMillsReflectionPositivityGap.lean` — [`CI #39`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51498913588)، `2d81009`، `22s`، `24/24`):** محدد هانكل لحالتين (`[propext, Quot.sound]`).
+- **`R66` (`YangMillsSpectralFilter3State.lean` — [`CI #40`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51508987840)، `bf62ac9`، `25s`، `25/25`):** مرشّح هانكل لـ 3 حالات (`[propext, Quot.sound]`).
+- **`R67` (`YangMillsSpectralFilterNState.lean` — [`CI #42`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51515705063)، `6c508ff`، `23s`، `26/26`):** تعميم هانكل لـ `N` حالة (`[propext, Quot.sound]`)؛ الأخطاء `#24` و`#25`.
+- **`R68` (`SUMMARY_R65_R68.md` — `148e21f`):** مزامنة الوثائق وفصل معاملات بيتا `SU(2)` مقابل `SU(3)` (`b₀`: `22/3` مقابل `11`، `b₁`: `136/3` مقابل `102`).
+- **`R69` (`YangMillsHankelTimeShift.lean` — [`CI #45`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51541814666)، `5929903`، `26s`، `27/27`):** إزاحة هانكل لجميع الأزمنة (`[propext]` / `[propext, Quot.sound]` / بدون بديهيات)؛ الخطأ `#26` (`CI #43/#44`).
+- **`R70` (`YangMillsSpectralRatioMonotone.lean` — [`CI #47`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51547773362)، `f9d61d8`، `33s`، `28/28`):** حصر النسبة الطيفية الثنائي لجميع الأزمنة (`[propext, Quot.sound]`)؛ الخطأ `#27` (`CI #46`).
+- **`R71` (`YangMillsSpectralGapDecayBridge.lean` — [`CI #48`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51555178464)، `6d9319c`، `30s`، `29/29`):** هيمنة الحالة الأرضية واضمحلال التلوث المثار (`{propext, Classical.choice, Quot.sound}`).
+- **`R72` (`YangMillsClusterPolymerBound.lean` — [`CI #49`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51569654336)، `46aba07`، `24s`، `30/30`):** استقرار كوتيكي–برايس الجبري للبوليمرات (`[propext, Quot.sound]`).
+
+### إضافات R73 (تثبيت البوليمرات واضمحلال الارتباط الأسّي — `YangMillsPolymerDecayBound.lean` — `CI #51` GREEN)
+- **نتائج Python (`verify_ym_targets_r73.py`):** اجتياز `5,000/5,000` تجربة لكل مبرهنة؛ وتحقق `Decimal` بدقة `60` خانة لهوية `exp(-m_gap * R) * B = (u⁴)^R * B` عند `β ∈ {0.01, 0.10, 0.30}` بخطأ مطلق `≤ 8.000e-64`.
+- **ملف Lean 4.36.0 الحادي والثلاثون (`lean/YangMillsPolymerDecayBound.lean` — [`CI #51`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51584637577)، `508c7b3`، `26s`):**
+  - `SUMMARY: PASS=31 FAIL=0 TOTAL=31`
+  - المبرهنات الخمس (جميعها تحت `[propext, Quot.sound]` فقط): `decay_kp_sum_nonneg`، `pinned_sum_le_kp_sum`، `weighted_kp_append`، `correlation_clustering_bound`، `zero_gap_breaks_decay_guard`.
+- **الخطأ المكتشف والمُصلح ذاتيًا (`#28`):** في `CI #50` (`9b454bd`، `PASS=30 FAIL=1`)، بقيت إسقاطات الثلاثي `(w, d, e).snd.fst` و`(w, d, e).snd.snd` غير مختزلة أمام `omega` → أُصلح بإضافة `dsimp only at hw hd he` في الموضعين (`508c7b3`، `CI #51` أخضر).
+- **الحالة العلمية الثابتة:** **«لم أثبت المسألة»** | مسألة الألفية الكاملة: **`1/5`** (حد أقصى `2/5`) | الأهداف الجزئية عند `a = 1`: **`3/5`** (مدعوم بـ **`31/31`** ملف Lean 4.36.0 أخضر).
+
+### إضافات R74 (متباينة توتر الوتر وفجوة الكتلة وفصل كازيمير `SU(2)`/`SU(3)` — `YangMillsStringGapInequality.lean` — `CI #52` GREEN)
+- **نتائج Python (`verify_ym_targets_r74.py`):** اجتياز `5,000/5,000` تجربة لكل مبرهنة؛ وتدقيق `Decimal` بدقة `60` خانة لثوابت كازيمير (`SU(2)`: `C_F = 3/4, C_A = 2, C_A/C_F = 8/3`؛ `SU(3)`: `C_F = 4/3, C_A = 3, C_A/C_F = 9/4`؛ فرق النسبة `5/12 = 0.4166666666...` وخطأ `(C_F(SU(3))/C_F(SU(2))) - 16/9 ≤ 1.000e-59`).
+- **ملف Lean 4.36.0 الثاني والثلاثون (`lean/YangMillsStringGapInequality.lean` — [`CI #52`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51592479781)، `d9d53b6`، `26s` — نجاح من المحاولة الأولى):**
+  - `SUMMARY: PASS=32 FAIL=0 TOTAL=32`
+  - المبرهنات الخمس: `strict_area_suppression` (`[propext, Quot.sound]`)، `gap_tension_scale_invariant` (`[propext, Quot.sound]`)، `tension_lower_bound_transitive` (`[propext]`)، `su2_su3_casimir_separation` (`[propext, Quot.sound]`)، `zero_tension_no_suppression_guard` (`[propext]`).
+- **الحالة العلمية الثابتة:** **«لم أثبت المسألة»** | مسألة الألفية الكاملة: **`1/5`** (حد أقصى `2/5`) | الأهداف الجزئية عند `a = 1`: **`3/5`** (مدعوم بـ **`32/32`** ملف Lean 4.36.0 أخضر).
+
 ### إضافات R75 (`reweight_preserves_nonneg` داخل `YangMillsHankelTimeShift.lean` — `CI #55` GREEN، صفر تكرار)
-- **نتائج Python (`verify_ym_targets_r75.py`):** اجتياز `5,000/5,000` تجربة ومطابقة `Decimal` بدقة `60` خانة لفرق تقريب فجوة البلاكت `SU(3) - SU(2) = 4 ln(18/4)` بخطأ مطلق `≤ 4.000e-59`.
-- **الترقية الشكلية (`YangMillsHankelTimeShift.lean` — `CI #55`، `d1af983`، `37s`):** `reweight_preserves_nonneg` (`[propext]` فقط).
+- **نتائج Python (`verify_ym_targets_r75.py`):** اجتياز `5,000/5,000` تجربة لإعادة التوزين غير السالبة وفحص هانكل وحارس القيمة الذاتية السالبة؛ ومطابقة `Decimal` بدقة `60` خانة لفرق تقريب فجوة البلاكت `SU(3) - SU(2) = 4 ln(18/4)` عند `β ∈ {0.01, 0.10, 0.30}` بخطأ مطلق `≤ 4.000e-59`.
+- **الترقية الشكلية (`YangMillsHankelTimeShift.lean` — [`CI #55`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51602803825)، `d1af983`، `37s`):**
+  - أُضيفت `reweightSpec` و`Statement_ReweightPreservesNonneg` و`reweight_preserves_nonneg` (`[propext]` فقط!) مع إعادة استخدام `allSpecNonneg` مباشرةً دون تكرار `G` أو `powInt`.
+  - يغلق كامل حزمة البنود البرمجية لتدقيق `حوكمة 3` (بعد `2044187` حذف `have hd`، و`bfc6083` `dobrushin_iter_full`، و`252c916` مزامنة `LEMMAS_VERIFIED.md`).
+
 ### إضافات R76 (`dobrushin_volume_uniform` داخل `YangMillsDobrushinUniqueness.lean` — `CI #56` GREEN، صفر تكرار)
-- **نتائج Python (`verify_ym_targets_r76.py`):** اجتياز `5,000/5,000` تجربة ومقارنة `Decimal` بدقة `60` خانة عند `β = 0.30` وحجم `L = 64` (`20w` ينفجر إلى `1.861e+11` مقابل `8w` ينكمش إلى `6.334e-15`).
-- **الترقية الشكلية (`YangMillsDobrushinUniqueness.lean` — `CI #56`، `255f45f`، `35s`):** `dobrushin_volume_uniform` (`{propext, Classical.choice, Quot.sound}`).
+- **نتائج Python (`verify_ym_targets_r76.py`):** اجتياز `5,000/5,000` تجربة لعائلات التباين المفهرسة بحجم الصندوق `L`؛ ومقارنة `Decimal` بدقة `60` خانة عند `β = 0.30` (`w = 0.075`) وحجم `L = 64`: الحد الساذج `20w = 1.500` ينفجر إلى `1.861e+11` بينما الحد المخفّض بغاوس `8w = 0.600` ينكمش إلى `6.334e-15`.
+- **الترقية الشكلية (`YangMillsDobrushinUniqueness.lean` — [`CI #56`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51618115839)، `255f45f`، `35s`):** أُضيفت `Statement_DobrushinVolumeUniform` و`dobrushin_volume_uniform` (`{propext, Classical.choice, Quot.sound}`) بإعادة استخدام `powInt` و`dobrushin_iter_full` مباشرةً دون تكرار.
+
 ### إضافات R77 (`os_gap_volume_uniform` داخل `YangMillsOSGapBridge.lean` — `CI #57` GREEN، صفر تكرار)
-- **نتائج Python (`verify_ym_targets_r77.py`):** اجتياز `5,000/5,000` تجربة ومطابقة `Decimal` بدقة `60` خانة بخطأ مطلق `≤ 8.000e-64`.
-- **الترقية الشكلية (`YangMillsOSGapBridge.lean` — `CI #57`، `2a0ddbc`، `36s`):** `os_gap_volume_uniform` (`[propext, Quot.sound]`).
-  
+- **نتائج Python (`verify_ym_targets_r77.py`):** اجتياز `5,000/5,000` تجربة لأطياف مصفوفة النقل المفهرسة بحجم الصندوق `L`؛ وفحص `Decimal` بدقة `60` خانة عند `β ∈ {0.01, 0.10, 0.30}` بخطأ مطلق `≤ 8.000e-64`.
+- **الترقية الشكلية (`YangMillsOSGapBridge.lean` — [`CI #57`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51627156355)، `2a0ddbc`، `36s`):** أُضيفت `Statement_OSGapVolumeUniform` و`os_gap_volume_uniform` (`[propext, Quot.sound]`) بإعادة استخدام `transfer_gap_from_decay_ratio` مباشرةً دون تكرار `powInt` أو `G`.
+
 ### إضافات R78 (`creutz_volume_uniform_tension` داخل `YangMillsAreaLawBound.lean` — `CI #58` GREEN، صفر تكرار)
-- **نتائج Python (`verify_ym_targets_r78.py`):** اجتياز `5,000/5,000` تجربة واختبار إجهاد `Decimal` حتى `L = 256` بخطأ مطلق `≤ 2.651e-45`.
-- **الترقية الشكلية (`YangMillsAreaLawBound.lean` — `CI #58`، `b6916ae`، `34s`):** `creutz_volume_uniform_tension` (`[propext, Quot.sound]`).
-### إضافات R79–R80 (`string_gap_volume_uniform` — `CI #59` GREEN + `SUMMARY_R69_R80.md`)
-- **`R79` (`YangMillsStringGapInequality.lean` — `CI #59`، `29d7e2f`، `35s`):** `string_gap_volume_uniform` (`[propext, Quot.sound]`)، يكتمل به الرباعي المنتظم `∀ L : Nat` دون تكرار (`R76–R79`).
-- **`R80` (`SUMMARY_R69_R80.md`):** توثيق الانتقال الكامل من `27/27` (`CI #45`) إلى `32/32` (`CI #59`) مع جدول فصل `SU(2)`/`SU(3)`.
-### إضافات R81–R82 (`YangMillsContinuumGapLimit.lean` — `33/33`، `CI #62` GREEN، `2-loop` `SU(2)`/`SU(3)`)
-- **`R81` (`YangMillsContinuumGapLimit.lean` — `CI #62`، `f31d72a`، `33s`، `1:1 AXIOM CHECK OK: 4 declared / 4 printed`):** `uniform_gap_persists_all_scales` (`B`)، `quadratic_decay_collapses` (`F`)، `su2_su3_beta0_separation` (`A`)، `single_scale_zero_refutes_uniform` (`F`).
-- **`R82` (`verify_ym_targets_r82.py` — `Class D` فقط):** تحقق `Decimal` بدقة `60` خانة لمعاملات `2-loop`: `b0(SU(2))/b0(SU(3)) = 2/3`، `b1(SU(2))/b1(SU(3)) = 4/9`، والنسبة العامة `b1/b0^2 = 102/121` مستقلة عن `N`.
-### إضافات R83–R84 (`universal_two_loop_ratio_sun` — `CI #63` GREEN + فحص RP تحت RG)
-- **`R83` (`YangMillsContinuumGapLimit.lean` — `CI #63`، `068e846`، `31s`، `1:1 AXIOM CHECK OK: 6 declared / 6 printed`):** `universal_two_loop_ratio_sun` (`[propext]`، `Class A`) و`su2_su3_b1_ratio` (`[propext, Quot.sound]`، `Class A`).
-- **`R84` (`verify_ym_targets_r84.py` — `Class D` فقط):** فحص `5,000` طيف هانكل بدقة `60` خانة `Decimal`؛ التنقيص الزمني الدقيق `t -> 2t` يحفظ إيجابية الانعكاس `RP` بالكامل (`5,000/5,000`)، بينما الطرح الساذج لأوزان سالبة يُفسد `RP` (عائق مسجّل بوضوح).
-### إضافات R85–R87 (`hankel_k_decimation_preserves_pos` — `CI #65` GREEN، `10` جولات متتالية صفر أخطاء CI!)
-- **`R85` (`YangMillsHankelTimeShift.lean` — `CI #64`، `d993c1e`، `31s`، `8 declared / 8 printed`):** `hankel_decimation_preserves_pos` (`[propext, Quot.sound]`، `Class A`) و`subtractive_rg_breaks_rp` (صفر بديهيات، `Class F`).
-- **`R86` (`YangMillsHankelTimeShift.lean` — `CI #65`، `4dd0bbe`، `45s`، `9 declared / 9 printed`):** `hankel_k_decimation_preserves_pos` (`[propext, Quot.sound]`، `Class A`) لجميع عوامل الحجب `k : Nat`.
-### إضافات R88–R89 (`kp_sum_scale_eq` + `kp_rescaling_preserves_budget` — `CI #66` GREEN، `11` جولة متتالية صفر أخطاء CI!)
-- **`R88` (`YangMillsClusterPolymerBound.lean` — `CI #66`، `54834d6`، `40s`، `7 declared / 7 printed`):** `kp_sum_scale_eq` و`kp_rescaling_preserves_budget` (`[propext]`، `Class A`).
-- **`R89` (`verify_ym_targets_r89.py` — `Class D` فقط):** حساب نسب رموز `SU(2)` الدقيقة `u_{1/2}(β) = I_2(β)/I_1(β)` بدقة `60` خانة `Decimal` وقياس انهيار حد `KP` الساذج `4 * u_{1/2}(β) < 1` عند الاقتران الضعيف `β -> ∞`.
-### إضافات R90–R91 (`weak_coupling_asymptotic_breaks_kp` — `CI #67` GREEN + مسح `arXiv` ديسمبر 2026)
-- **`R90` (`YangMillsKPThreshold.lean` — `CI #67`، `eaa1914`، `27s`، `7 declared / 7 printed`):** `weak_coupling_asymptotic_breaks_kp` (`[propext, Quot.sound]`، `Class A`) و`kp_naive_fails_beta_2_to_100` (صفر بديهيات، `Class F`).
-- **`R91` (مسح `arXiv`):** `arXiv:2612.00046` (تحليل نهج Bałaban على شبكات `η`/`ε`)، `arXiv:2612.20720` (`4D N=1 SYM`، منفصل عن `SU(2)` النقي)، `arXiv:2611.16074` (`Holographic Wilsonian RG` في `AdS4`)، `arXiv:2503.15539v3` (محدّث سبتمبر 2026: بناء `4D` والفجوة المنتظمة غير مثبتَين).
+- **نتائج Python (`verify_ym_targets_r78.py`):** اجتياز `5,000/5,000` تجربة لعائلات إعادة التنظيم المفهرسة بحجم الصندوق `L`؛ واختبار إجهاد `Decimal` بدقة `60` خانة لثوابت متزايدة حتى `L = 256` (إلغاء كامل لـ `c0(L)` و`p(L)` بخطأ مطلق `≤ 2.651e-45`).
+- **الترقية الشكلية (`YangMillsAreaLawBound.lean` — [`CI #58`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51631481656)، `b6916ae`، `34s`):** أُضيفت `Statement_CreutzVolumeUniformTension` و`creutz_volume_uniform_tension` (`[propext, Quot.sound]`) بإعادة استخدام `logWilson` و`creutz_extracts_neg_sigma` مباشرةً دون تكرار.
+
+### إضافات R79 (`string_gap_volume_uniform` داخل `YangMillsStringGapInequality.lean` — `CI #59` GREEN، صفر تكرار)
+- **نتائج Python (`verify_ym_targets_r79.py`):** اجتياز `5,000/5,000` تجربة لعائلات `(sigma_L, delta_L)` المفهرسة بحجم الصندوق `L`؛ وتحقق `Decimal` بدقة `60` خانة لفصل كازيمير `C_F(SU(2))=0.75 < C_F(SU(3))≈1.333` و`C_A/C_F(SU(3))=2.25 < C_A/C_F(SU(2))≈2.667`.
+- **الترقية الشكلية (`YangMillsStringGapInequality.lean` — [`CI #59`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51647342529)، `29d7e2f`، `35s`):** أُضيفت `Statement_StringGapVolumeUniform` و`string_gap_volume_uniform` (`[propext, Quot.sound]`) بإعادة استخدام `gapDominatesTension` و`tension_lower_bound_transitive` مباشرةً دون تكرار.
+
+### إضافات R81 (`YangMillsContinuumGapLimit.lean` — الملف `33/33`، `CI #62` GREEN، `1:1 AXIOM CHECK OK`)
+- **نتائج Python (`verify_ym_targets_r81.py`):** اجتياز `5,000/5,000` تجربة؛ ومطابقة `Decimal` بدقة `60` خانة لـ `b0(SU(2))=11/(24π²)≈0.046439` مقابل `b0(SU(3))=11/(16π²)≈0.069658` ونسبة `2/3` بخطأ مطلق `0.000e-57`.
+- **الملف الجديد (`YangMillsContinuumGapLimit.lean` — [`CI #62`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51663764502)، `f31d72a`، `33s`، `1:1 AXIOM CHECK OK: 4 declared / 4 printed`):**
+  - `uniform_gap_persists_all_scales` (`[propext, Quot.sound]`, **Class B**).
+  - `quadratic_decay_collapses` (`[propext]`, **Class F guard**).
+  - `su2_su3_beta0_separation` (`[propext, Quot.sound]`, **Class A**).
+  - `single_scale_zero_refutes_uniform` (`[propext, Quot.sound]`, **Class F guard**).
+
+### إضافات R83 (`universal_two_loop_ratio_sun` + `su2_su3_b1_ratio` داخل `YangMillsContinuumGapLimit.lean` — `CI #63` GREEN)
+- **الترقية الشكلية (`YangMillsContinuumGapLimit.lean` — [`CI #63`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51692566341)، `068e846`، `31s`، `1:1 AXIOM CHECK OK: 6 declared / 6 printed`):**
+  - `universal_two_loop_ratio_sun` (`[propext]`, **Class A**): $121 \cdot (3 \cdot 34 N^2) = 102 \cdot (11N)^2$ لجميع $N \in \mathbb{Z}$.
+  - `su2_su3_b1_ratio` (`[propext, Quot.sound]`, **Class A**): فصل نسبة $b_1(\mathrm{SU(2)})/b_1(\mathrm{SU(3)}) = 4/9$ لجميع `s_inv > 0`.
+
+### إضافات R85 (`hankel_decimation_preserves_pos` + `subtractive_rg_breaks_rp` — `CI #64` GREEN)
+- **الترقية الشكلية (`YangMillsHankelTimeShift.lean` — [`CI #64`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51708790700)، `d993c1e`، `31s`، `1:1 AXIOM CHECK OK: 8 declared / 8 printed`):**
+  - `hankel_decimation_preserves_pos` (`[propext, Quot.sound]`, **Class A**): حفظ التحدب اللوغاريتمي لهانكل تحت التنقيص الزمني `t -> 2t` بإعادة استخدام `all_time_os_log_convexity`.
+  - `subtractive_rg_breaks_rp` (`does not depend on any axioms`, **Class F guard**): مثال مضاد `[(-2, 1), (1, 2)]` يثبت `G 0 xs < 0`.
+
+### إضافات R86 (`hankel_k_decimation_preserves_pos` — `CI #65` GREEN، `10` جولات متتالية صفر أخطاء CI!)
+- **الترقية الشكلية (`YangMillsHankelTimeShift.lean` — [`CI #65`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51720647134)، `4dd0bbe`، `45s`، `1:1 AXIOM CHECK OK: 9 declared / 9 printed`):**
+  - `hankel_k_decimation_preserves_pos` (`[propext, Quot.sound]`, **Class A**): تعميم التنقيص الزمني لأي عامل حجب `k : Nat` (`t ↦ k * t`) باستخدام `Nat.mul_succ` و`Nat.add_succ` وإعادة استخدام `all_time_os_log_convexity`.
+
+### إضافات R88 (`kp_sum_scale_eq` + `kp_rescaling_preserves_budget` — `CI #66` GREEN، `11` جولة متتالية صفر أخطاء CI!)
+- **الترقية الشكلية (`YangMillsClusterPolymerBound.lean` — [`CI #66`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51733622092)، `54834d6`، `40s`، `1:1 AXIOM CHECK OK: 7 declared / 7 printed`):**
+  - `kp_sum_scale_eq` (`[propext]`, **Class A**): خطية مجموع `KP` تحت إعادة تحجيم الفعالية `s`.
+  - `kp_rescaling_preserves_budget` (`[propext]`, **Class A**): ثبات ميزانية `KP` تحت تقليص الاقتران `0 <= c_num <= c_den`.
+
+### إضافات R90 (`weak_coupling_asymptotic_breaks_kp` + `kp_naive_fails_beta_2_to_100` — `CI #67` GREEN، `12` جولة متتالية صفر أخطاء CI!)
+- **الترقية الشكلية (`YangMillsKPThreshold.lean` — [`CI #67`](https://github.com/Musab-Banat/yang-mills-su2-lean4/actions/runs/51757291396)، `eaa1914`، `27s`، `1:1 AXIOM CHECK OK: 7 declared / 7 printed`):**
+  - `weak_coupling_asymptotic_breaks_kp` (`[propext, Quot.sound]`, **Class A**): `2 * beta <= 4 * (2 * beta - 3)` لجميع `beta >= 2`.
+  - `kp_naive_fails_beta_2_to_100` (`does not depend on any axioms`, **Class F guard**): شهادات فشل `4 * u_{1/2}(beta) > 1` عند `beta = 2, 10, 100` من `R89`.
+
+### إضافات R91 (مسح أدبيات `arXiv` ديسمبر 2026 — صفر تضخيم)
+- **`arXiv:2612.00046`** (`math-ph`, Dec 2026): تحليل نهج Bałaban لإعادة التنظيم الويلسوني (شبكات `η`/`ε`)؛ يؤكد بقاء مسألة فجوة الكتلة مفتوحة بالكامل.
+- **`arXiv:2612.20720`** (`hep-th`, 13 Dec 2026, Kai Xu): الحلقة الكايرالية وفجوة الكتلة في `4D N=1 SYM` (منفصلة عن `SU(2)` النقي).
+- **`arXiv:2611.16074`** (`hep-th`, 11 Nov 2026): `Holographic Wilsonian RG` في `AdS4` (ربط Parisi–Wu / Zwanziger والوضع الصفري الطولي لقانون غاوس).
+- **`arXiv:2503.15539v3`** (`physics.gen-ph`, 14 Sep 2026, S. Gauvin): يؤكد صراحةً أن البناء الرباعي الأبعاد المتفاعل والفجوة المنتظمة غير مثبتَين.
+
 ## R92 — Spectral-Measure Moment Exclusion (`arXiv:2612.30552v1`, Sec. 2.3)
+
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsOSGapBridge.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
   - `spectral_bernoulli_moment_lb` (**Class A**): `∀ tau mu t, 0 < tau → tau < mu → powInt tau t * (tau + t) ≤ powInt mu t * tau`.
   - `spectral_mass_above_threshold_breaks_bound` (**Class A**): `∀ lo w C tau mu, 0 ≤ lo → 0 < w → 0 ≤ C → 0 < tau → tau < mu → ∃ t : Nat, C * powInt tau t < lo + w * powInt mu t` (explicit witness `t = (C * tau).toNat`).
@@ -249,6 +427,7 @@
 - **Status**: `CI-VERIFIED` (`CI #70`, `68eea8e`, `30s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Classical.choice, Quot.sound]`).
 - **Self-caught CI fixes (R92)**: `CI #68` (`e11a741`, missing `← Int.add_assoc` in `hcore`), `CI #69` (`9c23b13`, `rw [Int.mul_assoc]` rewrote LHS instead of RHS in `hcomb` -> fixed with `rw [Int.mul_assoc w]`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R93 — Gauss-Law Surface-Closure Boundary Defect (`Z^4`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsGaussEuler.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
@@ -260,6 +439,7 @@
 - **Verification (`verify_ym_targets_r93.py`)**: `1,728/1,728` closed boxes (`E_bdry = 0`, exact `2.5x` reduction `8n` vs `20n`) and `900/900` open rectangular sheets (`max_ratio_open_to_closed = 2.5000000000` at single plaquette `n = 1`).
 - **Status**: `CI-VERIFIED` (`CI #71`, `8afe525`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `single_plaquette_hits_naive_kp`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R94 — Strict `SU(2)` vs `SU(3)` Strong-Coupling Character Separation
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`7/7` public theorems with 1:1 `#print axioms` audit).
@@ -269,6 +449,12 @@
 - **60-digit `Decimal` check (`verify_ym_targets_r94.py`)**: `SU(2)` odd parity confirmed (`I_2/I_1 = beta/4 - beta^3/96 + ...`, zero `beta^2` term); `SU(3)` cubic invariant `+beta^2/216` shifts `u_3` upward by exact relative error `beta/12` (`8.333%` at `beta = 1.0`, string-tension shift `0.08004271`).
 - **Status**: `CI-VERIFIED` (`CI #73`, `b640675`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 7 declared / 7 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_su3_leading_ratio_9_2`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
+### تحديث حيّ من `Antigravity` (`2026-12-25`)
+- **Commit**: `2e5ab32` على `exp/yang-mills` — **`CI #72` أخضر** (`51793269560`, `24s`).
+- **`MANIFEST.sha256` (لدى Antigravity)**: أُعيد توليده (**`86/86 OK`**). ملفات `verify_ym_targets_r92/r93.py`/`.json` محلية في Sandbox فقط وغير موجودة محليًا لدى `Antigravity`.
+- **حالة `R94`**: `YangMillsStringTension.lean` و`verify_ym_targets_r94.py`/`.json` (`YM-A15`, `YM-F08`) مُجهَّزة محليًا فقط (`UNCOMPILED_PENDING_CI`، لم تُدفع بعد لأن طلب المتصفح أُلغي عند وصول التحديث).
+
 ## R95 — General `Z_N` `N`-ality Conservation & Screening vs Confinement Guard
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsCenterSymmetry.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
@@ -286,6 +472,7 @@
 - **Self-adversarial check**: anomalous corner term $-\gamma \ln(R+T)$ ($\gamma = 0.25$) produces persistent nonzero bias in $\chi(R, R)$ (`-0.02945` at $R=2$, `-0.00515` at $R=4$, `-0.00111` at $R=8$, `-0.00047` at $R=12$), quantifying the finite-size non-local obstruction.
 - **No new `.lean` file added** (anti-bloat rule; existing `YangMillsCreutzRatio.lean` and `YangMillsCreutzCancellation.lean` remain `CI-VERIFIED` in `33/33` green suite at `CI #75` `c6dee42`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R97 — `SU(2)` 4D Two-Loop Asymptotic Scaling vs Strong-Coupling Crossover Chasm
 
 - **60-digit `Decimal` check (`verify_ym_targets_r97.py`)**:
@@ -294,13 +481,16 @@
   - **Self-adversarial conclusion**: strong-coupling character expansion alone cannot bridge the crossover past $\beta_c \approx 2.2$ without a controlled weak-coupling RG step.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #75` `c6dee42`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R98 — Formal Crossover Divergence Bound & `R97` `10^8`-Scaled Certificates
+
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsContinuumGapLimit.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
   - `two_loop_half_exponent_51_121` (**Class A**): `2 * 51 = 102` and reuses `universal_two_loop_ratio_sun`.
   - `crossover_multiplicative_gap` (**Class A**): `0 < asym_k → 2 ≤ m → m * asym_k ≤ sc_k → (m - 1) * asym_k ≤ sc_k - asym_k ∧ 0 < sc_k - asym_k`.
-  -`su2_r97_crossover_certificates` (**Class F**, zero axioms): `56 * 106669508 < 6040244283 ∧ 16 * 3371557 < 56576829`.
- - **Status**: `CI-VERIFIED` (`CI #76`, `aace4cd`, `37s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r97_crossover_certificates`).
- - **Honesty gate**: **«لم أثبت المسألة»**.
+  - `su2_r97_crossover_certificates` (**Class F**, zero axioms): `56 * 106669508 < 6040244283 ∧ 16 * 3371557 < 56576829`.
+- **Status**: `CI-VERIFIED` (`CI #76`, `aace4cd`, `37s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r97_crossover_certificates`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R99 — Dobrushin Padé Correlation-Length Bound & `α → 1⁻` Criticality Check
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
@@ -309,6 +499,7 @@
 - **60-digit `Decimal` check (`verify_ym_targets_r99.py`)**: $\xi(\alpha) = 1/\ln(1/\alpha) \le (1+\alpha)/(2(1-\alpha)) \le 1/(1-\alpha)$ verified across $\alpha \in [0.1, 0.9999]$; Padé bound reaches `0.99999992` tightness at `0.999` and `1.00000000` at `0.9999`, while $m(1) = 0$.
 - **Status**: `CI-VERIFIED` (`CI #77`, `dd32935`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R100 — Milestone Audit (`R92–R99`) & Ledger Integrity Check
 
 - **Scope**: Read-only milestone audit (zero new `.lean` files; `33/33` suite preserved).
@@ -317,6 +508,7 @@
 - **Latest CI**: `CI #77` GREEN (`dd32935`, `26s`, `SUMMARY: PASS=33 FAIL=0 TOTAL=33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`).
 - **Primary open mathematical barrier (post-R100)**: bridging the crossover chasm (`beta_c ≈ 2.2`, quantified in `R97`–`R98`) from convergent strong-coupling character expansion to uniform weak-coupling RG / asymptotic-freedom estimates in 4D continuum `SU(2)`.
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R101 — 4D Pure `SU(2)` Single-Step RG Running Coupling & IR Landau-Pole Breakdown (`L = 2`)
 
 - **60-digit `Decimal` check (`verify_ym_targets_r101.py`)**:
@@ -325,12 +517,15 @@
   - **Self-adversarial IR breakdown**: starting from UV $t_0 = 2.0$ ($\beta = 8.0$), the discrete 1-loop RG flow hits the **Landau pole in exactly `31` blocking steps** ($t_{31} = 0.0042834970 \le \Delta t_{\text{1-loop}}$), confirming perturbative RG cannot close the IR mass gap alone.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #77` `dd32935`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R102 — Formal 1-Loop RG Finite-Drift Bound & `R101` `31`-Step Landau-Pole Certificate
+
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsContinuumGapLimit.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
-- `one_loop_rg_finite_drift_before_landau` (**Class A**): `(k * dt < t0 → 0 < t0 - k * dt) ∧ (t0 ≤ k * dt → t0 - k * dt = 0)`.
-- `su2_r101_landau_pole_31_steps` (**Class F**, zero axioms): `31 * 643779517 < 20000000000 ∧ 20000000000 - 31 * 643779517 ≤ 643779517 ∧ 20000000000 < 32 * 643779517`.
+  - `one_loop_rg_finite_drift_before_landau` (**Class A**): `(k * dt < t0 → 0 < t0 - k * dt) ∧ (t0 ≤ k * dt → t0 - k * dt = 0)`.
+  - `su2_r101_landau_pole_31_steps` (**Class F**, zero axioms): `31 * 643779517 < 20000000000 ∧ 20000000000 - 31 * 643779517 ≤ 643779517 ∧ 20000000000 < 32 * 643779517`.
 - **Status**: `CI-VERIFIED` (`CI #78`, `3d1efba`, `23s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r101_landau_pole_31_steps`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R103 — Balaban Large-Field Suppression vs 4D Entropy Barrier `ln(7)` in `SU(2)`
 
 - **60-digit `Decimal` check (`verify_ym_targets_r103.py`)**:
@@ -342,6 +537,7 @@
   - **Self-adversarial check**: **none** of $\delta \in \{0.1, 0.2, 0.25, 0.5\}$ beats $\ln 7$ at $\beta = 12.0$ (`false` for all 4), and at $\beta = 2.4$ (crossover) $E < 0.96 < \ln 7$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #78` `3d1efba`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R104 — Formal Balaban `ln(7)` Failure Certificates at `β = 12.0` (`YangMillsKPThreshold.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsKPThreshold.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
@@ -349,18 +545,21 @@
   - `su2_r103_balaban_below_ln7_at_beta12` (**Class F**, zero axioms): `1116123 < 1945910 ∧ 1245731 < 1945910 ∧ 1316074 < 1945910 ∧ 1732051 < 1945910`.
 - **Status**: `CI-VERIFIED` (`CI #79`, `4518474`, `32s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r103_balaban_below_ln7_at_beta12`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R105 — Strict `SU(2)` vs `SU(3)` Separation: Balaban `β_min` & 1-Loop RG Steps
+
 - **60-digit `Decimal` check (`verify_ym_targets_r105.py`)**:
   - Wilson convention kept strictly separated: $\beta_{\text{SU(2)}} = 4/g^2$ vs $\beta_{\text{SU(3)}} = 6/g^2$.
   - Balaban large-field threshold $\beta_{\min}^{(N)}(\delta) = 2N(\ln 7)^{1/\delta}$ scales **exact `3 : 2`** (`SU(3) / SU(2)`):
-    -   $\delta = 0.1$: `3113.7793` (`SU(2)`) vs `4670.6689` (`SU(3)`)
-    -   $\delta = 0.2$: `111.6025` (`SU(2)`) vs `167.4037` (`SU(3)`)
-    -   $\delta = 0.25$: `57.3523` (`SU(2)`) vs `86.0285` (`SU(3)`)
-    -   $\delta = 0.5$: `15.1463` (`SU(2)`) vs `22.7194` (`SU(3)`)
-  -   **Mixing pitfall guard**: at fixed numerical $\beta$, `SU(3)` penalty is strictly weaker by $(2/3)^\delta$ (`0.816497` at $\delta = 0.5$).
-  -   **1-loop RG Landau-pole steps** ($L = 2$, $t_0 = 1/g_0^2 = 2.0$): `dt_2 = 0.0643779517` (**`31` steps**) vs `dt_3 = 0.0965669276` (**`20` steps**).
--   **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #79` `4518474`).
--   **Honesty gate**: **«لم أثبت المسألة»**.
+    - $\delta = 0.1$: `3113.7793` (`SU(2)`) vs `4670.6689` (`SU(3)`)
+    - $\delta = 0.2$: `111.6025` (`SU(2)`) vs `167.4037` (`SU(3)`)
+    - $\delta = 0.25$: `57.3523` (`SU(2)`) vs `86.0285` (`SU(3)`)
+    - $\delta = 0.5$: `15.1463` (`SU(2)`) vs `22.7194` (`SU(3)`)
+  - **Mixing pitfall guard**: at fixed numerical $\beta$, `SU(3)` penalty is strictly weaker by $(2/3)^\delta$ (`0.816497` at $\delta = 0.5$).
+  - **1-loop RG Landau-pole steps** ($L = 2$, $t_0 = 1/g_0^2 = 2.0$): `dt_2 = 0.0643779517` (**`31` steps**) vs `dt_3 = 0.0965669276` (**`20` steps**).
+- **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #79` `4518474`).
+- **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R106 — Formal `SU(2)` vs `SU(3)` 1-Loop RG Step Ordering & `R105` Landau-Pole Separation
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsContinuumGapLimit.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
@@ -368,6 +567,7 @@
   - `su2_vs_su3_r105_landau_steps` (**Class F**, zero axioms): `SU(2)` crosses `20000000000` at `31→32` steps while `SU(3)` crosses at `20→21` steps (`20 < 31`).
 - **Status**: `CI-VERIFIED` (`CI #80`, `9dd2ff1`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_vs_su3_r105_landau_steps`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R107 — Leading Strong-Coupling `SU(2)` `0++` Glueball Mass vs String Tension (`a = 1`)
 
 - **60-digit `Decimal` check (`verify_ym_targets_r107.py`)**:
@@ -377,6 +577,7 @@
   - **Self-adversarial check**: `ratio_strictly_decreasing = true` — leading strong coupling produces **no constant continuum scaling plateau** and decays to `0` as $\beta \to \infty$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #80` `9dd2ff1`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R108 — Formal `0++` Glueball-to-String-Tension Ratio Collapse (`YangMillsStringTension.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`9/9` public theorems with 1:1 `#print axioms` audit).
@@ -384,6 +585,7 @@
   - `su2_r107_glueball_ratio_collapse` (**Class F**, zero axioms): `6925196 < 7683016 ∧ ... ∧ 3361444 < 3658903`.
 - **Status**: `CI-VERIFIED` (`CI #81`, `0894ec7`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 9 declared / 9 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r107_glueball_ratio_collapse`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R109 — Strict `SU(2)` vs `SU(3)` Character-Expansion & Cubic-Invariant Shift (`a = 1`)
 
 - **60-digit `Decimal` check (`verify_ym_targets_r109.py`)**:
@@ -393,12 +595,15 @@
   - Strong-coupling tension gap $\sigma_{\text{SC}}^{(3)} - \sigma_{\text{SC}}^{(2)} \to \ln(9/2) = 1.5040773968$ (`1.50324024` at `β=0.01` down to `1.45294587` at `β=0.5`); leading glueball gap difference $\to 4\ln(9/2) = 6.0163095871$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #81` `0894ec7`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R110 — Formal `SU(2)/SU(3)` Cubic-Invariant Ratio Suppression Below `9/2` (`YangMillsStringTension.lean`)
+
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
-- `su2_su3_cubic_lowers_ratio_below_9_2` (**Class A**): `2 * u2 ≤ 9 * u3 → 0 < c → 2 * u2 < 9 * (u3 + c)`.
-- `su2_su3_r109_cubic_ratio_certs` (**Class F**, zero axioms): `449623439 < 450000000 ∧ ... ∧ 427569160 < 441887085`.
+  - `su2_su3_cubic_lowers_ratio_below_9_2` (**Class A**): `2 * u2 ≤ 9 * u3 → 0 < c → 2 * u2 < 9 * (u3 + c)`.
+  - `su2_su3_r109_cubic_ratio_certs` (**Class F**, zero axioms): `449623439 < 450000000 ∧ ... ∧ 427569160 < 441887085`.
 - **Status**: `CI-VERIFIED` (`CI #82`, `713c405`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_su3_r109_cubic_ratio_certs`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R111 — 2026 arXiv Scan & 4D `SU(2)` Dobrushin Uniqueness Thresholds vs Crossover
 
 - **arXiv 2026 scan**:
@@ -411,6 +616,7 @@
   - At `β_c = 2.2`: `α_naive = 19.80000000`, `α_char = 8.36062245` (`char_in_uniqueness = false`).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #82` `713c405`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R112 — Formal 4D `SU(2)` Dobrushin Neighbor Count & `R111` Crossover Gap (`YangMillsDobrushinUniqueness.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
@@ -418,6 +624,7 @@
   - `su2_r111_dobrushin_vs_crossover_certs` (**Class F**, zero axioms): `18 u_{1/2}(0.2225) < 1 < 18 u_{1/2}(0.5)`, `18 u_{1/2}(2.2) > 8`, and `9 * β_char* < 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #83`, `6f66e5e`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r111_dobrushin_vs_crossover_certs`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R113 — Exact Single-Plaquette $Z_1(\beta)$: `SU(2)` Even-Only vs `SU(3)` Cubic Term & $\beta^4$ Log Cancellation
 
 - **60-digit `Decimal` + exact `Fraction` check (`verify_ym_targets_r113.py`)**:
@@ -427,6 +634,7 @@
   - **Self-adversarial check**: caught initial `1/324` slip during derivation before running script; exact Haar moment $\mathbb{E}[(\operatorname{Re}\operatorname{Tr} U)^3] = 1/4$ gives $1/648$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #83` `6f66e5e`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R114 — Formal `SU(3)` Single-Plaquette $\beta^4$ Log Cancellation & Cubic Haar Denominator (`YangMillsCenterSymmetry.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsCenterSymmetry.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
@@ -434,6 +642,7 @@
   - `su3_cubic_haar_coeff_vs_su2_even_only` (**Class F**, zero axioms): `6 * 27 * 4 = 648 ∧ 2 * 9 * 2 = 36 ∧ 24 * 81 * 4 = 3 * 2592 ∧ 10900000 < 10977088`.
 - **Status**: `CI-VERIFIED` (`CI #85`, `d5bdb68`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, **zero axioms** on both new theorems; caught & fixed CodeMirror indentation on `CI #84` `8dee45f`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R115 — Exact Kotecký–Preiss Golden-Ratio Optimum & 4D `SU(2)` Convergence Gap
 
 - **60-digit `Decimal` check (`verify_ym_targets_r115.py`)**:
@@ -444,7 +653,8 @@
   - **Conservative $\Delta = 24$**:
     - `ρ_KP = 0.0031558056`, `β_KP = 0.0126233063` (**`174.28×` below** `β_c = 2.2`).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #85` `d5bdb68`).
-- **Honesty gate**: **«لم أثبت المسألة»**.    
+- **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R116 — Formal General-`d` Plaquette Degree & `R115` KP Golden-Ratio Gap (`YangMillsKPThreshold.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsKPThreshold.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
@@ -452,6 +662,7 @@
   - `su2_r115_kp_golden_gap_certs` (**Class F**, zero axioms): exact golden-ratio bracket `μ² + μ = 1` and `145 * β_KP(20) < 2.2`, `174 * β_KP(24) < 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #86`, `f8b3f46`, `28s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Quot.sound]` / zero axioms for `su2_r115_kp_golden_gap_certs`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R117 — `SU(2)` Single-Plaquette Wilson vs Heat-Kernel Action (cf. Lemoine 2026)
 
 - **60-digit `Decimal` check (`verify_ym_targets_r117.py`)**:
@@ -461,6 +672,7 @@
   - **Weak-coupling asymptotic limit**: $\beta^2(u_{\text{HK}} - u_{\text{W}}) \to \frac{9}{8} - \frac{3}{8} = \frac{3}{4} = 0.75$ (`0.65226681` at `β=10`, `0.74059595` at `β=100`).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #86` `f8b3f46`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R118 — Formal `SU(2)` Heat-Kernel vs Wilson Weak-Coupling Diff & `R117` Sign Flip (`YangMillsContinuumGapLimit.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsContinuumGapLimit.lean` (`15/15` public theorems with 1:1 `#print axioms` audit).
@@ -468,6 +680,7 @@
   - `su2_r117_wilson_hk_certs` (**Class F**, zero axioms): `81000 * 3059 < 249895898`, sign flip between `β=1.0` and `β=2.2`, and `0.74 < β²(u_HK - u_W) < 0.75` at `β=100`.
 - **Status**: `CI-VERIFIED` (`CI #87`, `b7b1fb1`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R119 — Exact First Fisher Zero $j_{1,1}$ of Single-Plaquette `SU(2)` & Radius Hierarchy
 
 - **60-digit `Decimal` check (`verify_ym_targets_r119.py`)**:
@@ -479,12 +692,15 @@
     - `j_{1,1} / β_KP(20, R115) = 252.95`.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #87` `b7b1fb1`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R120 — Formal 4D `SU(2)` Four-Scale Radius Hierarchy (`YangMillsOSGapBridge.lean`)
+
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsOSGapBridge.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
   - `radius_hierarchy_trans` (**Class A**): `r1 < r2 → r2 < r3 → r3 < r4 → r1 < r4 ∧ r2 < r4`.
   - `su2_r119_radius_hierarchy_certs` (**Class F**, zero axioms): `10^10`-scaled `R111`/`R115`/`R119` chain `β_KP(20) < β_char* < β_c = 2.2 < j_{1,1}` with `252 * β_KP(20) < j_{1,1}`, `17 * β_char* < j_{1,1}`, and `174 * β_c < 100 * j_{1,1}`.
 - **Status**: `CI-VERIFIED` (`CI #88`, `acc4fb9`, `27s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, axioms `[propext, Classical.choice, Quot.sound]` / zero axioms for `su2_r119_radius_hierarchy_certs`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R121 — Strictly Separated `SU(2)` vs `SU(3)` Elementary 3-Cube (`χ = 2, F = 6`) Weight
 
 - **Exact rational + 60-digit `Decimal` check (`verify_ym_targets_r121.py`)**:
@@ -495,6 +711,7 @@
   - **Self-adversarial check**: exact `SU(2)` Bessel cube weight is `0.997504×` leading at `β = 0.1`, dropping to `0.786556×` leading at `β = 1.0`.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #88` `acc4fb9`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R122 — Formal `SU(2)` vs `SU(3)` Elementary 3-Cube Weight Ratio (`YangMillsGaussEuler.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsGaussEuler.lean` (`11/11` public theorems with 1:1 `#print axioms` audit).
@@ -502,6 +719,7 @@
   - `su2_r121_cube_bessel_vs_leading_certs` (**Class F**, zero axioms): exact `SU(2)` Bessel 3-cube weight drops below leading `β^6/1024` at `β=0.1` and `β=1.0`.
 - **Status**: `CI-VERIFIED` (`CI #89`, `639e39f`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 11 declared / 11 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R123 — Connected `1×1×2` Double-Cube Cumulant (`SU(2)` vs `SU(3)`) & 2026 arXiv Scan
 
 - **2026 arXiv scan**:
@@ -514,6 +732,7 @@
   - **`SU(3)`**: leading $36/\beta^2$ (`9×` larger fused-box dominance than `SU(2)`).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #89` `639e39f`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R124 — Formal `1×1×2` Double-Cube Cumulant Dominance (`YangMillsDobrushinUniqueness.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
@@ -521,6 +740,7 @@
   - `su2_r123_double_cube_crossover_cert` (**Class F**, zero axioms): `826446 < 1000000 ∧ 1000000 < 1158798` at `β_c = 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #90`, `c93533e`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R125 — 4D `SU(2)` String-Tension $O(u^4)$ Bump Breakdown at Roughening (`β_R = 1.9`)
 
 - **60-digit `Decimal` check (`verify_ym_targets_r125.py`)**:
@@ -532,6 +752,7 @@
     - **`β_c = 2.2`**: **`σ_bump = -0.6546531142 < 0`** (`bump / σ_0 = 1.853704`)
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #90` `c93533e`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R126 — Formal 4D `SU(2)` String-Tension Roughening Bump Breakdown (`YangMillsStringTension.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
@@ -539,6 +760,7 @@
   - `su2_r125_roughening_bump_certs` (**Class F**, zero axioms): `10^10`-scaled `R125` certificates confirming positivity at `β=1.5` and breakdown at `β_R=1.9` and `β_c=2.2`.
 - **Status**: `CI-VERIFIED` (`CI #91`, `1fc875f`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, `[propext, Quot.sound]` / zero axioms).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R127 — Exact Zeros of 4D `SU(2)` $O(u^2)$ and $O(u^4)$ Bump-Truncated String Tension
 
 - **60-digit `Decimal` root-finding (`verify_ym_targets_r127.py`, residuals `~1.7e-37`)**:
@@ -547,6 +769,7 @@
   - **Truncation shift**: $\Delta u = -0.051566334877$, $\Delta \beta = -0.309768982133$.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #91` `1fc875f`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R128 — Formal Monotonic Downward Shift of String-Tension Zeros (`YangMillsCenterSymmetry.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsCenterSymmetry.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
@@ -554,6 +777,7 @@
   - `su2_r127_truncation_zero_certs` (**Class F**, zero axioms): `10^12`-scaled `R127` chain `u_4* < u_2*` and `β_4* < 1.87 < β_2* < 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #92`, `bab51aa`, `30s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, `[propext, Quot.sound]` / zero axioms).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R129 — 4D `SU(2)` Strong-Coupling `0++` Glueball Ratio $R_{0++}(\beta) = 4\sqrt{-\ln u_{1/2}(\beta)}$
 
 - **60-digit `Decimal` root-finding (`verify_ym_targets_r129.py`, residual `-1.881e-39`)**:
@@ -562,6 +786,7 @@
   - **Combined `R127`–`R129` ordering**: `β_4* (1.7834) < β_R (1.90) < β_{0++}* (1.9506) < β_2* (2.0932) < β_c (2.20)`.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #92` `bab51aa`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R130 — Formal `R127–R129` Combined Ordering & Glueball Ratio Exponent (`YangMillsKPThreshold.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsKPThreshold.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
@@ -569,6 +794,7 @@
   - `su2_r127_r129_combined_ordering` (**Class F**, zero axioms): `β_4*(1.7834) < β_R(1.90) < β_{0++}*(1.9506) < β_2*(2.0932) < β_c(2.20)`.
 - **Status**: `CI-VERIFIED` (`CI #93`, `3ac8750`, `27s`, `33/33`, `1:1 AXIOM CHECK OK: 13 declared / 13 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R131 — Strictly Separated 4D `SU(2)` vs `SU(3)` Asymptotic-Freedom Scaling (`1`-loop vs `2`-loop)
 
 - **60-digit `Decimal` + exact `Fraction` check (`verify_ym_targets_r131.py`)**:
@@ -578,6 +804,7 @@
 - **Claims audit**: local `research_claims.json` has `65` unique IDs (`0` duplicates).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #93` `3ac8750`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R132 — Formal Universal 2-Loop Exponent `51/121` & Prefactor Certs (`YangMillsOSGapBridge.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsOSGapBridge.lean` (`13/13` public theorems with 1:1 `#print axioms` audit).
@@ -585,6 +812,7 @@
   - `su2_su3_r131_twoloop_prefactor_certs` (**Class F**, zero axioms): `10^6`-scaled `R131` prefactor bounds for `SU(2)` (`β_c=2.2`, `β=4.0`) and `SU(3)` (`β=6.0`).
 - **Status**: `CI-VERIFIED` (`CI #94`, `21c4483`, `27s`, `33/33`, **zero axioms** on both new theorems; minor cosmetic note: CI regex saw `11 declared / 13 printed` due to 4 leading spaces before `theorem`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R133 — Quantitative Failure of 2-Loop Scaling for Bare 4D `SU(2)` Strong-Coupling String Tension
 
 - **60-digit `Decimal` check (`verify_ym_targets_r133.py`)**:
@@ -593,13 +821,15 @@
   - **Drift factor across `[2.2, 2.7]`**: **`3.192147×`** (proves algebraic decay of bare $\sigma_0$ cannot match exponential asymptotic freedom $e^{-3\pi^2\beta/11}$).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #94` `21c4483`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
-  
+
 ## R134 — Formal Scaling Plateau Impossibility & Drift Certs (`YangMillsContinuumGapLimit.lean`)
+
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsContinuumGapLimit.lean` (`17/17` public theorems with 1:1 `#print axioms` audit).
-- `no_scaling_plateau_if_strict_drift` (**Class A**): `r1 < r2 → r1 ≠ r2`.
-- `su2_r133_scaling_drift_certs` (**Class F**, zero axioms): `10^6`-scaled `R133` strict drift chain across `β ∈ {2.0, 2.2, 2.5, 2.7}` and `> 3.19×` across `[2.2, 2.7]`.
+  - `no_scaling_plateau_if_strict_drift` (**Class A**): `r1 < r2 → r1 ≠ r2`.
+  - `su2_r133_scaling_drift_certs` (**Class F**, zero axioms): `10^6`-scaled `R133` strict drift chain across `β ∈ {2.0, 2.2, 2.5, 2.7}` and `> 3.19×` across `[2.2, 2.7]`.
 - **Status**: `CI-VERIFIED` (`CI #95`, `4e6191a`, `29s`, `33/33`, `1:1 AXIOM CHECK OK: 17 declared / 17 printed`, `[propext, Quot.sound]` / zero axioms).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R135 — Dimensional Shrinkage of Kotecký–Preiss Convergence Radius (`2D` vs `3D` vs `4D` `SU(2)`)
 
 - **60-digit `Decimal` check (`verify_ym_targets_r135.py`, using `R116` degree $\Delta(d) = 8d - 12$)**:
@@ -609,12 +839,15 @@
   - **Ratio `β_KP(2) / β_KP(4)`**: **`5.027301×`** (strictly `> Δ(4)/Δ(2) = 5`).
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #95` `4e6191a`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R136 — Formal KP Degree Ratios & Dimensional Radius Shrinkage (`YangMillsDobrushinUniqueness.lean`)
+
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsDobrushinUniqueness.lean` (`15/15` public theorems with 1:1 `#print axioms` audit).
-- `kp_degree_ratios_2d_3d_4d` (**Class A**, zero axioms): `Δ(2)=4`, `Δ(3)=12=3·4`, `Δ(4)=20=5·4`.
-- `su2_r135_kp_radius_shrinkage_certs` (**Class F**, zero axioms): `10^10`-scaled `R135` chain `β_KP(4) < β_KP(3) < β_KP(2)` and `5·β_KP(4) < β_KP(2)`.
- - **Status**: `CI-VERIFIED` (`CI #96`, `900f1f0`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
- - **Honesty gate**: **«لم أثبت المسألة»**.
+  - `kp_degree_ratios_2d_3d_4d` (**Class A**, zero axioms): `Δ(2)=4`, `Δ(3)=12=3·4`, `Δ(4)=20=5·4`.
+  - `su2_r135_kp_radius_shrinkage_certs` (**Class F**, zero axioms): `10^10`-scaled `R135` chain `β_KP(4) < β_KP(3) < β_KP(2)` and `5·β_KP(4) < β_KP(2)`.
+- **Status**: `CI-VERIFIED` (`CI #96`, `900f1f0`, `26s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
+- **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R137 — Unified 4D `SU(2)` Rigorous-Bound Gap Table vs Crossover `β_c = 2.2`
 
 - **60-digit `Decimal` synthesis (`verify_ym_targets_r137.py`)**: 8 strictly ordered verified bounds below `β_c = 2.2`:
@@ -628,12 +861,15 @@
   - `beta_2_star_R129`: `2.0931569200` (**`1.0510×`**)
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #96` `900f1f0`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R138 — Formal Unified 8-Bound Chain & `29–30×` `KP_opt(4)` Bracket (`YangMillsStringTension.lean`)
+
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsStringTension.lean` (`15/15` public theorems with 1:1 `#print axioms` audit).
-- `kp4_crossover_gap_bracket_29_30` (**Class A**, zero axioms): `29 · β_KP(4) < β_c < 30 · β_KP(4)`.
-- `su2_r137_unified_8bound_chain` (**Class F**, zero axioms): all 8 verified `R137` bounds strictly ordered below `β_c = 2.2`.
+  - `kp4_crossover_gap_bracket_29_30` (**Class A**, zero axioms): `29 · β_KP(4) < β_c < 30 · β_KP(4)`.
+  - `su2_r137_unified_8bound_chain` (**Class F**, zero axioms): all 8 verified `R137` bounds strictly ordered below `β_c = 2.2`.
 - **Status**: `CI-VERIFIED` (`CI #97`, `ad87c34`, `38s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R139 — Exact Rooted Plaquette Polymer Entropy Explosion (`2D` vs `3D` vs `4D`)
 
 - **Exact BFS enumeration + 60-digit `Decimal` (`verify_ym_targets_r139.py`)**, cross-checked `c_2(d) = 8d - 12`:
@@ -643,6 +879,7 @@
   - **Ratio `c_3(4) / c_3(2)`**: **`458 / 18 = 25.4444×`** at crossover `u_half(2.2) = 0.4644790253`.
 - **No new `.lean` file added** (anti-bloat rule; `33/33` files remain `CI-VERIFIED` at `CI #97` `ad87c34`).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
 ## R140 — Formal Rooted 3-Plaquette Polymer Explosion (`YangMillsKPThreshold.lean`)
 
 - **Upgrade (no new bloat file)**: `runs/yang-mills/lean/YangMillsKPThreshold.lean` (`15/15` public theorems with 1:1 `#print axioms` audit).
@@ -650,3 +887,199 @@
   - `su2_r139_polymer_crossover_certs` (**Class F**, zero axioms): `10^6`-scaled `R139` chain at `β_c = 2.2` (`c_3(4)·u_c^3 > 45`).
 - **Status**: `CI-VERIFIED` (`CI #98`, `c10baab`, `37s`, `33/33`, `1:1 AXIOM CHECK OK: 15 declared / 15 printed`, **zero axioms** on both new theorems).
 - **Honesty gate**: **«لم أثبت المسألة»**.
+
+## R141-MAINT — Red-Team Maintenance Commit (2026-12-27)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Workflow CI Blind Spots Fixed (`cd2b0b6`, CI `#99` GREEN, `38s`):**
+  1. Anchored declaration regex with `^\s*` covering `theorem|lemma` + modifiers (`private|protected|noncomputable`).
+  2. Separated `public` vs `private` declarations: `1:1` multiset `#print axioms` verification for public declarations and comment-stripped banned-token scan across all code including private helpers (`YangMillsOSGapBridge.lean` now accurately reports `13 declared / 13 printed (private helpers audited: 3)`).
+  3. Replaced naive `split(".")[-1]` collision-prone matching with full-name duplicate rejection + `Counter` multiset matching.
+- **`β_R` Unification (`dcfad43`, CI `#100`):** Reconciled `R128` (`β_R = 1.87`, `YangMillsCenterSymmetry.lean`) and `R130` (`β_R = 1.90`, `YangMillsKPThreshold.lean`) over `[1.87, 1.90]` via `YangMillsStringTension.su2_roughening_interval_ordering`.
+- **4 Genuine Lemmas Added & CI-Verified (`dcfad43`, `db671fe`, CI `#101` GREEN, `29s`, `PASS=33 FAIL=0 TOTAL=33`):**
+  - `YM-A39`: `YangMillsDobrushinUniqueness.lattice4d_link_neighbors_18_nodup` (`16/16` public, `3` private audited)
+  - `YM-A40`: `YangMillsKPThreshold.kp_golden_poly_strict_mono` (`16/16` public, `[propext]`)
+  - `YM-A41`: `YangMillsStringTension.string_tension_u4_upper_strict_anti` (`17/17` public)
+  - `YM-A42`: `YangMillsStringTension.su2_roughening_interval_ordering` (`17/17` public)
+- **`research_claims.json` Reclassification & Sync:**
+  - `updated_at` updated to `2026-12-27`; `latest_ci` synced from `#67` (`eaa1914`) to `#101` (`db671fe`).
+  - Demoted `21` finite `decide`/trivial `omega` claims (`YM-A15, A17, A19–A22, A24–A38`) from **`Class A` → `Class C`**.
+  - Updated totals: **`79` unique claims** (`A: 21 | B: 5 | C: 21 | D: 1 | E: 1 | F: 30`).
+
+## R143 — SU(2) Casimir Scaling vs Strong-Coupling Ratios & Adjoint Screening (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r143.py`, 60-digit `Decimal`):**
+  - Exact Casimir ratio `C_2(j)/C_2(1/2) = k(k+2)/3` (`k = 2j`): `1, 8/3 ≈ 2.6667, 5, 8`.
+  - Single-plaquette `σ_1(β)/σ_{1/2}(β)` rises strictly across `[0.01, 5.00]` from `2.0677` → `2.3889` (`1.87`) → `2.3925` (`1.90`) → `2.4271` (`2.20`) → `2.6009` (`5.00`), strictly inside `(2, 8/3)`.
+  - Screening caveat: adjoint `k=2` is `ℤ₂`-neutral, so asymptotic large-`R` string tension vanishes via gluon pair creation.
+- **Drafted Local Lean Lemma (PENDING CI #102 — NOT YET `CI-VERIFIED`):**
+  - `YM-A43`: `YangMillsAlt.su2_casimir_ratio_gt_index (k : Nat) (hk : 2 ≤ k) : 3 * k < k * (k + 2)`.
+- **New arXiv (2026):** `arXiv:2611.00214v2` (Dec 11, 2026, `SU(2)` string breaking), `arXiv:2606.21693v2` (Aug 7, 2026, Casimir scaling vs center screening).
+
+## R144 — Exact SU(2) Haar Parseval Decomposition & Casimir Convexity (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r144.py`, 60-digit `Decimal`, residual `≤ 2.7e-37`):**
+  - Exact Haar Parseval identity: $Z_1(2\beta)/Z_1(\beta)^2 = \sum_{k\ge 0} (k+1)^2 u_k(\beta)^2$.
+  - Self-caught overestimate: initial `>20%` guess at `β=1.87` refuted; exact `k ≥ 2` share is `7.8%` (`1.87`), `8.1%` (`1.90`), `11.6%` (`2.20`), `22.2%` (`3.00`, where `k=1` `43.8%` overtakes `k=0` `34.0%`), and `34.9%` (`4.00`).
+- **Drafted Local Lean Lemma (PENDING CI #102 — NOT YET `CI-VERIFIED`):**
+  - `YM-A44`: `YangMillsAlt.su2_casimir_second_diff_eq_two (k : Nat) : (k + 2) * (k + 4) + k * (k + 2) = 2 * ((k + 1) * (k + 3)) + 2`.
+
+## R145 — Exact SU(2) Haar Parseval Overtaking Roots (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r145.py`, 60-digit `Decimal`, residuals `< 1e-50`):**
+  - `k=1` overtakes `k=0` (`u_1(β) = 1/2`): **`β = 2.44691831128904`** (`f0 = f1 = 0.425957`, `f2 = 0.127887`).
+  - `k=2` overtakes `k=1` (`3 u_2(β) = 2 u_1(β)`): **`β = 6.49492670371136`** (`f1 = f2 = 0.301246`, `f0 = 0.123879`).
+  - Self-caught bracket error: widened `k=2/k=1` bisection from `[3.0, 6.0]` to `[3.0, 12.0]` with explicit sign-change check.
+- **Drafted Local Lean Lemma (PENDING CI #102 — NOT YET `CI-VERIFIED`):**
+  - `YM-A45`: `YangMillsAlt.su2_parseval_k1_gt_k0_iff (p q : Nat) : q * q < 4 * (p * p) ↔ q < 2 * p`.
+
+## R146 — SU(2) Parseval Overtaking Roots `k = 1..5` & Algebraic Gap Identity (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r146.py`, 60-digit `Decimal`, residuals `< 1e-48`):**
+  - Exact roots `β_{k,k-1}` of `(k+1) I_{k+1}(β) = k I_k(β)` for `k = 1..5`:
+    - `k=1`: `2.4469183112` (`β/(k(k+1)) = 1.2234591556`)
+    - `k=2`: `6.4949267037` (`β/(k(k+1)) = 1.0824877840`)
+    - `k=3`: `12.498959214` (`β/(k(k+1)) = 1.0415799345`)
+    - `k=4`: `20.499652816` (`β/(k(k+1)) = 1.0249826408`)
+    - `k=5`: `30.499851194` (`β/(k(k+1)) = 1.0166617065`)
+  - Self-caught conjecture error: `β/(k(k+1))` **decreases** monotonically from `k=1` (`1.2235`) toward `1.0` rather than increasing toward `1.5` (because the exact Bessel `1/β` expansion uses `I_k/I_0`, giving leading coefficient `2k+1`, not `3k`!).
+- **Drafted Local Lean Lemma (PENDING CI #102 — NOT YET `CI-VERIFIED`):**
+  - `YM-A46`: `YangMillsAlt.su2_parseval_overtake_gap_3 (m : Nat)`.
+
+## R147 — Second-Order Asymptotics of SU(2) Parseval Overtaking Roots (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r147.py`, 60-digit `Decimal`, Bessel recurrence residual `≤ 3.0e-59`):**
+  - Defined $\delta_k := k(k+1) + 1/2 - \beta_{k,k-1}$ and $c_k := \delta_k \cdot k^2(k+1)^2$ across $k = 1..7$.
+  - Verified strict monotone convergence of $c_k \searrow 1/8 = 0.125$:
+    `k=1: 0.212327`, `k=2: 0.182639`, `k=3: 0.149873`, `k=4: 0.138873`, `k=5: 0.133925`, `k=6: 0.131249`, `k=7: 0.129629`.
+  - Exact closed Bessel recurrence at every root: $I_{k-1}(\beta)/I_k(\beta) = k/(k+1) + 2k/\beta$.
+  - No new Lean bloat added; queue remains `YM-A43..YM-A46` in `YangMillsCenterSymmetry.lean` (pending push for `CI #102`).
+
+## R148 — SU(2) Wilson vs Heat-Kernel Character Ratios for `k = 1, 2, 3` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r148.py`, 60-digit `Decimal`, pure `SU(2)`):**
+  - Heat-Kernel $u_k^{\mathrm{HK}}(\beta) = \exp(-k(k+2)/(2\beta))$ gives exact Casimir scaling `8/3` identically for all $\beta > 0$ (residual `< 1e-55`), while Wilson $u_k^{\mathrm{W}}(\beta) = I_{k+1}(\beta)/I_1(\beta)$ lies strictly below `8/3` at finite $\beta$.
+  - Ratios $u_k^{\mathrm{W}}/u_k^{\mathrm{HK}}$ diverge sharply with spin $k$ across `[1.87, 1.90]` and approach `1` monotonically at weak coupling (no Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`).
+
+## R149 — Exact SU(2) Wilson–Heat-Kernel Crossover Roots `k = 1..5` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r149.py`, 60-digit `Decimal`, residuals `< 1e-48`):**
+  - Bisected the exact roots $\beta_k^{\mathrm{WH}}$ of $u_k^{\mathrm{W}}(\beta) = u_k^{\mathrm{HK}}(\beta)$ for $k = 1..5$, confirming strict monotonicity in spin $k$ and tagging each by $\mathbb{Z}_2$ center charge (odd = confining, even = screened).
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R150 — Gauss-Law Surface Closure: Closed Cube (`χ=2`) vs Torus (`χ=0`) vs Open Surface (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r150.py`, 60-digit `Decimal`, exact Migdal–Witten formula):**
+  - Closed `F=6` cube (`χ=2`): $Z_{\text{cube}}/Z_1^6 = \sum_{k\ge 0} (k+1)^2 u_k(\beta)^6$.
+  - Closed `F=6` torus (`χ=0`): $Z_{\text{torus}}/Z_1^6 = \sum_{k\ge 0} u_k(\beta)^6$.
+  - Open `F=5` surface (free boundary, no closure constraint): identically `1` by Haar orthogonality.
+  - Across `[1.87, 1.90]`, surface closure shifts the cube norm by only ~`2%` above `1`; at `β=4.00`, higher reps activate sharply.
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R151 — Strictly Separated `SU(3)` vs `SU(2)` Casimir & Center `N`-ality Audit (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r151.py`, exact `Fraction`):**
+  - `SU(3)` Dynkin-label formula `d(p,q) = (p+1)(q+1)(p+q+2)/2`, `C_2(p,q)/C_fund = (p²+q²+pq+3p+3q)/4`, triality `(p-q) mod 3`.
+  - Non-conflation check: `C_adj/C_fund = 2N²/(N²-1)` gives **`9/4 = 2.25`** for `SU(3)` vs **`8/3 ≈ 2.6667`** for `SU(2)` (`27 < 32`), decaying toward `2` as `N → ∞`.
+  - Tensor-product dimension checks verified identically (`3×3̄=1+8`, `3×3=3̄+6`, `8×8=1+8+8+10+10̄+27`).
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R152 — `SU(N)` `k`-String Ordering: `Casimir < Sine < k` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r152.py`, exact `Fraction` + float):**
+  - Self-caught sign reversal: refuted initial `Sine < Casimir` guess and verified exact strict ordering **`Casimir < Sine < k`** for all `N ≥ 4, 2 ≤ k ≤ ⌊N/2⌋` (e.g., `SU(4), k=2`: `4/3 = 1.3333 < √2 = 1.4142 < 2`).
+  - `SU(2)` and `SU(3)` have no nontrivial `k`-strings with `2 ≤ k ≤ ⌊N/2⌋`; in `SU(3)`, the sextet `6=(2,0)` (`C₂/C_F = 5/2`) screens asymptotically to `3̄ + g` (ratio `1`, gap `3/2`).
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R153 — Exact `SU(2)` Single-Plaquette Riccati ODE & Specific Heat `C_V(β)` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r153.py`, 60-digit `Decimal`, finite-diff error `< 1e-34`):**
+  - Exact Riccati ODE: $u_1'(\beta) = 1 - \frac{3}{\beta} u_1(\beta) - u_1(\beta)^2$.
+  - Single-plaquette specific heat $C_V(\beta) = \beta^2 u_1'(\beta)$ increases strictly monotonically with zero peak toward $\mathrm{dim}(SU(2))/2 = 3/2 = 1.5$ (`0.0616` at `0.50`, `0.6259` at `2.20`, `1.4609` at `20.00`).
+  - Confirms the 4D `SU(2)` crossover peak near `β ≈ 2.2` is a collective multi-plaquette effect, absent from the 1-plaquette model.
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R154 — `SU(2)` Free-Energy Derivative & Turán Bound `2/3 < u₂/u₁² < 1` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r154.py`, 60-digit `Decimal`, pure `SU(2)`):**
+  - Free-energy identity $\frac{d}{d\beta}\ln\!\left(\frac{2}{\beta} I_1(\beta)\right) = u_1(\beta)$ verified against central FD (`h = 1e-18`) with error `< 1e-36`.
+  - Turán ratio $u_2(\beta)/u_1(\beta)^2 = I_1(\beta)I_3(\beta)/I_2(\beta)^2$ rises strictly monotonically inside `(2/3, 1)` across `β ∈ [0.10, 20.00]`, uniformly trapping the adjoint/fundamental ratio inside the strict open interval `(2, 8/3)`.
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R155 — Generalized `SU(2)` Turán–Amos Bound `(k+1)/(k+2) < T_k(β) < 1` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r155.py`, 60-digit `Decimal`, pure `SU(2)`):**
+  - Generalized $T_k(\beta) = I_k(\beta)I_{k+2}(\beta)/I_{k+1}(\beta)^2$ satisfies `(k+1)/(k+2) < T_k(β) < 1` and increases strictly monotonically with $\beta$ across `k = 1..4` and `β ∈ [0.10, 20.00]`.
+  - Self-caught convexity sign: $\Delta^2 \sigma_k = \sigma_{k+1} - 2\sigma_k + \sigma_{k-1} = -\ln T_k(\beta) > 0$ (residual `< 1e-50`), proving $\sigma_k(\beta)$ is strictly **convex** in $k$ (consistent with $C_2(k) \propto k(k+2)$).
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R156 — 4D `SU(2)` 2-Loop Asymptotic Scaling Formula & `51/121` Exponent (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r156.py`, 60-digit `Decimal` + exact `Fraction`):**
+  - Verified $N$-independent pure `SU(N)` 2-loop beta-function exponent $b_1/(2b_0^2) = \mathbf{51/121}$.
+  - Exact 1-loop spacing-halving step: $\Delta\beta_{1/2} = \frac{11\ln 2}{3\pi^2} \approx \mathbf{0.257503}$ (2-loop ratio at `β=2.40` is `0.522`).
+  - Explicitly tagged as **perturbative** (does NOT prove nonperturbative continuum limit or mass gap).
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R157 — Exact `SU(2)` Character-Sum Identity & Elementary 4D KP Radius `β_KP^(4D)` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r157.py`, 60-digit `Decimal`, pure `SU(2)`):**
+  - Exact identity $1 + \sum_{k\ge 1} (k+1)^2 u_k(\beta) = e^\beta / Z_1(\beta)$ verified to **`< 1e-45`**.
+  - For 4D plaquette coordination `D_max = 4 × 5 = 20` and `a = 1`, elementary KP condition $20 e\, w(\beta) < 1$ yields the exact threshold $\beta_{\text{KP}}^{(4D)} \approx \mathbf{0.01809}$ (far below roughening `β ≈ 1.87` — showing why naive 1-plaquette KP bounds cannot approach the scaling window without sharper Peierls/cluster cancellation).
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R158 — Exact `SU(2)` Haar Parseval Tightening: `‖φ_p‖_{L²}` vs `‖φ_p‖_∞` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r158.py`, 60-digit `Decimal`, pure `SU(2)`):**
+  - Exact Haar Parseval identity $\sum_{k\ge 1} (k+1)^2 u_k(\beta)^2 = Z_1(2\beta)/Z_1(\beta)^2 - 1$ verified to **`< 1e-45`** across `β ∈ [0.01, 2.20]`.
+  - Ratio $\|\phi_p\|_\infty / \|\phi_p\|_{L^2}$ grows strictly from **`2.00×`** at small `β` to **`3.66×`** at `β = 1.87` and **`3.98×`** at `β = 2.20` (recorded caveat: rigorous polymer KP requires operator/compatibility norms, not single-plaquette `L²` alone).
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R159 — Exact `SU(2)` Single-Plaquette `D_KL` & Pinsker vs Cauchy–Schwarz TV Bounds (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r159.py`, 60-digit `Decimal`, pure `SU(2)`):**
+  - Exact identity $\frac{d}{d\beta}\bigl(\beta u_1(\beta) - \ln Z_1(\beta)\bigr) = \frac{C_V(\beta)}{\beta}$ verified to **`< 1e-36`** across `β ∈ [0.01, 10.00]`.
+  - Exact crossover between Cauchy–Schwarz (`‖φ_p‖_{L²}/2`) and Pinsker (`√(D_KL/2)`) total-variation bounds verified numerically (exact winner table recorded in `verification_results_r159.json`).
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R160 — Exact Pinsker vs Bretagnolle–Huber Crossover in `SU(2)` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r160.py`, 60-digit `Decimal`, pure `SU(2)`):**
+  - Universal root of `x/2 = 1 - e^{-x}`: **`x_* = 1.593624260040...`** (residual `< 1e-45`).
+  - Unique `SU(2)` crossover coupling where `D_KL(β_*) = x_*` and Pinsker-trivial coupling `D_KL(β_P) = 2` computed to 12 digits in `verification_results_r160.json`.
+  - For `β < β_*`, Pinsker strictly wins; for `β > β_*`, Bretagnolle–Huber strictly wins and remains `< 1` for all `β > 0`.
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R161 — Exact `SU(2)` Single-Plaquette `d_TV` vs Pinsker, Bretagnolle–Huber & `L²/2` (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r161.py`, exact split-at-root Simpson quadrature, `|Δ_{2000,4000}| < 1e-12`):**
+  - Verified the full strict hierarchy `d_TV_exact(β) ≤ min(Pinsker, Bretagnolle–Huber) < CS(L²/2)` across all `β ∈ [0.10, 20.00]`.
+  - Exact asymptotic tightness at strong coupling (`β → 0`): `d_TV_exact / β → 2/(3π) ≈ 0.21221`, Pinsker/β → `1/4`, ratio → `3π/8 ≈ 1.17810`.
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
+
+## R162 — Exact `SU(2)` Hellinger Closed Form `H² = 1 - Z₁(β/2)/√Z₁(β)` & Le Cam Bound (2026-12-28)
+
+- **Honesty Gate:** «لم أثبت المسألة»
+- **Python Verification (`verify_ym_targets_r162.py`, 60-digit `Decimal`, pure `SU(2)`):**
+  - Exact closed form $H^2(\beta) = 1 - Z_1(\beta/2)/\sqrt{Z_1(\beta)}$ (zero quadrature error).
+  - Verified exact Le Cam two-sided sandwich $H^2(\beta) \le d_{\mathrm{TV}}^{\text{exact}}(\beta) \le \sqrt{H^2(2 - H^2)}$ across `β ∈ [0.10, 20.00]`, comparing directly against Pinsker and Bretagnolle–Huber.
+  - No Lean bloat added; `YM-A43..YM-A46` remain queued for `CI #102`.
