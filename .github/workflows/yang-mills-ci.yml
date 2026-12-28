@@ -13,11 +13,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install elan & Lean 4.36.0
         run: |
+          set -euo pipefail
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          which lean
+          lean --version
       - name: Compile & Audit all Lean 4.36.0 files (1:1 #print axioms)
         run: |
           set -uo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          command -v lean >/dev/null || { echo "FATAL: lean not found on PATH=$PATH"; exit 1; }
+          lean --version
           COUNT=0
           PASS=0
           FAIL=0
