@@ -1,0 +1,14 @@
+{
+  "audit_round": "R30",
+  "run_id": "ym-su2-20261222-r30",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "github_confirmed_commits": {
+    "docs_r15_r20": "9682717",
+    "json_r21_r28": "f40b0a6",
+    "lean_3_files": "ee6437f"
+  },
+  "lean4_ci7_run_id": "51044382208",
+  "lean4_ci7_conclusion": "completed / success",
+  "total_lean_files_green": 8,
+  "passed": true
+}

@@ -1,0 +1,61 @@
+{
+  "run_id": "ym-su2-20261221-r2",
+  "generated_utc": "2026-12-21T07:36:44.846189+00:00",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "problem": "4D SU(2) Quantum Yang-Mills Existence and Mass Gap (Millennium Problem)",
+  "r1_to_r2_scores": {
+    "millennium_problem": "1/5 -> 1/5",
+    "certifiable_subtargets": "4/5 -> 3/5"
+  },
+  "self_caught_errors_count": 7,
+  "target_git_branch": "exp/yang-mills",
+  "commit_sha": "PENDING_GITHUB_UPLOAD_IN_TARGET_SESSION (local sandbox has no git repo)",
+  "lean_static_audit": {
+    "file": "runs/yang-mills/lean/YangMillsTargets.lean",
+    "target_toolchain": "Lean 4.36.0",
+    "compiled_in_sandbox": false,
+    "forbidden_tokens_found": [],
+    "expected_axioms_on_compile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "honesty_note": "Self-contained Int helper lemmas only (weightedSumSq_nonneg, kp_domination_step); not a full Mathlib formalization of Peter-Weyl or KP induction. Must be compiled and #print axioms verified in Lean 4.36.0 session."
+  },
+  "verified_python_targets": {
+    "r1_su2_plaquette_gauge_invariance_max_err": 1.3394761424494089e-15,
+    "r1_character_expansion_max_rel_err": 6.822064747770275e-37,
+    "r2_noncircular_os_rp_gram_off_diag_norm": 3.57355044740109,
+    "r2_noncircular_os_rp_min_eig": 0.01617598204605497,
+    "r2_kp_beta_eval": 0.0025,
+    "r2_kp_tail_bound": 4.6689065332985406e-80,
+    "r2_kp_certified_mu_per_plaquette": 0.7625903393643887,
+    "r2_kp_certified_mass_gap_lower_bound_a1": 3.0503613574575548
+  },
+  "files_sha256": {
+    "README.md": {
+      "sha256": "43241e4c40449539b3f6cec768540cc55b234b0c5e8549fcd1524bbad2f398d5",
+      "bytes": 2951
+    },
+    "lean/YangMillsTargets.lean": {
+      "sha256": "23d7028b01f44c3ee363b43fbda85635a50f3560eee2807f0288e43e0751db26",
+      "bytes": 2983
+    },
+    "verification_results.json": {
+      "sha256": "1dda3c9a3271ad75c4e84b112ae303ce36f9a65f820d2691b4c4290b3022ffc1",
+      "bytes": 1941
+    },
+    "verification_results_r2.json": {
+      "sha256": "7b4a88ddb3555da3d9fd8e73a676a470932a3a576fa565497fe47792e5baa479",
+      "bytes": 912
+    },
+    "verify_ym_targets.py": {
+      "sha256": "86664cc43a40e8858fd61919dd1e5dfa8b88de6a1b1361659dd234fda4b12277",
+      "bytes": 11735
+    },
+    "verify_ym_targets_r2.py": {
+      "sha256": "333b415519ea14f47c841bfb58d8a29df8f3870eebe420c609b0438377fd8247",
+      "bytes": 6406
+    }
+  }
+}

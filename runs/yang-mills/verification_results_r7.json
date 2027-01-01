@@ -1,0 +1,60 @@
+{
+  "audit_round": "R7",
+  "run_id": "ym-su2-20261221-r7",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "mpmath": "1.3.0",
+    "lean4_installed_in_sandbox": false
+  },
+  "r7_fp_full_denominator_opt": {
+    "alpha_leading_order": 0.1823215567939546,
+    "beta_FP_at_leading_order_alpha": 0.010347147418332477,
+    "alpha_exact_full_denominator": 0.1424422994960532,
+    "beta_FP_opt_full_denominator": 0.010395960199825843,
+    "alpha_shift": -0.0398792572979014,
+    "beta_gain_over_leading_order": 1.004717510973786,
+    "passed": true
+  },
+  "r7_single_plaquette_nongaussianity_a1": {
+    "exact_haar_kappa_4_err_vs_minus_1_over_16": 0.0,
+    "cumulants_by_beta": [
+      {
+        "beta": 0.0,
+        "mean_u": 0.0,
+        "variance_kappa_2": 0.25,
+        "connected_4pt_cumulant_kappa_4": -0.0625,
+        "excess_kurtosis": -1.0,
+        "strictly_non_gaussian": true
+      },
+      {
+        "beta": 0.0025,
+        "mean_u": 0.0006249998372396469,
+        "variance_kappa_2": 0.24999980468762717,
+        "connected_4pt_cumulant_kappa_4": -0.06249975585973104,
+        "excess_kurtosis": -0.9999976562504069,
+        "strictly_non_gaussian": true
+      },
+      {
+        "beta": 0.005,
+        "mean_u": 0.0012499986979187011,
+        "variance_kappa_2": 0.2499992187520345,
+        "connected_4pt_cumulant_kappa_4": -0.06249902344319659,
+        "excess_kurtosis": -0.9999906250065104,
+        "strictly_non_gaussian": true
+      },
+      {
+        "beta": 0.01,
+        "mean_u": 0.002499989583398437,
+        "variance_kappa_2": 0.24999687503255177,
+        "connected_4pt_cumulant_kappa_4": -0.06249609384114435,
+        "excess_kurtosis": -0.9999625001041669,
+        "strictly_non_gaussian": true
+      }
+    ],
+    "all_strictly_non_gaussian_at_a1": true,
+    "honesty_note": "Single-plaquette strong-coupling non-Gaussianity at fixed a=1 only; does NOT prove continuum (a->0) non-triviality."
+  },
+  "passed": true
+}

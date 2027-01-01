@@ -1,0 +1,54 @@
+{
+  "audit_round": "R6",
+  "run_id": "ym-su2-20261221-r6",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false
+  },
+  "kp_1986_exact_alpha": {
+    "criterion": "KP",
+    "exact_alpha_star": 0.16666666666666666,
+    "rhs_budget_at_alpha_star": 0.16666666666666666,
+    "effective_budget_factor": 0.061313240195240384,
+    "certified_beta_crit": 0.010262469231734728,
+    "gaps_at_beta": {
+      "0.0025": {
+        "certified": true,
+        "mu": 1.4151108238481243,
+        "gap_4mu": 5.660443295392497
+      },
+      "0.005": {
+        "certified": true,
+        "mu": 0.7210266813221571,
+        "gap_4mu": 2.8841067252886283
+      }
+    }
+  },
+  "fp_2007_exact_alpha": {
+    "criterion": "FP",
+    "exact_alpha_star": 0.1823215567939546,
+    "rhs_budget_at_alpha_star": 0.19999999999999996,
+    "effective_budget_factor": 0.06697959533607681,
+    "certified_beta_crit": 0.010347147418332477,
+    "gaps_at_beta": {
+      "0.0025": {
+        "certified": true,
+        "mu": 1.4233599212680406,
+        "gap_4mu": 5.693439685072162
+      },
+      "0.005": {
+        "certified": true,
+        "mu": 0.7292757787420735,
+        "gap_4mu": 2.917103114968294
+      }
+    }
+  },
+  "comparison_fp_vs_kp": {
+    "budget_gain_ratio": 1.0924165012775868,
+    "beta_crit_gain_ratio": 1.0082512487672946,
+    "fp_strictly_improves_kp": true
+  },
+  "passed": true
+}

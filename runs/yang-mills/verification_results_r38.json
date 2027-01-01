@@ -1,0 +1,20 @@
+{
+  "run_id": "ym-su2-20261223-r38",
+  "round": "R38",
+  "honesty_gate": "لم أثبت المسألة",
+  "topic": "Certified SU(2) higher-rep Bessel character ratios I_{2j+1}/I_1 with explicit analytic tail bounds (r_step ≤ 1/4)",
+  "rows": [
+    {"beta": 0.0025, "j_half_I2_I1": 0.000624999837239647, "j_one_I3_I1": 2.6041656494144867e-07, "j_3half_I4_I1": 8.138017018637724e-11, "ratio_adj_to_fund": 0.00041666661241320576, "gap_4p_fund": 29.511036674577884, "gap_4p_adj": 60.64393326075529, "gap_ratio_adj_to_fund": 2.0549577410473234, "tail_i1_bound": 8.874278387045754e-92, "strict_hierarchy_ok": true},
+    {"beta": 0.005, "j_half_I2_I1": 0.0012499986979187013, "j_one_I3_I1": 1.041665039065213e-06, "j_3half_I4_I1": 6.51040445965661e-10, "ratio_adj_to_fund": 0.0008333328993059173, "gap_4p_fund": 26.738451077334034, "gap_4p_adj": 55.09876050377054, "gap_ratio_adj_to_fund": 2.0606564061774435, "tail_i1_bound": 2.977713783564456e-84, "strict_hierarchy_ok": true},
+    {"beta": 0.010396, "j_half_I2_I1": 0.0025989882962605235, "j_one_I3_I1": 4.503170248661466e-06, "j_3half_I4_I1": 5.8518618325102626e-09, "ratio_adj_to_fund": 0.001732662765407877, "gap_4p_fund": 23.810532106012687, "gap_4p_adj": 49.242915638115505, "gap_ratio_adj_to_fund": 2.0681148753362204, "tail_i1_bound": 2.6380903368316186e-76, "strict_hierarchy_ok": true},
+    {"beta": 0.011587, "j_half_I2_I1": 0.002896733795406403, "j_one_I3_I1": 5.594060101036422e-06, "j_3half_I4_I1": 8.102283201341986e-09, "ratio_adj_to_fund": 0.0019311612651143155, "gap_4p_fund": 23.3766858166514, "gap_4p_adj": 48.37522087761213, "gap_ratio_adj_to_fund": 2.069378921247856, "tail_i1_bound": 3.9710749329258246e-75, "strict_hierarchy_ok": true}
+  ],
+  "checks": {
+    "strict_hierarchy_all_betas": true,
+    "explicit_tail_bounds_tiny": true,
+    "nlo_series_matches_certified": true,
+    "adversarial_adj_over_fund_eq_beta_over_6": true
+  },
+  "self_caught_error_15": "I_3/I_1 NLO coefficient fixed from -beta^4/768 to -beta^4/384; I_4/I_1 NLO included as -beta^5/2560",
+  "passed": true
+}

@@ -1,0 +1,61 @@
+{
+  "audit_round": "R8",
+  "run_id": "ym-su2-20261221-r8",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false
+  },
+  "r8_volume_uniform_2plaquette_decay_fp2007": [
+    {
+      "beta": 0.0025,
+      "alpha_r7_fixed": 0.1424422994960532,
+      "mu_at_alpha_r7": 1.4280846153149227,
+      "alpha_opt_for_mu": 0.14244211353409722,
+      "certified_mu_opt": 1.428084615316616,
+      "certified_decay_rate_4mu": 5.712338461266464,
+      "volume_uniform_prefactor_A": 0.008800713397451672,
+      "connected_correlator_upper_bound_by_t": {
+        "1": 2.908578607473215e-05,
+        "2": 9.612663353291844e-08,
+        "5": 3.4700242960813358e-15,
+        "10": 1.3681923352806118e-27
+      },
+      "certified": true
+    },
+    {
+      "beta": 0.005,
+      "alpha_r7_fixed": 0.1424422994960532,
+      "mu_at_alpha_r7": 0.7340004727889559,
+      "alpha_opt_for_mu": 0.14244211353399994,
+      "certified_mu_opt": 0.7340004727906487,
+      "certified_decay_rate_4mu": 2.936001891162595,
+      "volume_uniform_prefactor_A": 0.03526888290723575,
+      "connected_correlator_upper_bound_by_t": {
+        "1": 0.001871984653264219,
+        "2": 9.936029307403471e-05,
+        "5": 1.4857461148199298e-08,
+        "10": 6.258892643434528e-15
+      },
+      "certified": true
+    },
+    {
+      "beta": 0.008,
+      "alpha_r7_fixed": 0.1424422994960532,
+      "mu_at_alpha_r7": 0.26287296399960935,
+      "alpha_opt_for_mu": 0.14244211353407338,
+      "certified_mu_opt": 0.26287296400130244,
+      "certified_decay_rate_4mu": 1.0514918560052098,
+      "volume_uniform_prefactor_A": 0.09049151493816443,
+      "connected_correlator_upper_bound_by_t": {
+        "1": 0.031619190567908774,
+        "2": 0.011048253671660888,
+        "5": 0.00047132698446363354,
+        "10": 2.4549166453383326e-06
+      },
+      "certified": true
+    }
+  ],
+  "passed": true
+}

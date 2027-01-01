@@ -1,0 +1,95 @@
+{
+  "audit_round": "R11",
+  "run_id": "ym-su2-20261221-r11",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r11_new_lean_file_audit": {
+    "file": "runs/yang-mills/lean/YangMillsRound11Bounds.lean",
+    "compiled_in_sandbox": false,
+    "status": "UNCOMPILED_PENDING_CI",
+    "forbidden_tokens_found": [],
+    "passed": true
+  },
+  "r11_sun_strong_coupling_scaling": {
+    "haar_mc_verification_N_2_3_4": [
+      {
+        "N": 2,
+        "beta": 0.04,
+        "pseudoreal_fund": true,
+        "c_fund_mc": 0.01987802731938436,
+        "c_fund_se": 8.120300884772542e-05,
+        "c_fund_leading_theory": 0.01,
+        "rho1_mc": 0.07951210927753743,
+        "rho1_leading_theory": 0.04,
+        "leading_ratio_rho1_over_beta": 1.0,
+        "schur_E_abs_tr_sq": 0.9936809765064403,
+        "within_4sigma_plus_O_beta2": false
+      },
+      {
+        "N": 3,
+        "beta": 0.04,
+        "pseudoreal_fund": false,
+        "c_fund_mc": 0.006636059266874815,
+        "c_fund_se": 3.848305349509731e-05,
+        "c_fund_leading_theory": 0.006666666666666667,
+        "rho1_mc": 0.11944906680374667,
+        "rho1_leading_theory": 0.12,
+        "leading_ratio_rho1_over_beta": 3.0,
+        "schur_E_abs_tr_sq": 0.9954065830030032,
+        "within_4sigma_plus_O_beta2": true
+      },
+      {
+        "N": 4,
+        "beta": 0.04,
+        "pseudoreal_fund": false,
+        "c_fund_mc": 0.004998626060583213,
+        "c_fund_se": 3.234784921164466e-05,
+        "c_fund_leading_theory": 0.005,
+        "rho1_mc": 0.1599560339386628,
+        "rho1_leading_theory": 0.16,
+        "leading_ratio_rho1_over_beta": 4.0,
+        "schur_E_abs_tr_sq": 1.002372044352897,
+        "within_4sigma_plus_O_beta2": true
+      }
+    ],
+    "leading_order_beta_FP_scaling_a1": [
+      {
+        "N": 2,
+        "rho1_over_beta": 1.0,
+        "beta_FP_leading_estimate_a1": 0.010395960199825843,
+        "beta_FP_times_N_for_N_ge_3": null
+      },
+      {
+        "N": 3,
+        "rho1_over_beta": 3.0,
+        "beta_FP_leading_estimate_a1": 0.003465320066608614,
+        "beta_FP_times_N_for_N_ge_3": 0.010395960199825843
+      },
+      {
+        "N": 4,
+        "rho1_over_beta": 4.0,
+        "beta_FP_leading_estimate_a1": 0.0025989900499564607,
+        "beta_FP_times_N_for_N_ge_3": 0.010395960199825843
+      },
+      {
+        "N": 5,
+        "rho1_over_beta": 5.0,
+        "beta_FP_leading_estimate_a1": 0.0020791920399651684,
+        "beta_FP_times_N_for_N_ge_3": 0.010395960199825843
+      },
+      {
+        "N": 8,
+        "rho1_over_beta": 8.0,
+        "beta_FP_leading_estimate_a1": 0.0012994950249782303,
+        "beta_FP_times_N_for_N_ge_3": 0.010395960199825843
+      }
+    ],
+    "passed": false
+  },
+  "passed": false
+}

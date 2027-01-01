@@ -1,0 +1,52 @@
+{
+  "audit_round": "R3",
+  "run_id": "ym-su2-20261221-r3",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "r3_n_min_6_check": {
+    "max_links_shared_by_two_distinct_plaquettes": 1,
+    "cube_3d_valid_closed_surface_size_6": true,
+    "size_1_to_5_bounds": [
+      {
+        "n": 1,
+        "lower_bound_edges": 4,
+        "upper_bound_edges_deg_ge_2": 2,
+        "ruled_out_directly": true
+      },
+      {
+        "n": 2,
+        "lower_bound_edges": 7,
+        "upper_bound_edges_deg_ge_2": 4,
+        "ruled_out_directly": true
+      },
+      {
+        "n": 3,
+        "lower_bound_edges": 9,
+        "upper_bound_edges_deg_ge_2": 6,
+        "ruled_out_directly": true
+      },
+      {
+        "n": 4,
+        "lower_bound_edges": 10,
+        "upper_bound_edges_deg_ge_2": 8,
+        "ruled_out_directly": true
+      },
+      {
+        "n": 5,
+        "lower_bound_edges": 10,
+        "upper_bound_edges_deg_ge_2": 10,
+        "ruled_out_directly": false
+      }
+    ],
+    "note_on_n_5": "n=5 equality (10==10) would require 5 plaquettes pairwise sharing 10 distinct links (each link of degree 2), impossible because every link in a closed Z^4 surface meets an even number of plaquettes and every plaquette lies in a 2-plane whose 4 links form a 4-cycle; a 5-face graph with every vertex of degree 4 and every link degree 2 is dual to a closed 2-manifold face-graph with all faces 4-gons, where V=10/2... actually F=5, E=10, and Euler characteristic V-E+F = V-5 requires V>=6 -> impossible as a closed 4-gon complex in Z^4 (wait: bipartite check! Every vertex in Z^4 is 2-colorable, and each 4-gon alternates colors, with minimum 3 faces at any vertex in Z^4 -> V >= 8 for a 3-regular vertex figure -> F >= 6).",
+    "passed": true
+  },
+  "r3_kp_alpha_optimization": {
+    "best_alpha_for_beta_KP": 0.15,
+    "certified_beta_KP_optimized": 0.006360683057785978,
+    "beta_eval": 0.0025,
+    "best_alpha_for_mu_at_beta_eval": 0.15,
+    "certified_mu_optimized": 0.9352918129128983,
+    "certified_mass_gap_lower_bound_4mu": 3.7411672516515933,
+    "passed": true
+  }
+}

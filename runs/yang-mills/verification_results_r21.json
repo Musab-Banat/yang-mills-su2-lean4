@@ -1,0 +1,81 @@
+{
+  "audit_round": "R21",
+  "run_id": "ym-su2-20261222-r21",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r21_su2_bessel_series_check": {
+    "beta": 0.0025,
+    "u_exact": 0.0006249998372396469,
+    "u_series_beta4_minus_beta3_96": 0.0006249998372395833,
+    "abs_error": 6.353424730765056e-17,
+    "passed": true
+  },
+  "r21_glueball_mass_gap_comparison_a1": [
+    {
+      "beta": 0.0005,
+      "SU2": {
+        "a_m_lead_4plaq_tube": 35.94878732431456,
+        "a_m_cert_FP_gauss9": 9.815703229430074,
+        "tightness_ratio_cert_over_lead": 0.2730468524814761,
+        "strictly_below_lead": true
+      },
+      "SU3": {
+        "a_m_lead_4plaq_tube": 41.959100366635255,
+        "a_m_cert_FP_gauss9": 8.192301117951072,
+        "tightness_ratio_cert_over_lead": 0.19524491817906964,
+        "strictly_below_lead": true
+      }
+    },
+    {
+      "beta": 0.001,
+      "SU2": {
+        "a_m_lead_4plaq_tube": 33.17619872707477,
+        "a_m_cert_FP_gauss9": 7.041989606847223,
+        "tightness_ratio_cert_over_lead": 0.21226029132446464,
+        "strictly_below_lead": true
+      },
+      "SU3": {
+        "a_m_lead_4plaq_tube": 39.180522122561875,
+        "a_m_cert_FP_gauss9": 5.417045791516602,
+        "tightness_ratio_cert_over_lead": 0.138258642255235,
+        "strictly_below_lead": true
+      }
+    },
+    {
+      "beta": 0.0025,
+      "SU2": {
+        "a_m_lead_4plaq_tube": 29.511036674577888,
+        "a_m_cert_FP_gauss9": 3.3734523774108207,
+        "tightness_ratio_cert_over_lead": 0.11431155111934316,
+        "strictly_below_lead": true
+      },
+      "SU3": {
+        "a_m_lead_4plaq_tube": 35.49743233132566,
+        "a_m_cert_FP_gauss9": 1.7438833010695705,
+        "tightness_ratio_cert_over_lead": 0.04912702656328846,
+        "strictly_below_lead": true
+      }
+    },
+    {
+      "beta": 0.0034,
+      "SU2": {
+        "a_m_lead_4plaq_tube": 28.281098760585387,
+        "a_m_cert_FP_gauss9": 2.141489284939467,
+        "tightness_ratio_cert_over_lead": 0.07572157302190831,
+        "strictly_below_lead": true
+      },
+      "SU3": {
+        "a_m_lead_4plaq_tube": 34.25676728503236,
+        "a_m_cert_FP_gauss9": 0.5091449438486003,
+        "tightness_ratio_cert_over_lead": 0.014862609177692563,
+        "strictly_below_lead": true
+      }
+    }
+  ],
+  "passed": true
+}

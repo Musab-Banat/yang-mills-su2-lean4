@@ -1,0 +1,103 @@
+{
+  "audit_round": "R14",
+  "run_id": "ym-su2-20261221-r14",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r14_creutz_synthetic_cancellation": {
+    "grid": "R, T in {2..6}",
+    "max_pure_perimeter_error": 6.661338147750937e-16,
+    "max_area_plus_perimeter_recovery_error": 3.4416913763379853e-15,
+    "passed": true
+  },
+  "r14_certified_creutz_lower_bounds_a1": [
+    {
+      "beta": 0.001,
+      "SU2_sigma_lead": 8.294049681768692,
+      "SU2_delta_FP": 3.3984755675789904e-06,
+      "SU3_sigma_lead": 9.795130530640469,
+      "SU3_delta_FP": 4.16284656962201e-05,
+      "loops": [
+        {
+          "R": 2,
+          "T": 2,
+          "worst_case_area_sum": 9,
+          "SU2_creutz_certified_lb": 8.294019095488585,
+          "SU3_creutz_certified_lb": 9.794755874449203,
+          "both_strictly_positive": true
+        },
+        {
+          "R": 3,
+          "T": 3,
+          "worst_case_area_sum": 25,
+          "SU2_creutz_certified_lb": 8.293964719879503,
+          "SU3_creutz_certified_lb": 9.794089818998064,
+          "both_strictly_positive": true
+        },
+        {
+          "R": 4,
+          "T": 4,
+          "worst_case_area_sum": 49,
+          "SU2_creutz_certified_lb": 8.293883156465881,
+          "SU3_creutz_certified_lb": 9.793090735821353,
+          "both_strictly_positive": true
+        },
+        {
+          "R": 6,
+          "T": 6,
+          "worst_case_area_sum": 121,
+          "SU2_creutz_certified_lb": 8.293638466225016,
+          "SU3_creutz_certified_lb": 9.790093486291227,
+          "both_strictly_positive": true
+        }
+      ]
+    },
+    {
+      "beta": 0.0025,
+      "SU2_sigma_lead": 7.377759168644472,
+      "SU2_delta_FP": 0.001038703049801411,
+      "SU3_sigma_lead": 8.874358082831415,
+      "SU3_delta_FP": 0.015068948471149066,
+      "loops": [
+        {
+          "R": 2,
+          "T": 2,
+          "worst_case_area_sum": 9,
+          "SU2_creutz_certified_lb": 7.368410841196259,
+          "SU3_creutz_certified_lb": 8.738737546591073,
+          "both_strictly_positive": true
+        },
+        {
+          "R": 3,
+          "T": 3,
+          "worst_case_area_sum": 25,
+          "SU2_creutz_certified_lb": 7.351791592399437,
+          "SU3_creutz_certified_lb": 8.497634371052689,
+          "both_strictly_positive": true
+        },
+        {
+          "R": 4,
+          "T": 4,
+          "worst_case_area_sum": 49,
+          "SU2_creutz_certified_lb": 7.326862719204203,
+          "SU3_creutz_certified_lb": 8.135979607745112,
+          "both_strictly_positive": true
+        },
+        {
+          "R": 6,
+          "T": 6,
+          "worst_case_area_sum": 121,
+          "SU2_creutz_certified_lb": 7.252076099618501,
+          "SU3_creutz_certified_lb": 7.051015317822379,
+          "both_strictly_positive": true
+        }
+      ]
+    }
+  ],
+  "u1_caution_benchmark": "4D Abelian U(1) also obeys strong-coupling area law at a=1 yet deconfines near beta_c ~ 1.01 (Frohlich-Spencer 1982); strong-coupling area law alone cannot prove continuum confinement.",
+  "passed": true
+}

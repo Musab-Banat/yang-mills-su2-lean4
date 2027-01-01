@@ -1,0 +1,32 @@
+{
+  "audit_round": "R18",
+  "run_id": "ym-su2-20261222-r18",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r18_unit_3cube_z4_enumeration": {
+    "n_faces": 6,
+    "n_links": 12,
+    "all_link_degrees_eq_2": true,
+    "exact_external_plaquettes_distinct": 48,
+    "gauss_upper_bound_8n": 48,
+    "naive_upper_bound_20n": 120,
+    "reduction_factor_vs_naive": 2.5,
+    "passed": true
+  },
+  "r18_gauss_law_beta_FP_comparison_a1": {
+    "SU2_naive_attach_21": 0.005203022403233749,
+    "SU2_gauss_attach_9": 0.0057996564394280055,
+    "SU2_pct_gain": 11.467066446291675,
+    "SU3_naive_attach_21": 0.003462820860004642,
+    "SU3_gauss_attach_9": 0.0038591599245040038,
+    "SU3_pct_gain": 11.445554954258608,
+    "ratio_SU3_to_SU2_gauss_9": 0.6654118161669272,
+    "note": "Animal growth constant c_20 = 50.2821 kept STRICTLY unchanged; only closed-surface attachment factor tightened from 21 to 9."
+  },
+  "passed": true
+}

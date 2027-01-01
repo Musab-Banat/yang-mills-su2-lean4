@@ -1,0 +1,33 @@
+{
+  "audit_round": "R5",
+  "run_id": "ym-su2-20261221-r5",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false
+  },
+  "r5_exact_tree_counting_bound": {
+    "K": 20,
+    "k2_line_exact_match_1_to_8": true,
+    "r_k20_n6_exact": 26691504,
+    "naive_base_eK": 54.3656365691809,
+    "exact_tree_base_cK": 50.28209060085602,
+    "prefactor_K": 2.948641115482299,
+    "base_reduction_factor": 1.0812127323969174,
+    "max_ratio_dp_to_bound_n1_to_15": 0.3391392715611759,
+    "all_n1_to_15_strictly_dominated": true,
+    "passed": true
+  },
+  "r5_kp_exact_tree_optimization": {
+    "best_alpha_for_beta_KP": 0.15,
+    "certified_beta_KP_r5": 0.010290212558056544,
+    "improvement_vs_r3_beta_KP": 1.617784200937431,
+    "beta_eval": 0.0025,
+    "best_alpha_for_mu_at_beta_eval": 0.15,
+    "certified_mu_r5": 1.417820940931394,
+    "certified_mass_gap_lower_bound_4mu_r5": 5.671283763725576,
+    "improvement_vs_r3_gap": 1.5159129176119845,
+    "passed": true
+  }
+}

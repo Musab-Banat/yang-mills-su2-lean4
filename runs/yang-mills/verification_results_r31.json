@@ -1,0 +1,18 @@
+{
+  "audit_round": "R31",
+  "run_id": "ym-su2-20261222-r31",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2"
+  },
+  "lean_file": "runs/yang-mills/lean/YangMillsFreeEnergyBounds.lean",
+  "forbidden_tokens_found": [],
+  "python_mirror_checks": {
+    "su2_f_coeff_4_exact": true,
+    "su2_u_coeff_3_from_f": true,
+    "su2_var_coeff_2_from_u": true,
+    "su2_var_leading_positive_all_0_28": true,
+    "su2_two_loop_exponent_exact": true
+  },
+  "passed": true
+}

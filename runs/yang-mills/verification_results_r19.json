@@ -1,0 +1,37 @@
+{
+  "audit_round": "R19",
+  "run_id": "ym-su2-20261222-r19",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r19_gauss_uniform_area_law_thresholds_a1": {
+    "SU2": {
+      "beta_unif_R16_naive_21": 0.0045368062161894075,
+      "beta_unif_R19_gauss_9": {
+        "beta_unif": 0.005078596391065945,
+        "fraction_of_beta_FP": 0.8756719374858046,
+        "alpha_star": 0.07390475199627684,
+        "sigma_lead_at_threshold": 6.669015792332453
+      },
+      "pct_gain_vs_R16": 11.94210528417945,
+      "uniform_chi_lb_unlocked_at_R16_threshold": 5.212263629630074
+    },
+    "SU3": {
+      "beta_unif_R16_naive_21": 0.0030639538751208147,
+      "beta_unif_R19_gauss_9": {
+        "beta_unif": 0.0034284546743060694,
+        "fraction_of_beta_FP": 0.8883940394739431,
+        "alpha_star": 0.07923267166071468,
+        "sigma_lead_at_threshold": 8.555772935363262
+      },
+      "pct_gain_vs_R16": 11.896419268742475,
+      "uniform_chi_lb_unlocked_at_R16_threshold": 6.841085667425352
+    },
+    "ratio_SU3_to_SU2_gauss_9": 0.67507917745487
+  },
+  "passed": true
+}

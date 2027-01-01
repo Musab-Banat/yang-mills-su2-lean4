@@ -1,0 +1,73 @@
+{
+  "audit_round": "R12",
+  "run_id": "ym-su2-20261221-r12",
+  "honesty_gate_verbatim": "لم أثبت المسألة",
+  "environment": {
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "lean4_installed_in_sandbox": false,
+    "git_repo_in_sandbox": false
+  },
+  "r12_unified_norms_mc": {
+    "rows": [
+      {
+        "N": 2,
+        "beta": 0.04,
+        "fund_orbit_mult": 1,
+        "c_fund_over_c0_mc": 0.020019237789871247,
+        "c_fund_leading_th": 0.02,
+        "rho_I_mc_d_weighted": 0.040038475579742494,
+        "rho_I_se": 0.0001413608104452803,
+        "rho_I_leading_th_1_beta": 0.04,
+        "rho_II_mc_d2_weighted": 0.08007695115948499,
+        "rho_II_se": 0.0002827216208905606,
+        "rho_II_leading_th_N_beta": 0.08,
+        "passed_norm_I_4sigma": true,
+        "passed_norm_II_4sigma": true
+      },
+      {
+        "N": 3,
+        "beta": 0.04,
+        "fund_orbit_mult": 2,
+        "c_fund_over_c0_mc": 0.006686035852088702,
+        "c_fund_leading_th": 0.006666666666666667,
+        "rho_I_mc_d_weighted": 0.04011621511253221,
+        "rho_I_se": 0.00020267973473515893,
+        "rho_I_leading_th_1_beta": 0.04,
+        "rho_II_mc_d2_weighted": 0.12034864533759662,
+        "rho_II_se": 0.0006080392042054769,
+        "rho_II_leading_th_N_beta": 0.12,
+        "passed_norm_I_4sigma": true,
+        "passed_norm_II_4sigma": true
+      },
+      {
+        "N": 4,
+        "beta": 0.04,
+        "fund_orbit_mult": 2,
+        "c_fund_over_c0_mc": 0.00497541523449644,
+        "c_fund_leading_th": 0.005,
+        "rho_I_mc_d_weighted": 0.03980332187597152,
+        "rho_I_se": 0.0002219058370315276,
+        "rho_I_leading_th_1_beta": 0.04,
+        "rho_II_mc_d2_weighted": 0.15921328750388608,
+        "rho_II_se": 0.0008876233481261104,
+        "rho_II_leading_th_N_beta": 0.16,
+        "passed_norm_I_4sigma": true,
+        "passed_norm_II_4sigma": true
+      }
+    ],
+    "mc_ratio_SU3_to_SU2_norm_I_target_1": 1.0019416206951957,
+    "mc_ratio_SU3_to_SU2_norm_II_target_1p5": 1.5029124310427935,
+    "passed": true
+  },
+  "r12_unified_norm_II_fp_radii_a1": {
+    "beta_FP_SU2_norm_II": 0.005203022403233749,
+    "beta_FP_SU3_norm_II": 0.003462820860004642,
+    "ratio_SU3_to_SU2_radii": 0.6655402555738471,
+    "expected_leading_ratio_2_over_3": 0.6666666666666666,
+    "ratio_matches_2_over_3_within_2pct": true,
+    "note": "Exact resolution of self-caught error #10! Under unified Norm II (d_r^2 weighted), beta_FP(SU(3))/beta_FP(SU(2)) = 2/3, NOT 1/3."
+  },
+  "passed": true
+}
