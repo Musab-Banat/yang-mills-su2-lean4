@@ -3,7 +3,11 @@ name: Yang-Mills Lean 4.36.0 CI
 on:
   push:
     branches: [exp/yang-mills]
-    paths: ['runs/yang-mills/lean/**', '.github/workflows/yang-mills-ci.yml']
+    paths:
+      - 'runs/yang-mills/lean/**'
+      - 'runs/yang-mills/MANIFEST.sha256'
+      - 'runs/yang-mills/pre_push_audit.py'
+      - '.github/workflows/yang-mills-ci.yml'
   workflow_dispatch:
 
 jobs:
@@ -11,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify MANIFEST.sha256 completeness, non-empty files & Layer-1 scan
+        run: python3 runs/yang-mills/pre_push_audit.py
       - name: Install elan & Lean 4.36.0
         run: |
           set -euo pipefail
